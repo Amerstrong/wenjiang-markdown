@@ -36,6 +36,16 @@ export default {
         const body = await request.json();
         const productId = String(body.product_id || '').trim();
         const email = String(body.email || '').trim().slice(0, 120);
+        let remark = '';
+        if (body.remark !== undefined && body.remark !== null) {
+          if (typeof body.remark !== 'string') {
+            return new Response(JSON.stringify({ ok: false, message: '订单备注格式错误' }), { status: 400, headers });
+          }
+          remark = body.remark.trim();
+          if (remark.length > 100) {
+            return new Response(JSON.stringify({ ok: false, message: '订单备注不能超过 100 个字符' }), { status: 400, headers });
+          }
+        }
         const product = PAY_PRODUCTS[productId];
 
         if (!product) {
@@ -47,9 +57,9 @@ export default {
         const createdAt = new Date().toISOString();
 
         await env.DB.prepare(
-          'INSERT INTO orders (out_trade_no, product_id, amount, email, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+          'INSERT INTO orders (out_trade_no, product_id, amount, email, remark, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
         )
-          .bind(outTradeNo, productId, Number(product.amount), email, 'PENDING', createdAt)
+          .bind(outTradeNo, productId, Number(product.amount), email, remark || null, 'PENDING', createdAt)
           .run();
 
         const aliParams = {
@@ -79,6 +89,7 @@ export default {
           ok: true,
           order_no: outTradeNo,
           pay_url: payUrl,
+          remark: remark || null,
         }), { headers });
       } catch (e) {
         return new Response(JSON.stringify({ ok: false, message: '创建订单失败: ' + e.message }), {
@@ -123,7 +134,7 @@ export default {
         }
 
         const order = await env.DB.prepare(
-          'SELECT out_trade_no, product_id, amount, status, license_key FROM orders WHERE out_trade_no = ?'
+          'SELECT out_trade_no, product_id, amount, email, remark, status, license_key FROM orders WHERE out_trade_no = ?'
         )
           .bind(outTradeNo)
           .first();
@@ -154,9 +165,10 @@ export default {
             .bind('PAID', licenseKey, tradeNo, paidAt, outTradeNo, 'PENDING')
             .run();
 
+          const remarkLine = order.remark ? `\n备注: ${order.remark}` : '';
           await sendFeishu(
             env,
-            `💰【支付宝自动成单】\n订单号: ${outTradeNo}\n商品: ${order.product_id}\n金额: ¥${expectedAmount}\n激活码: ${licenseKey}\n支付宝流水: ${tradeNo}`
+            `💰【支付宝自动成单】\n订单号: ${outTradeNo}\n商品: ${order.product_id}\n金额: ¥${expectedAmount}\n激活码: ${licenseKey}\n支付宝流水: ${tradeNo}${remarkLine}`
           );
         }
 
@@ -177,13 +189,13 @@ export default {
         }
 
         const order = await env.DB.prepare(
-          'SELECT status, product_id, license_key FROM orders WHERE out_trade_no = ?'
+          'SELECT status, product_id, license_key, remark FROM orders WHERE out_trade_no = ?'
         )
           .bind(orderNo)
           .first();
 
         if (!order) {
-          return new Response(JSON.stringify({ ok: false, status: 'NOT_FOUND', product_id: null, license_key: null }), {
+          return new Response(JSON.stringify({ ok: false, status: 'NOT_FOUND', product_id: null, license_key: null, remark: null }), {
             status: 404,
             headers,
           });
@@ -194,6 +206,7 @@ export default {
           status: order.status,
           product_id: order.product_id,
           license_key: order.status === 'PAID' ? order.license_key : null,
+          remark: order.remark || null,
         }), { headers });
       } catch (e) {
         return new Response(JSON.stringify({ ok: false, message: '查询订单失败: ' + e.message }), {
@@ -505,8 +518,30 @@ export default {
       }
 
       try {
-        const orders = await getAllOrders(env);
-        return new Response(JSON.stringify(orders), { headers });
+        const kvOrders = await getAllOrders(env);
+        let d1Orders = [];
+        if (env.DB) {
+          try {
+            const res = await env.DB.prepare(
+              'SELECT out_trade_no, product_id, amount, email, remark, status, license_key, trade_no, created_at, paid_at FROM orders ORDER BY created_at DESC LIMIT 200'
+            ).all();
+            d1Orders = (res.results || []).map((o) => ({
+              machineCode: o.out_trade_no,
+              product_id: o.product_id,
+              amount: o.amount,
+              email: o.email || null,
+              remark: o.remark || null,
+              note: o.remark || o.email || null,
+              activationCode: o.license_key || null,
+              trade_no: o.trade_no || null,
+              status: o.status === 'PAID' ? 'done' : 'pending',
+              channel: 'alipay',
+              submitTime: o.created_at,
+              activateTime: o.paid_at || null,
+            }));
+          } catch {}
+        }
+        return new Response(JSON.stringify([...d1Orders, ...kvOrders]), { headers });
       } catch (e) {
         return new Response(JSON.stringify([]), { headers });
       }
@@ -811,6 +846,43 @@ async function getAllOrders(env) {
   } while (cursor);
 
   return orders;
+}
+
+/**
+ * 生成支付成功邮件通知文本/HTML 模板（含订单备注，自动 HTML 转义防 XSS）
+ */
+function buildPaidEmailTemplate({ outTradeNo, productName, amount, licenseKey, remark }) {
+  const esc = (s) => String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  const remarkText = remark ? String(remark).trim() : '';
+  const subject = `【AI探索者】支付成功 - 您的激活码（订单 ${outTradeNo}）`;
+  const text = [
+    '感谢购买！您的订单已支付成功。',
+    `订单号：${outTradeNo}`,
+    `商品套餐：${productName}`,
+    `实付金额：¥${amount}`,
+    `专属激活码：${licenseKey}`,
+    remarkText ? `订单备注：${remarkText}` : '',
+    '',
+    '激活指引：打开 FileBeam Pro 客户端，点击右上角「激活」按钮并粘贴上方激活码即可。',
+  ].filter(Boolean).join('\n');
+  const html = `
+    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e5e7eb;border-radius:12px;">
+      <h2 style="margin:0 0 12px;color:#0d6b55;">支付成功，您的激活码已生成</h2>
+      <p style="margin:6px 0;"><strong>订单号：</strong>${esc(outTradeNo)}</p>
+      <p style="margin:6px 0;"><strong>商品套餐：</strong>${esc(productName)}</p>
+      <p style="margin:6px 0;"><strong>实付金额：</strong>¥${esc(amount)}</p>
+      ${remarkText ? `<p style="margin:6px 0;"><strong>订单备注：</strong>${esc(remarkText)}</p>` : ''}
+      <div style="margin:16px 0;padding:14px 16px;background:#f0faf5;border:1.5px dashed #0d6b55;border-radius:10px;font-family:monospace;font-size:18px;font-weight:700;color:#074738;">
+        ${esc(licenseKey)}
+      </div>
+      <p style="margin:12px 0 0;color:#4b5563;font-size:14px;">打开 FileBeam Pro 客户端，点击右上角「激活」按钮并粘贴上方激活码即可完成首次联网验签。</p>
+    </div>
+  `.trim();
+  return { subject, text, html };
 }
 
 /**

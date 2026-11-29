@@ -838,6 +838,31 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
     )
 
 
+FILEBEAM_DOWNLOAD_META = "v1.0.6 · Windows 10/11 64位 · 约 21MB"
+FILEBEAM_DOWNLOAD_PRIMARY = {
+    "label": "免费下载 Windows 版（蓝奏云免登录直下）",
+    "short_label": "免费下载 Windows 版（蓝奏云）",
+    "url": "https://wwamg.lanzn.com/iRsT34hn4nwj",
+    "pwd": "4uif",
+}
+FILEBEAM_DOWNLOAD_MIRRORS = [
+    {"name": "123云盘", "url": "https://1842194107.share.123pan.cn/123pan/ot80Td-S0vo3?pwd=9reL", "pwd": "9reL"},
+    {"name": "夸克网盘", "url": "https://pan.quark.cn/s/eb7ac0b5deef", "pwd": "2yDG"},
+    {"name": "百度网盘", "url": "https://pan.baidu.com/s/1P5_9ltkbZW80lM5Fht9ziQ?pwd=yz7w", "pwd": "yz7w"},
+]
+
+
+def filebeam_mirrors_html() -> str:
+    links = []
+    for item in FILEBEAM_DOWNLOAD_MIRRORS:
+        links.append(
+            f'<a class="fb-mirror-link" href="{html.escape(item["url"], quote=True)}" '
+            f'target="_blank" rel="noopener noreferrer">'
+            f'{html.escape(item["name"])}<span>提取码 {html.escape(item["pwd"])}</span></a>'
+        )
+    return "".join(links)
+
+
 def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str]:
     version = text_value(tool.meta, "version", "1.0.6")
     summary = text_value(tool.meta, "summary")
@@ -860,10 +885,24 @@ def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str
       <div class="tag-row">{tag_html("跨设备效率")}{tag_html("单包二合一", True)}</div>
       <h1>FileBeam — 局域网极速文件互传（单包二合一版）</h1>
       <p class="summary">华为鸿蒙 / Android / iOS 手机 ↔ Windows 电脑双向高速互传 · 手机免装 App · 扫码即连 · 输入激活码原地解锁专业版</p>
+      <div class="fb-download-box">
+        <div class="fb-download-main">
+          <a class="button fb-download-btn" href="{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['label'])} ↓</a>
+          <div class="fb-download-meta">
+            <span class="fb-pwd-badge">蓝奏云密码：<code>{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['pwd'])}</code></span>
+            <span>v{html.escape(version)} · Windows 10/11 64位 · 约 21MB</span>
+          </div>
+        </div>
+        <div class="fb-mirror-row" aria-label="备用下载通道">
+          <span class="fb-mirror-label">备用通道：</span>
+          {filebeam_mirrors_html()}
+        </div>
+        <p class="fb-download-tip">💡 基础版免费使用；免费版与专业版为同一安装包，付款获取激活码后在软件内直接解锁 Pro。</p>
+      </div>
       <div class="hero-actions">
         <a class="button accent" href="#checkout">立即下单获取激活码 ¥19.9 ↓</a>
         <a class="button outline" href="#compare">对比免费版与专业版</a>
-        <a class="button light" href="https://github.com/Amerstrong/FileBeam_Lite/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 免费开源版</a>
+        <a class="button outline" href="https://github.com/Amerstrong/FileBeam_Lite/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 开源 Lite 版</a>
       </div>
     </div>
     <aside class="fact-panel" aria-label="FileBeam Pro 关键信息">
@@ -1139,6 +1178,10 @@ def checkout_html() -> str:
     <label for="checkoutEmail" class="checkout-email-label">联系邮箱（选填，用于订单留档）</label>
     <input type="email" id="checkoutEmail" class="checkout-email-input" placeholder="name@example.com（选填）" autocomplete="email">
   </div>
+  <div class="checkout-email-row">
+    <label for="checkoutRemark" class="checkout-email-label">订单备注（选填，最多 100 字）</label>
+    <input type="text" id="checkoutRemark" class="checkout-email-input" maxlength="100" placeholder="选填：备注信息（最多 100 字）">
+  </div>
   <div class="checkout-payment">
     <span class="alipay-badge">支付宝</span>
     <span>支付宝（电脑网站支付）</span>
@@ -1163,6 +1206,7 @@ def checkout_html() -> str:
     <div class="checkout-order">
       <div><span>订单号</span><strong id="modalOrder">-</strong></div>
       <div><span>商品套餐</span><strong id="modalProduct">-</strong></div>
+      <div id="modalRemarkRow" style="display:none"><span>订单备注</span><strong id="modalRemark"></strong></div>
     </div>
     <div class="checkout-polling" id="modalPollingBox">
       <div class="checkout-spinner" aria-hidden="true"></div>
@@ -1178,6 +1222,13 @@ def checkout_html() -> str:
       <div class="license-key-box">
         <code id="modalLicenseKey">FB-XXXXXXXX-XXXXXXXX</code>
         <button type="button" class="copy-license-btn" id="copyLicenseBtn">一键复制</button>
+      </div>
+      <div class="modal-download-box">
+        <div class="modal-download-title">还没安装客户端？立即下载 FileBeam（免费/专业版通用）</div>
+        <a class="button small modal-download-primary" href="{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['short_label'])} · 密码 {html.escape(FILEBEAM_DOWNLOAD_PRIMARY['pwd'])} ↓</a>
+        <div class="fb-mirror-row modal-mirror-row">
+          {filebeam_mirrors_html()}
+        </div>
       </div>
       <ol class="activation-guide">
         <li>打开 <strong>FileBeam Pro</strong> 客户端，点击右上角「🔑 激活」按钮；</li>
@@ -1204,6 +1255,7 @@ def checkout_html() -> str:
   var total = document.getElementById('checkoutTotal');
   var submit = document.getElementById('checkoutSubmit');
   var emailInput = document.getElementById('checkoutEmail');
+  var remarkInput = document.getElementById('checkoutRemark');
   var errBox = document.getElementById('checkoutError');
   var recoverBtn = document.getElementById('recoverOrderBtn');
   var modal = document.getElementById('checkoutModal');
@@ -1214,6 +1266,8 @@ def checkout_html() -> str:
   var lookupSubmit = document.getElementById('lookupOrderSubmit');
   var modalOrder = document.getElementById('modalOrder');
   var modalProduct = document.getElementById('modalProduct');
+  var modalRemarkRow = document.getElementById('modalRemarkRow');
+  var modalRemark = document.getElementById('modalRemark');
   var pollingBox = document.getElementById('modalPollingBox');
   var pollingText = document.getElementById('modalPollingText');
   var payLinkWrap = document.getElementById('modalPayLinkWrap');
@@ -1252,10 +1306,23 @@ def checkout_html() -> str:
     errBox.style.display = 'none';
   }}
 
+  function setModalRemark(text) {{
+    if (!modalRemarkRow || !modalRemark) return;
+    var clean = text ? String(text).trim() : '';
+    if (clean) {{
+      modalRemark.textContent = clean;
+      modalRemarkRow.style.display = 'flex';
+    }} else {{
+      modalRemark.textContent = '';
+      modalRemarkRow.style.display = 'none';
+    }}
+  }}
+
   if (submit) {{
     submit.addEventListener('click', function(){{
       clearError();
       var email = emailInput ? emailInput.value.trim() : '';
+      var remark = remarkInput ? remarkInput.value.trim().slice(0, 100) : '';
       submit.disabled = true;
       submit.textContent = '正在创建订单...';
 
@@ -1272,7 +1339,7 @@ def checkout_html() -> str:
       fetch(API_BASE + '/api/pay/create', {{
         method: 'POST',
         headers: {{ 'Content-Type': 'application/json' }},
-        body: JSON.stringify({{ product_id: selectedId, email: email }})
+        body: JSON.stringify({{ product_id: selectedId, email: email, remark: remark }})
       }})
       .then(function(res){{ return res.json(); }})
       .then(function(data){{
@@ -1288,7 +1355,7 @@ def checkout_html() -> str:
             payLinkWrap.style.display = 'block';
           }}
           if (lookupBox) lookupBox.style.display = 'none';
-          startPolling(data.order_no, true);
+          startPolling(data.order_no, true, data.remark || remark);
         }} else {{
           if (payWin && !payWin.closed) payWin.close();
           showError((data && data.message) || '创建支付订单失败，请稍后重试');
@@ -1303,13 +1370,14 @@ def checkout_html() -> str:
     }});
   }}
 
-  function startPolling(orderNo, showPayLink) {{
+  function startPolling(orderNo, showPayLink, initialRemark) {{
     if (!modal || !orderNo) return;
     if (pollTimer) clearInterval(pollTimer);
     if (modalTitle) modalTitle.textContent = showPayLink ? '等待支付中' : '支付结果查询';
     if (payLinkWrap && !showPayLink) payLinkWrap.style.display = 'none';
     modalOrder.textContent = orderNo;
     modalProduct.textContent = '查询中...';
+    setModalRemark(initialRemark || '');
     pollingBox.style.display = 'flex';
     successBox.style.display = 'none';
     timeoutBox.style.display = 'none';
@@ -1326,6 +1394,9 @@ def checkout_html() -> str:
         .then(function(data){{
           if (data && data.product_id) {{
             modalProduct.textContent = PRODUCT_NAMES[data.product_id] || data.product_id;
+          }}
+          if (data && typeof data.remark === 'string' && data.remark.trim()) {{
+            setModalRemark(data.remark);
           }}
           if (data && data.status === 'PAID' && data.license_key) {{
             clearInterval(pollTimer);

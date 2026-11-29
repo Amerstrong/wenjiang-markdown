@@ -475,12 +475,14 @@ function renderOrders(orders) {
     const status = o.status === 'done'
       ? '<span class="tag-done">已激活</span>'
       : '<span class="tag-pending">待处理</span>';
-    const note = o.note
-      ? `<div style="font-size:.7rem;color:var(--text2);margin-top:3px">${escHtml(o.note)}</div>`
+    const remarkVal = o.remark || o.note || '';
+    const note = remarkVal
+      ? `<div style="font-size:.7rem;color:var(--text2);margin-top:3px">备注：${escHtml(remarkVal)}</div>`
       : '';
 
     // 来源渠道标签
     const chMap = {
+      'alipay':      '💳 支付宝',
       'xianyu':      '🐟 闲鱼',
       'xianyu-app':  '🐟 闲鱼App',
       'website':     '🌐 官网',
@@ -542,7 +544,7 @@ function updateStats(orders) {
 }
 
 function escHtml(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 // Enter key on password

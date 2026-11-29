@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="FileBeam Pro｜局域网极速文件互传（单包二合一，¥19.9 终身）">
   <meta name="twitter:description" content="FileBeam 支持鸿蒙/Android/iOS 手机与 Windows 电脑局域网极速互传，免费开箱即用，输入激活码原地解锁 Pro 专业版（大文件、ZIP 打包、共享库安全锁、断点续传）。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FileBeam","description":"FileBeam 是华为鸿蒙 / Android / iOS 手机与 Windows 电脑之间的局域网极速互传工具。免费开箱即用，输入激活码即可原地解锁 Pro 专业版。","applicationCategory":"跨设备效率","operatingSystem":"Windows 10 / 11","softwareVersion":"1.0.6","downloadUrl":"https://github.com/Amerstrong/FileBeam_Lite/releases/latest","url":"https://wojingfang.cn/tools/filebeam.html","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"免费使用","price":"0","priceCurrency":"CNY","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"基础版免费 / Pro 个人终身 ¥19.9","price":"19.9","priceCurrency":"CNY","url":"https://wojingfang.cn/tools/filebeam.html"}],"author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"},"sameAs":["https://github.com/Amerstrong/FileBeam_Lite"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FileBeam","description":"FileBeam 是华为鸿蒙 / Android / iOS 手机与 Windows 电脑之间的局域网极速互传工具。免费开箱即用，输入激活码即可原地解锁 Pro 专业版。","applicationCategory":"跨设备效率","operatingSystem":"Windows 10 / 11","softwareVersion":"1.0.6","downloadUrl":"https://wwamg.lanzn.com/iRsT34hn4nwj","url":"https://wojingfang.cn/tools/filebeam.html","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":[{"@type":"Offer","name":"免费使用","price":"0","priceCurrency":"CNY","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"基础版免费 / Pro 个人终身 ¥19.9","price":"19.9","priceCurrency":"CNY","url":"https://wojingfang.cn/tools/filebeam.html"}],"author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"},"sameAs":["https://github.com/Amerstrong/FileBeam_Lite"]}</script>
   <style>
 *,
 *::before,
@@ -2207,6 +2207,144 @@ input {
   font-size: 1.22rem;
 }
 
+/* FileBeam 首屏下载区与弹窗下载区块 */
+.fb-download-box {
+  margin: 22px 0 6px;
+  padding: 18px 20px;
+  border: 1px solid #cfe2da;
+  border-radius: 16px;
+  background: var(--paper-soft);
+}
+
+.fb-download-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.fb-download-btn {
+  font-size: 0.98rem;
+  padding: 12px 22px;
+  box-shadow: 0 8px 20px rgba(13, 107, 85, 0.18);
+}
+
+.fb-download-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.fb-pwd-badge code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.fb-mirror-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.fb-mirror-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fb-mirror-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.fb-mirror-link span {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.76rem;
+}
+
+.fb-mirror-link:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.fb-download-tip {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.checkout-modal-panel {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-download-box {
+  margin: 14px 0;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+}
+
+.modal-download-title {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.modal-download-primary {
+  width: 100%;
+  text-align: center;
+}
+
+.modal-mirror-row {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+@media (max-width: 700px) {
+  .fb-download-box {
+    padding: 15px 14px;
+  }
+
+  .fb-download-btn {
+    width: 100%;
+  }
+
+  .fb-mirror-row {
+    gap: 6px;
+  }
+
+  .fb-mirror-link {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+  }
+}
+
 .pro-upgrade-list {
   display: grid;
   gap: 12px;
@@ -2269,10 +2407,24 @@ input {
       <div class="tag-row"><span class="tag">跨设备效率</span><span class="tag warm">单包二合一</span></div>
       <h1>FileBeam — 局域网极速文件互传（单包二合一版）</h1>
       <p class="summary">华为鸿蒙 / Android / iOS 手机 ↔ Windows 电脑双向高速互传 · 手机免装 App · 扫码即连 · 输入激活码原地解锁专业版</p>
+      <div class="fb-download-box">
+        <div class="fb-download-main">
+          <a class="button fb-download-btn" href="https://wwamg.lanzn.com/iRsT34hn4nwj" target="_blank" rel="noopener noreferrer">免费下载 Windows 版（蓝奏云免登录直下） ↓</a>
+          <div class="fb-download-meta">
+            <span class="fb-pwd-badge">蓝奏云密码：<code>4uif</code></span>
+            <span>v1.0.6 · Windows 10/11 64位 · 约 21MB</span>
+          </div>
+        </div>
+        <div class="fb-mirror-row" aria-label="备用下载通道">
+          <span class="fb-mirror-label">备用通道：</span>
+          <a class="fb-mirror-link" href="https://1842194107.share.123pan.cn/123pan/ot80Td-S0vo3?pwd=9reL" target="_blank" rel="noopener noreferrer">123云盘<span>提取码 9reL</span></a><a class="fb-mirror-link" href="https://pan.quark.cn/s/eb7ac0b5deef" target="_blank" rel="noopener noreferrer">夸克网盘<span>提取码 2yDG</span></a><a class="fb-mirror-link" href="https://pan.baidu.com/s/1P5_9ltkbZW80lM5Fht9ziQ?pwd=yz7w" target="_blank" rel="noopener noreferrer">百度网盘<span>提取码 yz7w</span></a>
+        </div>
+        <p class="fb-download-tip">💡 基础版免费使用；免费版与专业版为同一安装包，付款获取激活码后在软件内直接解锁 Pro。</p>
+      </div>
       <div class="hero-actions">
         <a class="button accent" href="#checkout">立即下单获取激活码 ¥19.9 ↓</a>
         <a class="button outline" href="#compare">对比免费版与专业版</a>
-        <a class="button light" href="https://github.com/Amerstrong/FileBeam_Lite/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 免费开源版</a>
+        <a class="button outline" href="https://github.com/Amerstrong/FileBeam_Lite/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 开源 Lite 版</a>
       </div>
     </div>
     <aside class="fact-panel" aria-label="FileBeam Pro 关键信息">
@@ -2319,6 +2471,10 @@ input {
     <label for="checkoutEmail" class="checkout-email-label">联系邮箱（选填，用于订单留档）</label>
     <input type="email" id="checkoutEmail" class="checkout-email-input" placeholder="name@example.com（选填）" autocomplete="email">
   </div>
+  <div class="checkout-email-row">
+    <label for="checkoutRemark" class="checkout-email-label">订单备注（选填，最多 100 字）</label>
+    <input type="text" id="checkoutRemark" class="checkout-email-input" maxlength="100" placeholder="选填：备注信息（最多 100 字）">
+  </div>
   <div class="checkout-payment">
     <span class="alipay-badge">支付宝</span>
     <span>支付宝（电脑网站支付）</span>
@@ -2343,6 +2499,7 @@ input {
     <div class="checkout-order">
       <div><span>订单号</span><strong id="modalOrder">-</strong></div>
       <div><span>商品套餐</span><strong id="modalProduct">-</strong></div>
+      <div id="modalRemarkRow" style="display:none"><span>订单备注</span><strong id="modalRemark"></strong></div>
     </div>
     <div class="checkout-polling" id="modalPollingBox">
       <div class="checkout-spinner" aria-hidden="true"></div>
@@ -2358,6 +2515,13 @@ input {
       <div class="license-key-box">
         <code id="modalLicenseKey">FB-XXXXXXXX-XXXXXXXX</code>
         <button type="button" class="copy-license-btn" id="copyLicenseBtn">一键复制</button>
+      </div>
+      <div class="modal-download-box">
+        <div class="modal-download-title">还没安装客户端？立即下载 FileBeam（免费/专业版通用）</div>
+        <a class="button small modal-download-primary" href="https://wwamg.lanzn.com/iRsT34hn4nwj" target="_blank" rel="noopener noreferrer">免费下载 Windows 版（蓝奏云） · 密码 4uif ↓</a>
+        <div class="fb-mirror-row modal-mirror-row">
+          <a class="fb-mirror-link" href="https://1842194107.share.123pan.cn/123pan/ot80Td-S0vo3?pwd=9reL" target="_blank" rel="noopener noreferrer">123云盘<span>提取码 9reL</span></a><a class="fb-mirror-link" href="https://pan.quark.cn/s/eb7ac0b5deef" target="_blank" rel="noopener noreferrer">夸克网盘<span>提取码 2yDG</span></a><a class="fb-mirror-link" href="https://pan.baidu.com/s/1P5_9ltkbZW80lM5Fht9ziQ?pwd=yz7w" target="_blank" rel="noopener noreferrer">百度网盘<span>提取码 yz7w</span></a>
+        </div>
       </div>
       <ol class="activation-guide">
         <li>打开 <strong>FileBeam Pro</strong> 客户端，点击右上角「🔑 激活」按钮；</li>
@@ -2384,6 +2548,7 @@ input {
   var total = document.getElementById('checkoutTotal');
   var submit = document.getElementById('checkoutSubmit');
   var emailInput = document.getElementById('checkoutEmail');
+  var remarkInput = document.getElementById('checkoutRemark');
   var errBox = document.getElementById('checkoutError');
   var recoverBtn = document.getElementById('recoverOrderBtn');
   var modal = document.getElementById('checkoutModal');
@@ -2394,6 +2559,8 @@ input {
   var lookupSubmit = document.getElementById('lookupOrderSubmit');
   var modalOrder = document.getElementById('modalOrder');
   var modalProduct = document.getElementById('modalProduct');
+  var modalRemarkRow = document.getElementById('modalRemarkRow');
+  var modalRemark = document.getElementById('modalRemark');
   var pollingBox = document.getElementById('modalPollingBox');
   var pollingText = document.getElementById('modalPollingText');
   var payLinkWrap = document.getElementById('modalPayLinkWrap');
@@ -2432,10 +2599,23 @@ input {
     errBox.style.display = 'none';
   }
 
+  function setModalRemark(text) {
+    if (!modalRemarkRow || !modalRemark) return;
+    var clean = text ? String(text).trim() : '';
+    if (clean) {
+      modalRemark.textContent = clean;
+      modalRemarkRow.style.display = 'flex';
+    } else {
+      modalRemark.textContent = '';
+      modalRemarkRow.style.display = 'none';
+    }
+  }
+
   if (submit) {
     submit.addEventListener('click', function(){
       clearError();
       var email = emailInput ? emailInput.value.trim() : '';
+      var remark = remarkInput ? remarkInput.value.trim().slice(0, 100) : '';
       submit.disabled = true;
       submit.textContent = '正在创建订单...';
 
@@ -2452,7 +2632,7 @@ input {
       fetch(API_BASE + '/api/pay/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product_id: selectedId, email: email })
+        body: JSON.stringify({ product_id: selectedId, email: email, remark: remark })
       })
       .then(function(res){ return res.json(); })
       .then(function(data){
@@ -2468,7 +2648,7 @@ input {
             payLinkWrap.style.display = 'block';
           }
           if (lookupBox) lookupBox.style.display = 'none';
-          startPolling(data.order_no, true);
+          startPolling(data.order_no, true, data.remark || remark);
         } else {
           if (payWin && !payWin.closed) payWin.close();
           showError((data && data.message) || '创建支付订单失败，请稍后重试');
@@ -2483,13 +2663,14 @@ input {
     });
   }
 
-  function startPolling(orderNo, showPayLink) {
+  function startPolling(orderNo, showPayLink, initialRemark) {
     if (!modal || !orderNo) return;
     if (pollTimer) clearInterval(pollTimer);
     if (modalTitle) modalTitle.textContent = showPayLink ? '等待支付中' : '支付结果查询';
     if (payLinkWrap && !showPayLink) payLinkWrap.style.display = 'none';
     modalOrder.textContent = orderNo;
     modalProduct.textContent = '查询中...';
+    setModalRemark(initialRemark || '');
     pollingBox.style.display = 'flex';
     successBox.style.display = 'none';
     timeoutBox.style.display = 'none';
@@ -2506,6 +2687,9 @@ input {
         .then(function(data){
           if (data && data.product_id) {
             modalProduct.textContent = PRODUCT_NAMES[data.product_id] || data.product_id;
+          }
+          if (data && typeof data.remark === 'string' && data.remark.trim()) {
+            setModalRemark(data.remark);
           }
           if (data && data.status === 'PAID' && data.license_key) {
             clearInterval(pollTimer);

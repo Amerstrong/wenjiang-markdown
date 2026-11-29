@@ -12,8 +12,8 @@ price: "19.9"
 price_label: 基础版免费 / Pro 个人终身 ¥19.9
 is_free: true
 license_label: 基础版 MIT 开源 / Pro 个人终身买断
-download_url: https://github.com/Amerstrong/FileBeam_Lite/releases/latest
-download_label: 下载 FileBeam Lite
+download_url: https://wwamg.lanzn.com/iRsT34hn4nwj
+download_label: 免费下载 Windows 版（蓝奏云）
 repo_url: https://github.com/Amerstrong/FileBeam_Lite
 featured: true
 pain: 手机与电脑传文件要登录账号、装 App 或上传公网云盘；大文件与批量素材更麻烦。
