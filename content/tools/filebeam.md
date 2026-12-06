@@ -6,14 +6,14 @@ tagline: 单包二合一 · 局域网极速文件互传
 summary: FileBeam 是华为鸿蒙 / Android / iOS 手机与 Windows 电脑之间的局域网极速互传工具。免费开箱即用，输入激活码即可原地解锁 Pro 专业版。
 category: 跨设备效率
 status: 免费开箱即用 / Pro 原地解锁
-version: "1.0.6"
+version: "1.1.1"
 platform: Windows 10 / 11
 price: "19.9"
 price_label: 基础版免费 / Pro 个人终身 ¥19.9
 is_free: true
 license_label: 基础版 MIT 开源 / Pro 个人终身买断
-download_url: https://wwamg.lanzn.com/iRsT34hn4nwj
-download_label: 免费下载 Windows 版（蓝奏云）
+download_url: https://wwamg.lanzn.com/iJQBU4iq1x8b
+download_label: 免费下载 Windows 版 v1.1.1（蓝奏云）
 repo_url: https://github.com/Amerstrong/FileBeam_Lite
 featured: true
 pain: 手机与电脑传文件要登录账号、装 App 或上传公网云盘；大文件与批量素材更麻烦。
@@ -41,7 +41,7 @@ features:
 <ol class="pro-upgrade-list">
 <li><strong>🚀 突破大小限制，GB 级大视频/压缩包秒传</strong><p>免费基础版限制单文件上限；Pro 专业版彻底解除限制，支持高清视频、设计工程、大型安装包极速直传。</p></li>
 <li><strong>🔒 电脑端「共享库安全锁」，防止他人扫码偷看隐私</strong><p>第 1 台扫码的手机自动绑定为专属主设备；第 2 台及后续访客手机扫码仅可向电脑发送文件，完全不可见也无法下载您 shared/ 和 received/ 中的文件。电脑端支持一键逐台授权/锁定或设置独立解锁密码。</p></li>
-<li><strong>📦 文件夹打包 ZIP & 一键全部接收</strong><p>支持目录打包为 ZIP 一键下载，或一键批量接收全部文件，告别几十个文件逐一点下载的繁琐。</p></li>
+<li><strong>📦 文件夹打包 ZIP & 一键全部接收</strong><p>支持目录打包为 ZIP 一键下载，或一键批量接收全部文件，告别几十个文件逐一点下载的繁琐；下载完成后显示精确到分/秒/毫秒的用时。</p></li>
 <li><strong>🗑️ 接收清单一键清空（不删本地文件）</strong><p>电脑端「接收」清单太长时支持一键清空列表，100% 保留 received/ 磁盘文件不删除，新收文件正常显示，随时可一键恢复查看历史文件。</p></li>
 <li><strong>⚡ 代理环境原生兼容 + 断网续传 + 手机防锁屏</strong><p>自动屏蔽 Sing-Box / Clash / WireGuard 等虚拟 TUN 网卡，支持 PNA 跨域放行，开着代理也能用；512KB~8MB 自适应分片 + 断点续传 + Screen Wake Lock 防息屏。</p></li>
 </ol>
@@ -55,7 +55,7 @@ features:
 | 手机免装 App 扫码直连 | 支持 | 支持 |
 | 局域网免流量高速互传 | 支持 | 支持 |
 | 代理 / VPN 环境兼容 & 自动端口避让 | 支持 | 支持 |
-| 单文件大小上限 | 受限（Lite 10MB / 基础版 100MB） | 无限制（支持数 GB 大文件） |
+| 单文件大小上限 | 受限（Lite 10MB / 基础版 20MB） | 无限制（支持数 GB 大文件） |
 | 电脑端共享库安全锁（防他人扫码偷看） | 默认保护 | 完整设备权限管理 + 独立解锁密码 |
 | 文件夹打包 ZIP 下载 / 一键全量接收 | 不支持 | 支持 |
 | 自适应大分片 & 断点续传 | 基础分片 | 512KB~8MB 自适应 + 秒级断点续传 |

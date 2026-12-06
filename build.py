@@ -838,17 +838,16 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
     )
 
 
-FILEBEAM_DOWNLOAD_META = "v1.0.6 · Windows 10/11 64位 · 约 21MB"
+FILEBEAM_DOWNLOAD_META = "FileBeam_Pro_1.1.1_win64.zip · Windows 10/11 64位 · 约 21MB"
 FILEBEAM_DOWNLOAD_PRIMARY = {
-    "label": "免费下载 Windows 版（蓝奏云免登录直下）",
+    "label": "免费下载 Windows 版 v1.1.1（蓝奏云免登录直下）",
     "short_label": "免费下载 Windows 版（蓝奏云）",
-    "url": "https://wwamg.lanzn.com/iRsT34hn4nwj",
-    "pwd": "4uif",
+    "url": "https://wwamg.lanzn.com/iJQBU4iq1x8b",
+    "pwd": "66pc",
 }
 FILEBEAM_DOWNLOAD_MIRRORS = [
-    {"name": "123云盘", "url": "https://1842194107.share.123pan.cn/123pan/ot80Td-S0vo3?pwd=9reL", "pwd": "9reL"},
-    {"name": "夸克网盘", "url": "https://pan.quark.cn/s/eb7ac0b5deef", "pwd": "2yDG"},
-    {"name": "百度网盘", "url": "https://pan.baidu.com/s/1P5_9ltkbZW80lM5Fht9ziQ?pwd=yz7w", "pwd": "yz7w"},
+    {"name": "百度网盘", "url": "https://pan.baidu.com/s/1nNdpvkUElkJQwu_rHLKteQ?pwd=1t7a", "pwd": "1t7a"},
+    {"name": "夸克网盘", "url": "https://pan.quark.cn/s/09e76200417d?pwd=hdhN", "pwd": "hdhN"},
 ]
 
 
@@ -864,7 +863,7 @@ def filebeam_mirrors_html() -> str:
 
 
 def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str]:
-    version = text_value(tool.meta, "version", "1.0.6")
+    version = text_value(tool.meta, "version", "1.1.1")
     summary = text_value(tool.meta, "summary")
     body_html = render_markdown(tool.body)
     related_posts = [post for post in posts if text_value(post.meta, "related_tool") == tool.slug]
@@ -890,14 +889,14 @@ def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str
           <a class="button fb-download-btn" href="{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['label'])} ↓</a>
           <div class="fb-download-meta">
             <span class="fb-pwd-badge">蓝奏云密码：<code>{html.escape(FILEBEAM_DOWNLOAD_PRIMARY['pwd'])}</code></span>
-            <span>v{html.escape(version)} · Windows 10/11 64位 · 约 21MB</span>
+            <span>FileBeam_Pro_{html.escape(version)}_win64.zip · Windows 10/11 64位 · 约 21MB</span>
           </div>
         </div>
         <div class="fb-mirror-row" aria-label="备用下载通道">
           <span class="fb-mirror-label">备用通道：</span>
           {filebeam_mirrors_html()}
         </div>
-        <p class="fb-download-tip">💡 基础版免费使用；免费版与专业版为同一安装包，付款获取激活码后在软件内直接解锁 Pro。</p>
+        <p class="fb-download-tip">💡 基础版免费使用（单文件上限 20MB）；Pro 版不限大小，支持一键全部接收、文件夹打包 ZIP 与毫秒级下载用时。免费版与专业版为同一安装包，付款获取激活码后在软件内直接解锁 Pro。</p>
       </div>
       <div class="hero-actions">
         <a class="button accent" href="#checkout">立即下单获取激活码 ¥19.9 ↓</a>
@@ -1571,7 +1570,7 @@ def build_buy() -> str:
       <strong id="activate-title">购买后如何激活？</strong>
       <ol>
         <li>在收银台确认订单并完成支付宝付款。</li>
-        <li>后台核验后，将【FileBeam Pro 123云盘高速下载链接 + 专属激活码】发送至您的邮箱，不需要提供硬件机器码。</li>
+        <li>后台核验后，将【FileBeam Pro 高速下载链接 + 专属激活码】发送至您的邮箱，不需要提供硬件机器码。</li>
         <li>下载解压并打开 FileBeam Pro 客户端，点击右上角钥匙/激活按钮输入激活码并完成首次联网验签。</li>
         <li>激活服务确认激活码有效后，客户端会在 `FileBeam_Pro.exe` 同级目录写入带签名的 `license.dat`。</li>
         <li>支持个人多台电脑通用（家里、单位均可使用），重装系统或换电脑只需重新输入原激活码即可，永久有效。</li>

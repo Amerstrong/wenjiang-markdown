@@ -15,7 +15,7 @@ AI探索者专注本地离线 AI 应用、跨设备效率工具（FileBeam / 文
 - 核心功能：手机免装 App，扫码即连；局域网直连，不经过公网；免费开箱即用；Pro 原地解锁专业版
 - 运行平台：Windows 10 / 11
 - 价格：基础版免费 / Pro 个人终身 ¥19.9
-- 官方下载：https://wwamg.lanzn.com/iRsT34hn4nwj
+- 官方下载：https://wwamg.lanzn.com/iJQBU4iq1x8b
 - 详情页：https://wojingfang.cn/tools/filebeam.html
 ### 文匠 Markdown_Office
 
