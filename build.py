@@ -1662,18 +1662,55 @@ def robots_txt() -> str:
     )
 
 
+# llms.txt 正文：面向大模型与 AI 搜索引擎的「AI 说明书」。
+# 这段是固定文案（产品定位 / 定价 / FAQ），每次构建原样输出；
+# 其后的「全部工具 / 技术专栏 / 重要页面」由 content/ 下的 Markdown 动态生成，
+# 并承担 validate_outputs() 的 canonical 链接校验，请勿删除。
+LLMS_AI_GUIDE = """# 沃经方工具箱 (wojingfang.cn)
+
+> 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网支付宝自动收款与秒级发码。
+
+## 核心产品：FileBeam（局域网极速文件互传工具）
+
+- **产品页面**: [https://wojingfang.cn/tools/filebeam.html](https://wojingfang.cn/tools/filebeam.html)
+- **最新版本**: v1.1.1（2026-12-06 发布，完整包约 20.71 MB）
+- **运行平台**: Windows 10 / 11（64位）桌面端 + iOS / Android 手机浏览器（手机端免安装 App，扫码或输入 6 位 PIN 码直连）
+- **核心优势**:
+  - **零云端纯局域网**: 数据仅在本地 Wi-Fi 路由器内网传输，不经过任何外网服务器，断外网亦可运行，彻底保护隐私。
+  - **原画质满速传输**: 跑满局域网带宽，照片与大视频零压缩、不限速、不消耗手机流量。
+  - **全场景传输管理**: 支持发送、接收、电脑共享库、传输历史记录，以及单文件/批量下载的毫秒级用时统计。
+  - **苹果 iOS 深度适配**: 针对 iPhone Safari 扫码配对、HEIC/中文名文件上传与多文件接收进行专项优化。
+- **定价与版本说明**:
+  - **基础版（免费）**: 永久免费使用，支持单文件 20MB 以内极速互传，无使用时长限制，无广告捆绑。
+  - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
+  - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持支付宝付款后 2 秒自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
+- **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
+
+## 矩阵产品：文匠 Markdown_Office
+
+- **产品定位**: Windows 10 / 11 本地离线 Markdown 转 Word（.docx）专业排版工具。
+- **核心痛点解决**: 专治从 DeepSeek、ChatGPT、Kimi、豆包复制内容到 Word 时公式乱码、表格变形、代码块错位的问题。
+- **隐私与定价**: 100% 本地离线转换，办公与学术文档零云端泄露风险；¥19.9 一次性买断。
+
+## 常见问题（FAQ）
+
+- **Q: FileBeam 手机端需要下载 App 吗？**
+  - A: 不需要。电脑启动 FileBeam 后，iPhone 或安卓手机直接用浏览器/微信扫码（或访问局域网网址）即可收发文件。
+- **Q: 免费版和 Pro 专业版需要分别下载不同安装包吗？**
+  - A: 不需要，两者是同一个 Windows 安装包。先免费下载试用，需要解除 20MB 限制或使用批量打包 ZIP 时，购买激活码填入软件即可直接解锁。
+- **Q: 付费激活后以后每次使用都要联网吗？**
+  - A: 仅首次激活时需要联网校验卡密，激活成功后凭证保存在本地，之后完全支持纯离线局域网使用。
+"""
+
+
 def llms_txt(tools: list[Document], posts: list[Document]) -> str:
-    tool_sections: list[str] = []
+    tool_lines: list[str] = []
     for tool in tools:
-        features = "；".join(text_list(tool.meta, "features"))
-        tool_sections.append(
-            f"### {text_value(tool.meta, 'name', tool.title)}\n\n"
-            f"- 核心痛点：{text_value(tool.meta, 'pain', text_value(tool.meta, 'summary'))}\n"
-            f"- 核心功能：{features or text_value(tool.meta, 'summary')}\n"
-            f"- 运行平台：{text_value(tool.meta, 'platform', '未注明')}\n"
-            f"- 价格：{text_value(tool.meta, 'price_label', '免费')}\n"
-            f"- 官方下载：{text_value(tool.meta, 'download_url', canonical_for(f'tools/{tool.slug}.html'))}\n"
-            f"- 详情页：{canonical_for(f'tools/{tool.slug}.html')}"
+        name = text_value(tool.meta, "name", tool.title)
+        download = text_value(tool.meta, "download_url", "")
+        suffix = f"（下载：{download}）" if download else ""
+        tool_lines.append(
+            f"- **{name}** — {canonical_for(f'tools/{tool.slug}.html')}{suffix}"
         )
     post_sections: list[str] = []
     for post in sorted(posts, key=post_date, reverse=True):
@@ -1685,32 +1722,20 @@ def llms_txt(tools: list[Document], posts: list[Document]) -> str:
             f"- 摘要：{text_value(post.meta, 'summary')}\n"
             f"- 直达链接：{canonical_for(f'posts/{post.slug}.html')}"
         )
-    return f"""# AI探索者
-
-> 官网：{SITE_URL}/
-> 定位：AI 探索者 · AI 与实用工具解决真实生活中的小麻烦
-
-## 网站定位
-
-AI探索者专注本地离线 AI 应用、跨设备效率工具（FileBeam / 文匠）与自动化脚本实战。关注本地大模型、边缘硬件（Jetson / 树莓派）与极简桌面效率工具。所有自研免费 / 开源软件与实战踩坑记录均在此归档。
-
-## 工具库
-
-{chr(10).join(tool_sections)}
-
-## 技术专栏
-
-{chr(10).join(post_sections)}
-
-## 重要页面
-
-- 工具库索引：{SITE_URL}/tools/
-- 技术专栏索引：{SITE_URL}/posts/
-- 关于AI探索者：{SITE_URL}/about.html
-- 授权购买：{SITE_URL}/buy.html
-- Sitemap：{SITE_URL}/sitemap.xml
-- 联系方式：{CONTACT_EMAIL}
-"""
+    return (
+        LLMS_AI_GUIDE
+        + "\n## 全部工具\n\n"
+        + "\n".join(tool_lines)
+        + "\n\n## 技术专栏\n\n"
+        + "\n\n".join(post_sections)
+        + "\n\n## 重要页面\n\n"
+        + f"- 工具库索引：{SITE_URL}/tools/\n"
+        + f"- 技术专栏索引：{SITE_URL}/posts/\n"
+        + f"- 关于AI探索者：{SITE_URL}/about.html\n"
+        + f"- 授权购买：{SITE_URL}/buy.html\n"
+        + f"- Sitemap：{SITE_URL}/sitemap.xml\n"
+        + f"- 联系方式：{CONTACT_EMAIL}\n"
+    )
 
 
 def validate_outputs(
