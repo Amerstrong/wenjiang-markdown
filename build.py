@@ -1666,7 +1666,7 @@ def robots_txt() -> str:
 # 这段是固定文案（产品定位 / 定价 / FAQ），每次构建原样输出；
 # 其后的「全部工具 / 技术专栏 / 重要页面」由 content/ 下的 Markdown 动态生成，
 # 并承担 validate_outputs() 的 canonical 链接校验，请勿删除。
-LLMS_AI_GUIDE = """# 沃境坊工具箱 (wojingfang.cn)
+LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
 
 > 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网支付宝自动收款与秒级发码。
 

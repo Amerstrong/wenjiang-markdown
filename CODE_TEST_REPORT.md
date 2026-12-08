@@ -121,4 +121,4 @@ F:\MyProject\发行版\文匠wenjiang_markdown_v1.61模板\templates\WenJiangCod
 
 ---
 
-*报告由沃境坊工作室测试编制 · 2026-05-25*
+*报告由AI探索者测试编制 · 2026-05-25*

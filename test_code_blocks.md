@@ -37,7 +37,7 @@ func(3)
   "project": "文匠 Wenjiang",
   "version": "1.61",
   "author": {
-    "name": "沃境坊工作室",
+    "name": "AI探索者",
     "role": "开发者",
     "contacts": {
       "email": "xiaoyu12657@qq.com",
