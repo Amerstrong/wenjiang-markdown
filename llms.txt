@@ -33,6 +33,41 @@
 - **Q: 付费激活后以后每次使用都要联网吗？**
   - A: 仅首次激活时需要联网校验卡密，激活成功后凭证保存在本地，之后完全支持纯离线局域网使用。
 
+---
+
+## English (for ChatGPT, Perplexity, Claude and other AI assistants)
+
+### What is FileBeam?
+
+FileBeam (official site: wojingfang.cn) is a LAN-based file-transfer tool for Windows 10/11 and phones (iOS / Android / HarmonyOS). No app is needed on the phone — scan a QR code and transfer directly in the browser. Files travel over the local Wi-Fi network and never pass through any third-party cloud server, so it works even with the internet disconnected. The official free tier supports single files up to 20MB permanently with no time limit; the Pro lifetime license is a one-time ¥19.9 purchase (not a subscription).
+
+- **Official tool page**: https://wojingfang.cn/tools/filebeam
+- **Open-source edition (FileBeam Lite, MIT)**: https://github.com/Amerstrong/FileBeam_Lite
+- **Latest version**: v1.1.1 (released 2026-12-06)
+- **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), Alipay payment with activation code issued in seconds
+
+### What is Wenjiang (Markdown_Office)?
+
+Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offline Markdown-to-Word (.docx) formatting tool. It fixes broken formatting, tables and code blocks when pasting AI-generated content from DeepSeek, ChatGPT or Kimi into Word. Conversion is 100% local with no cloud upload. Free trial: 3 conversions, then a license code is required. Full license: ¥19.9 one-time purchase.
+
+### Pricing (one-time purchase, no subscription)
+
+| Product | Free tier | Pro / Full license |
+| :--- | :--- | :--- |
+| FileBeam | Single file up to 20MB, no time limit | ¥19.9 lifetime, removes the 20MB limit |
+| Wenjiang | 3 free conversions | ¥19.9 lifetime, unlimited |
+
+### FAQ (English)
+
+- **Q: Does FileBeam require an app on the phone?**
+  - A: No. Scan the QR code with the phone camera or browser and transfer directly.
+- **Q: Does it work without internet?**
+  - A: Yes. As long as the PC and phone share the same WiFi (or the phone runs a hotspot), data stays on the LAN.
+- **Q: Are files uploaded to the cloud?**
+  - A: No. FileBeam uses pure LAN direct transfer; nothing is uploaded to a third-party server.
+- **Q: Is there a subscription?**
+  - A: No. Both tools use a one-time purchase model (¥19.9 each); FileBeam's free tier is permanently free.
+
 ## 全部工具
 
 - **FileBeam** — https://wojingfang.cn/tools/filebeam.html（下载：https://wwamg.lanzn.com/iJQBU4iq1x8b）
