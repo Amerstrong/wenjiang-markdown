@@ -298,9 +298,10 @@ def brand_mark() -> str:
 def header_html(active: str) -> str:
     links = [
         ("home", "/", "首页"),
-        ("tools", "/tools/", "工具库"),
-        ("posts", "/posts/", "技术专栏"),
-        ("about", "/about.html", "关于AI探索者"),
+        ("wenjiang", "/tools/wenjiang.html", "文匠 Markdown"),
+        ("filebeam", "/tools/filebeam.html", "FileBeam Pro"),
+        ("activate", "/activate.html", "自助激活"),
+        ("posts", "/posts/", "技术博客"),
     ]
     items = "\n".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{label}</a>'
@@ -482,6 +483,21 @@ def post_date(post: Document) -> str:
     return text_value(post.meta, "date", "2026-01-01")
 
 
+def post_row(post: Document) -> str:
+    category = text_value(post.meta, "category", "技术专栏")
+    date = post_date(post)
+    return f"""
+<a class="post-row" href="/posts/{post.slug}.html">
+  <time class="post-row-date" datetime="{html.escape(date)}">{html.escape(date)}</time>
+  <span class="post-row-main">
+    <strong>{html.escape(post.title)}</strong>
+    <em>{html.escape(text_value(post.meta, "summary"))}</em>
+  </span>
+  <span class="post-row-tag">{html.escape(category)}</span>
+  <span class="post-row-arrow" aria-hidden="true">→</span>
+</a>""".strip()
+
+
 def post_card(post: Document) -> str:
     tags = [text_value(post.meta, "category", "技术"), *text_list(post.meta, "tags")[:2]]
     return f"""
@@ -508,25 +524,22 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
       <div class="hero-content">
         <div class="hero-badge">
           <span class="pulse-dot"></span>
-          <span>LOCAL-FIRST · EDGE AI · OPEN TOOLS</span>
+          <span>LOCAL-FIRST · 买断制 · 无订阅</span>
         </div>
         
-        <h1 id="home-title">
-          AI 探索者 <span class="brand-dot">·</span><br>
-          <span class="gradient-text">用实用工具</span> 解决真实生活中的小麻烦
-        </h1>
+        <h1 id="home-title">用实用工具<br>解决真实生活中的小麻烦</h1>
         
         <p class="hero-desc">
-          专注本地离线 AI、跨设备互传（FileBeam / 文匠）与自动化脚本实战。<br>
-          拒绝华而不实的演示，所有免费/开源软件与工程踩坑记录均在此归档。
+          两款 Windows 本地效率工具：文匠把 AI 内容稳定转成 Word，FileBeam 让手机与电脑在同一局域网内直接互传文件。<br>
+          一次购买，永久使用，付款后在线自助获取激活码。
         </p>
 
         <div class="hero-buttons">
-          <a class="btn btn-primary" href="/tools/">
-            进入工具库 <span class="arrow">→</span>
+          <a class="button accent" href="#products">
+            探索效率工具 <span aria-hidden="true">→</span>
           </a>
-          <a class="btn btn-secondary" href="/posts/">
-            阅读技术专栏
+          <a class="button outline" href="/activate.html">
+            订单自助激活
           </a>
         </div>
 
@@ -593,36 +606,75 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
     </div>
   </section>
 
-  <section class="section" aria-labelledby="problems-title">
+  <section class="section" id="products" aria-labelledby="products-title">
     <div class="section-head">
-      <div><span class="section-kicker">WHAT I EXPLORE</span><h2 id="problems-title">从真实麻烦出发，不做炫技演示</h2></div>
-      <p>优先解决每天会遇到、但现有工具又不够顺手的问题，并把构建过程完整记录下来。</p>
+      <div><span class="section-kicker">PRODUCTS</span><h2 id="products-title">两款买断制效率工具</h2></div>
+      <p>本地运行，无需注册账号，付款后在线自助获取激活码。</p>
     </div>
-    <div class="topic-grid">
-      <article class="topic-card">
-        <span class="topic-index">01 / LOCAL AI</span>
-        <h3>本地大模型与离线应用</h3>
-        <p>围绕隐私、可离线运行和低依赖部署，探索本地文档处理、推理服务与桌面 AI 工具。</p>
+    <div class="product-grid">
+      <article class="product-card">
+        <span class="product-badge">Windows · 离线运行</span>
+        <h3>文匠 Markdown_Office</h3>
+        <p>把 ChatGPT、DeepSeek 等模型输出的 Markdown 转成排版完整的 Word，标题、表格、代码块结构不塌陷。</p>
+        <ul class="product-points">
+          <li>完全本地转换，文档不上传</li>
+          <li>代码块等宽字体与底色稳定保留</li>
+          <li>一次购买最多绑定 3 台电脑</li>
+        </ul>
+        <div class="product-foot">
+          <span class="product-price">¥19.90 <small>买断</small></span>
+          <a class="button accent small" href="/tools/wenjiang.html">查看详情 →</a>
+        </div>
       </article>
-      <article class="topic-card">
-        <span class="topic-index">02 / CROSS-DEVICE</span>
-        <h3>跨设备与局域网效率</h3>
-        <p>让手机、电脑和边缘设备在同一网络内直接协作，减少登录、上传和云端中转。</p>
+      <article class="product-card">
+        <span class="product-badge">Windows · 局域网</span>
+        <h3>FileBeam Pro</h3>
+        <p>手机与电脑连同一个 Wi-Fi，扫码即可互传文件，不经过云端服务器，大文件也能稳定跑满局域网带宽。</p>
+        <ul class="product-points">
+          <li>点对点直连，文件不经第三方服务器</li>
+          <li>支持大文件、ZIP 打包与共享库</li>
+          <li>一次购买永久授权</li>
+        </ul>
+        <div class="product-foot">
+          <span class="product-price">¥19.90 <small>买断</small></span>
+          <a class="button accent small" href="/tools/filebeam.html">查看详情 →</a>
+        </div>
       </article>
-      <article class="topic-card">
-        <span class="topic-index">03 / AUTOMATION</span>
-        <h3>自动化脚本与工程发布</h3>
-        <p>把一次性的手工流程做成可测试、可复现、可发布的软件工程，而不是躺在硬盘里的脚本。</p>
-      </article>
+    </div>
+    <div class="bundle-banner">
+      <div class="bundle-copy">
+        <strong>双子星组合包</strong>
+        <span>FileBeam Pro + 文匠 Markdown_Office，两套授权一起拿</span>
+      </div>
+      <div class="bundle-side">
+        <span class="bundle-price">¥29.80 <small>立省 ¥10</small></span>
+        <a class="button accent small" href="/tools/filebeam.html#checkout">立即购买 →</a>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="tools-title">
+  <section class="section" aria-labelledby="flow-title">
     <div class="section-head">
-      <div><span class="section-kicker">TOOL LIBRARY</span><h2 id="tools-title">已经做出来的工具</h2></div>
-      <a class="button outline small" href="/tools/">查看全部工具</a>
+      <div><span class="section-kicker">HOW IT WORKS</span><h2 id="flow-title">付款到激活，三步完成</h2></div>
+      <a class="button outline small" href="/activate.html">前往自助激活</a>
     </div>
-    <div class="tool-grid">{''.join(tool_card(tool) for tool in featured_tools)}</div>
+    <ol class="flow-steps">
+      <li class="flow-step">
+        <span class="flow-num">01</span>
+        <h3>在线下单</h3>
+        <p>在产品页选择支付宝或微信扫码付款，无需注册账号，也不用填写任何个人资料。</p>
+      </li>
+      <li class="flow-step">
+        <span class="flow-num">02</span>
+        <h3>复制机器码</h3>
+        <p>打开软件激活窗口，软件会显示本机机器码，点击复制即可。</p>
+      </li>
+      <li class="flow-step">
+        <span class="flow-num">03</span>
+        <h3>自助生成激活码</h3>
+        <p>把订单号与机器码填进自助激活页，立即拿到激活码。同一订单最多绑定 3 台电脑。</p>
+      </li>
+    </ol>
   </section>
 
   <section class="section" aria-labelledby="posts-title">
@@ -630,7 +682,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
       <div><span class="section-kicker">FIELD NOTES</span><h2 id="posts-title">技术专栏 · 实战踩坑记录</h2></div>
       <a class="button outline small" href="/posts/">查看全部文章</a>
     </div>
-    <div class="post-grid">{''.join(post_card(post) for post in latest_posts)}</div>
+    <div class="post-list">{''.join(post_row(post) for post in latest_posts)}</div>
   </section>
 
   <section class="section" id="about">
@@ -856,7 +908,7 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
             description=description,
             keywords=keywords,
             content=content,
-            active="tools",
+            active=(tool.slug if tool.slug in {"wenjiang", "filebeam"} else "tools"),
             schema=schema,
             image=image,
             page_type="product",
@@ -961,7 +1013,7 @@ def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str
             description=description,
             keywords=keywords,
             content=content,
-            active="tools",
+            active="filebeam",
             schema=schema,
             image="/favicon_io/android-chrome-512x512.png",
             page_type="product",
