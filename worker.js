@@ -1,3 +1,14 @@
+import {
+  normalizeMachineCode,
+  isValidMachineCode,
+  wenjiangKeygen,
+} from './lib/wenjiang.mjs';
+
+// 支持文匠自助激活的产品（组合包含 FileBeam + 文匠）
+const WENJIANG_PRODUCTS = ['wenjiang', 'bundle_pack'];
+// 单订单最多绑定的设备数
+const WENJIANG_MAX_DEVICES = 3;
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -52,6 +63,26 @@ export default {
           return new Response(JSON.stringify({ ok: false, message: '无效的商品 ID' }), { status: 400, headers });
         }
 
+        // 支付渠道：默认支付宝；微信支付通道认证中，先返回结构化提示
+        const payMethod = String(body.pay_method || body.channel || 'alipay').trim().toLowerCase();
+        if (payMethod === 'wechat' || payMethod === 'weixin' || payMethod === 'wxpay') {
+          // TODO(微信支付): 商户号认证通过后，在此调用 Native 下单接口
+          //   POST https://api.mch.weixin.qq.com/v3/pay/transactions/native
+          //   body: { appid, mchid, description: product.subject, out_trade_no, notify_url,
+          //           amount: { total: Math.round(Number(product.amount) * 100), currency: 'CNY' } }
+          //   返回 { ok: true, pay_method: 'wechat', code_url: 'weixin://wxpay/bizpayurl?...' }
+          //   并新增 POST /api/pay/wx-notify 回调（验签 V3 平台证书）
+          return new Response(JSON.stringify({
+            ok: false,
+            status: 'UNAVAILABLE',
+            pay_method: 'wechat',
+            message: '微信支付通道正在认证中，请优先使用支付宝（付款后秒级自动发码）',
+          }), { status: 200, headers });
+        }
+        if (payMethod !== 'alipay') {
+          return new Response(JSON.stringify({ ok: false, message: '暂不支持该支付方式' }), { status: 400, headers });
+        }
+
         const outTradeNo = generateOutTradeNo();
         const { timestamp } = getBeijingTimeParts();
         const createdAt = new Date().toISOString();
@@ -62,6 +93,11 @@ export default {
           .bind(outTradeNo, productId, Number(product.amount), email, remark || null, 'PENDING', createdAt)
           .run();
 
+        // 支付完成后回跳到对应产品页：文匠/组合包回文匠页，FileBeam 回 FileBeam 页
+        const returnPage = (productId === 'wenjiang' || productId === 'bundle_pack')
+          ? '/tools/wenjiang.html'
+          : '/tools/filebeam.html';
+
         const aliParams = {
           app_id: env.ALI_APP_ID,
           method: 'alipay.trade.page.pay',
@@ -71,7 +107,7 @@ export default {
           timestamp,
           version: '1.0',
           notify_url: 'https://wojingfang.cn/api/pay/ali-notify',
-          return_url: 'https://wojingfang.cn/tools/filebeam.html',
+          return_url: `https://wojingfang.cn${returnPage}`,
           biz_content: JSON.stringify({
             out_trade_no: outTradeNo,
             product_code: 'FAST_INSTANT_TRADE_PAY',
@@ -155,7 +191,16 @@ export default {
         }
 
         if (order.status === 'PENDING') {
-          const licenseKey = await generateFileBeamCode(env.FILEBEAM_SECRET_KEY);
+          const productId = order.product_id;
+          const isWenjiang = WENJIANG_PRODUCTS.includes(productId);
+          const isBundle = productId === 'bundle_pack';
+          const needsFileBeam = productId !== 'wenjiang';
+
+          // 文匠单品不发 FB- 码；组合包两者都发
+          const licenseKey = needsFileBeam
+            ? await generateFileBeamCode(env.FILEBEAM_SECRET_KEY)
+            : null;
+
           const tradeNo = paramsObj.trade_no || '';
           const paidAt = new Date().toISOString();
 
@@ -165,10 +210,23 @@ export default {
             .bind('PAID', licenseKey, tradeNo, paidAt, outTradeNo, 'PENDING')
             .run();
 
+          // 文匠 / 组合包：初始化「一码三机」订单绑定槽位
+          let wenjiangMsg = '';
+          if (isWenjiang) {
+            try {
+              await initWenjiangOrder(env, outTradeNo, productId);
+              wenjiangMsg = '\n文匠授权: 已开启（0/3 台，等待用户输入机器码）';
+            } catch (e) {
+              wenjiangMsg = `\n文匠授权初始化失败: ${e.message}`;
+            }
+          }
+
           const remarkLine = order.remark ? `\n备注: ${order.remark}` : '';
+          const licenseLine = licenseKey ? `\n激活码: ${licenseKey}` : '';
+          const bundleLine = isBundle ? '（含文匠授权）' : '';
           await sendFeishu(
             env,
-            `💰【支付宝自动成单】\n订单号: ${outTradeNo}\n商品: ${order.product_id}\n金额: ¥${expectedAmount}\n激活码: ${licenseKey}\n支付宝流水: ${tradeNo}${remarkLine}`
+            `💰【支付宝自动成单】\n订单号: ${outTradeNo}\n商品: ${productId}${bundleLine}\n金额: ¥${expectedAmount}${licenseLine}${wenjiangMsg}\n支付宝流水: ${tradeNo}${remarkLine}`
           );
         }
 
@@ -210,6 +268,152 @@ export default {
         }), { headers });
       } catch (e) {
         return new Response(JSON.stringify({ ok: false, message: '查询订单失败: ' + e.message }), {
+          status: 500,
+          headers,
+        });
+      }
+    }
+
+    // ────────────────────────────────────────
+    // 文匠自助激活：POST /api/activate/wenjiang
+    // Body: { order_no, machine_code }
+    // 规则：订单已支付且属于文匠（wenjiang / bundle_pack）
+    //       同一机器码幂等返回原码；单订单最多 3 台新机器码
+    // ────────────────────────────────────────
+    if (url.pathname === '/api/activate/wenjiang' && request.method === 'POST') {
+      try {
+        if (!env.DB) {
+          return new Response(JSON.stringify({ ok: false, message: 'D1 数据库未绑定' }), { status: 500, headers });
+        }
+        if (!env.ACTIVATION_KV) {
+          return new Response(JSON.stringify({ ok: false, message: 'KV 未绑定' }), { status: 500, headers });
+        }
+        if (!env.WENJIANG_SALT) {
+          return new Response(JSON.stringify({ ok: false, message: '服务端算号密钥未配置（WENJIANG_SALT）' }), { status: 500, headers });
+        }
+
+        let payload = {};
+        try {
+          payload = await request.json();
+        } catch {
+          return new Response(JSON.stringify({ ok: false, message: '请求格式错误' }), { status: 400, headers });
+        }
+
+        const orderNo = String(payload.order_no || '').trim().toUpperCase();
+        const machineCode = normalizeMachineCode(payload.machine_code);
+
+        if (!orderNo) {
+          return new Response(JSON.stringify({ ok: false, message: '请填写订单号' }), { status: 400, headers });
+        }
+        if (!machineCode) {
+          return new Response(JSON.stringify({ ok: false, message: '请填写机器码' }), { status: 400, headers });
+        }
+        if (!isValidMachineCode(machineCode)) {
+          return new Response(JSON.stringify({
+            ok: false,
+            message: '机器码格式不正确：应为 12 位大写字母或数字（0-9、A-F）',
+          }), { status: 400, headers });
+        }
+
+        // 1. 校验 D1 订单
+        const order = await env.DB.prepare(
+          'SELECT out_trade_no, product_id, status FROM orders WHERE out_trade_no = ?'
+        )
+          .bind(orderNo)
+          .first();
+
+        if (!order) {
+          return new Response(JSON.stringify({
+            ok: false, code: 'ORDER_NOT_FOUND', message: '未找到该订单，请核对订单号',
+          }), { status: 404, headers });
+        }
+        if (order.status !== 'PAID') {
+          return new Response(JSON.stringify({
+            ok: false, code: 'ORDER_NOT_PAID', message: '该订单尚未支付成功，请完成支付后再试',
+          }), { status: 403, headers });
+        }
+        if (!WENJIANG_PRODUCTS.includes(order.product_id)) {
+          return new Response(JSON.stringify({
+            ok: false, code: 'PRODUCT_MISMATCH', message: '该订单不包含文匠 Markdown_Office 授权',
+          }), { status: 403, headers });
+        }
+
+        // 2. 读取/初始化订单槽位（兼容历史组合包订单：KV 无记录时现场补建）
+        const orderKey = `wj:order:${orderNo}`;
+        let record = await readJsonKV(env.ACTIVATION_KV, orderKey);
+        if (!record) {
+          record = createWenjiangRecord(orderNo, order.product_id);
+        }
+        if (!Array.isArray(record.machines)) record.machines = [];
+        record.max = WENJIANG_MAX_DEVICES;
+
+        // 3. 幂等：同机器码重复提交直接返回原码，不额外占名额
+        const bound = record.machines.find((m) => m && m.machine_code === machineCode);
+        if (bound && bound.activation_code) {
+          return new Response(JSON.stringify({
+            ok: true,
+            idempotent: true,
+            order_no: orderNo,
+            product_id: record.product_id || order.product_id,
+            machine_code: machineCode,
+            activation_code: bound.activation_code,
+            bound: record.machines.length,
+            max: record.max,
+            message: '该机器码已绑定，返回原激活码',
+          }), { headers });
+        }
+
+        // 4. 设备数上限拦截
+        if (record.machines.length >= WENJIANG_MAX_DEVICES) {
+          return new Response(JSON.stringify({
+            ok: false,
+            code: 'DEVICE_LIMIT_REACHED',
+            order_no: orderNo,
+            bound: record.machines.length,
+            max: record.max,
+            message: `该订单已绑定 ${record.machines.length} 台设备，已达 ${WENJIANG_MAX_DEVICES} 台上限`,
+          }), { status: 409, headers });
+        }
+
+        // 5. 算号并落库
+        const activationCode = wenjiangKeygen(machineCode, env.WENJIANG_SALT);
+        const now = new Date().toISOString();
+        record.machines.push({
+          machine_code: machineCode,
+          activation_code: activationCode,
+          created_at: now,
+        });
+        record.updated_at = now;
+
+        // 先写订单槽位，再写机器码反查索引
+        await writeJsonKV(env.ACTIVATION_KV, orderKey, record);
+        await writeJsonKV(env.ACTIVATION_KV, `wj:mc:${machineCode}`, {
+          order_no: orderNo,
+          activation_code: activationCode,
+          created_at: now,
+        });
+        // 同步旧索引，保证历史 /query 静默查询仍能命中
+        await writeJsonKV(env.ACTIVATION_KV, machineCode, {
+          machineCode,
+          status: 'done',
+          channel: 'wenjiang-self-service',
+          submitTime: now,
+          activationCode,
+          activateTime: now,
+          note: orderNo,
+        });
+
+        return new Response(JSON.stringify({
+          ok: true,
+          order_no: orderNo,
+          product_id: record.product_id || order.product_id,
+          machine_code: machineCode,
+          activation_code: activationCode,
+          bound: record.machines.length,
+          max: record.max,
+        }), { headers });
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false, message: '生成激活码失败: ' + e.message }), {
           status: 500,
           headers,
         });
@@ -474,14 +678,30 @@ export default {
       }
 
       try {
-        let { machineCode, note } = await request.json();
+        let { machineCode, note, product_id } = await request.json();
         if (machineCode) machineCode = machineCode.trim().toUpperCase();
         if (!machineCode) {
           return new Response(JSON.stringify({ success: false, msg: '机器码不能为空' }), { status: 400, headers });
         }
 
-        // 用 HMAC-SHA256 确定性生成激活码
-        const activationCode = await generateActivationCode(machineCode, env.HMAC_SECRET || env.ADMIN_KEY);
+        // 产品类型：filebeam（默认，HMAC 32 位码）或 wenjiang（MD5 16 位码）
+        const productType = String(product_id || 'filebeam').trim().toLowerCase();
+        let activationCode;
+        if (productType === 'wenjiang') {
+          if (!env.WENJIANG_SALT) {
+            return new Response(JSON.stringify({ success: false, msg: '服务端算号密钥未配置（WENJIANG_SALT）' }), { status: 500, headers });
+          }
+          const normalized = normalizeMachineCode(machineCode);
+          if (!isValidMachineCode(normalized)) {
+            return new Response(JSON.stringify({ success: false, msg: '文匠机器码格式不正确：应为 12 位大写字母或数字' }), { status: 400, headers });
+          }
+          machineCode = normalized;
+          activationCode = wenjiangKeygen(normalized, env.WENJIANG_SALT);
+        } else if (productType === 'filebeam') {
+          activationCode = await generateActivationCode(machineCode, env.HMAC_SECRET || env.ADMIN_KEY);
+        } else {
+          return new Response(JSON.stringify({ success: false, msg: '不支持的产品类型' }), { status: 400, headers });
+        }
 
         // 写入/更新 KV
         const raw = await env.ACTIVATION_KV.get(machineCode);
@@ -559,8 +779,22 @@ export default {
       let mc = url.searchParams.get('code');
       if (!mc) return new Response(JSON.stringify({ success: false, msg: '缺少code' }), { headers });
       mc = mc.trim().toUpperCase();
-      const code = await generateActivationCode(mc, env.HMAC_SECRET || env.ADMIN_KEY);
-      return new Response(JSON.stringify({ success: true, machineCode: mc, activationCode: code }), { headers });
+      const productType = String(url.searchParams.get('product_id') || 'filebeam').trim().toLowerCase();
+      let code;
+      if (productType === 'wenjiang') {
+        if (!env.WENJIANG_SALT) {
+          return new Response(JSON.stringify({ success: false, msg: '服务端算号密钥未配置（WENJIANG_SALT）' }), { status: 500, headers });
+        }
+        const normalized = normalizeMachineCode(mc);
+        if (!isValidMachineCode(normalized)) {
+          return new Response(JSON.stringify({ success: false, msg: '文匠机器码格式不正确' }), { status: 400, headers });
+        }
+        mc = normalized;
+        code = wenjiangKeygen(normalized, env.WENJIANG_SALT);
+      } else {
+        code = await generateActivationCode(mc, env.HMAC_SECRET || env.ADMIN_KEY);
+      }
+      return new Response(JSON.stringify({ success: true, product_id: productType, machineCode: mc, activationCode: code }), { headers });
     }
 
     // ────────────────────────────────────────
@@ -652,6 +886,7 @@ export default {
 
 const PAY_PRODUCTS = {
   filebeam_pro: { amount: '19.90', subject: 'FileBeam Pro 终身版' },
+  wenjiang: { amount: '19.90', subject: '文匠 Markdown_Office 终身版' },
   bundle_pack: { amount: '29.80', subject: '双子星组合包（FileBeam Pro + 文匠）' },
   test_001: { amount: '0.01', subject: 'FileBeam 支付闭环测试' },
 };
@@ -821,6 +1056,47 @@ async function generateActivationCode(machineCode, secret) {
     .join('')
     .toUpperCase();
   return `${hex.slice(0, 8)}-${hex.slice(8, 16)}-${hex.slice(16, 24)}-${hex.slice(24, 32)}`;
+}
+
+/**
+ * 文匠订单绑定槽位记录（一码三机）
+ * KV key: wj:order:<order_no>
+ */
+function createWenjiangRecord(orderNo, productId) {
+  const now = new Date().toISOString();
+  return {
+    order_no: orderNo,
+    product_id: productId,
+    max: WENJIANG_MAX_DEVICES,
+    machines: [],
+    created_at: now,
+    updated_at: now,
+  };
+}
+
+/** 幂等初始化订单槽位；已存在则原样返回，不覆盖已绑定的机器码 */
+async function initWenjiangOrder(env, orderNo, productId) {
+  const key = `wj:order:${orderNo}`;
+  const existing = await readJsonKV(env.ACTIVATION_KV, key);
+  if (existing) return existing;
+  const record = createWenjiangRecord(orderNo, productId);
+  await writeJsonKV(env.ACTIVATION_KV, key, record);
+  return record;
+}
+
+async function readJsonKV(kv, key) {
+  if (!kv) return null;
+  const raw = await kv.get(key);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+async function writeJsonKV(kv, key, value) {
+  await kv.put(key, JSON.stringify(value));
 }
 
 /**

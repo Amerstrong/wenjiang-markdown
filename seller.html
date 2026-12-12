@@ -273,6 +273,13 @@
     <div class="card-title"><span class="dot"></span>一键激活</div>
 
     <div class="field">
+      <label>产品类型</label>
+      <select id="act-product" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font-family:inherit">
+        <option value="filebeam">FileBeam Pro（FB- 32 位码）</option>
+        <option value="wenjiang">文匠 Markdown_Office（16 位码）</option>
+      </select>
+    </div>
+    <div class="field">
       <label>机器码（从闲鱼私信复制）</label>
       <input type="text" id="act-mc" placeholder="粘贴用户发来的机器码"
              maxlength="64" autocomplete="off" spellcheck="false"
@@ -377,6 +384,8 @@ function doLogout() {
 async function doActivate() {
   const mc = document.getElementById('act-mc').value.trim().toUpperCase();
   const note = document.getElementById('act-note').value.trim();
+  const productEl = document.getElementById('act-product');
+  const productId = productEl ? productEl.value : 'filebeam';
   if (!mc) {
     document.getElementById('act-mc').focus();
     document.getElementById('act-mc').style.borderColor = '#f87171';
@@ -399,7 +408,7 @@ async function doActivate() {
         'Content-Type': 'application/json',
         'X-Auth-Key': adminKey
       },
-      body: JSON.stringify({ machineCode: mc, note })
+      body: JSON.stringify({ machineCode: mc, note, product_id: productId })
     });
     const data = await res.json();
 

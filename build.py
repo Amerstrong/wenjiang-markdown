@@ -802,7 +802,7 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
   </header>
   <section class="section" id="details">
     <div class="article-layout">
-      <article class="tool-content">{body_html}{checkout_html() if tool.slug == 'filebeam' else ''}</article>
+      <article class="tool-content">{body_html}{checkout_html() if tool.slug == 'filebeam' else ''}{wenjiang_purchase_html() if tool.slug == 'wenjiang' else ''}</article>
       <aside class="article-aside">
         <strong>快速判断</strong>
         <p>{html.escape(text_value(tool.meta, "quick_take", summary))}</p>
@@ -1516,6 +1516,474 @@ def checkout_html() -> str:
     }});
   }}
 }})();
+</script>"""
+
+
+def wenjiang_purchase_html() -> str:
+    """文匠页收银台 + 自助激活面板（内联脚本，无外部依赖）。"""
+    return """
+<div class="checkout-card" id="wjCheckout">
+  <div class="checkout-head">
+    <span class="section-kicker">ONLINE CHECKOUT</span>
+    <h2>在线收银台</h2>
+    <p>选择套餐并使用支付宝电脑网站支付。付款后订单号会即时显示，填入下方自助面板即可生成激活码。</p>
+  </div>
+  <div class="checkout-hint">💡 <strong>一个订单最多支持绑定 3 台电脑</strong>。付款成功后请复制订单号，填入下方「凭订单号自助生成激活码」面板，输入机器码即可秒级拿到专属激活码。</div>
+  <div class="checkout-plan-list" id="wjPlanList">
+    <label class="plan-option selected" data-name="文匠 Markdown_Office 终身版" data-price="19.90">
+      <input type="radio" name="wjPlan" value="wenjiang" checked>
+      <span class="plan-radio"></span>
+      <span class="plan-copy">
+        <span class="plan-name">文匠 Markdown_Office 终身版 <span class="plan-rec">推荐</span></span>
+        <small class="plan-desc">永久授权 · 一个订单最多绑定 3 台电脑</small>
+      </span>
+      <strong class="plan-price">¥19.90</strong>
+    </label>
+    <label class="plan-option" data-name="双子星组合包" data-price="29.80">
+      <input type="radio" name="wjPlan" value="bundle_pack">
+      <span class="plan-radio"></span>
+      <span class="plan-copy">
+        <span class="plan-name">双子星组合包（FileBeam Pro + 文匠）</span>
+        <small class="plan-desc">两套软件各发独立授权，含文匠 3 台设备额度</small>
+      </span>
+      <strong class="plan-price">¥29.80</strong>
+    </label>
+  </div>
+  <div class="checkout-email-row">
+    <label for="wjEmail" class="checkout-email-label">联系邮箱（选填，用于订单留档）</label>
+    <input type="email" id="wjEmail" class="checkout-email-input" placeholder="name@example.com（选填）" autocomplete="email">
+  </div>
+  <div class="checkout-email-row">
+    <label for="wjRemark" class="checkout-email-label">订单备注（选填，最多 100 字）</label>
+    <input type="text" id="wjRemark" class="checkout-email-input" maxlength="100" placeholder="选填：备注信息（最多 100 字）">
+  </div>
+  <div class="pay-method-row" role="group" aria-label="支付方式">
+    <button type="button" class="pay-method-btn selected" data-method="alipay">
+      <strong>支付宝</strong><span>推荐 · 付款后秒级自动发码</span>
+    </button>
+    <button type="button" class="pay-method-btn disabled" data-method="wechat" aria-disabled="true" title="微信支付通道正在认证中">
+      <strong>微信支付 <em class="pay-badge">认证中 · 即将上线</em></strong><span>通道认证完成后开放</span>
+    </button>
+  </div>
+  <div class="checkout-total">应付金额 <strong id="wjTotal">¥19.90</strong></div>
+  <div class="checkout-error" id="wjError" style="display:none"></div>
+  <button type="button" class="checkout-submit" id="wjSubmit">前往支付宝付款</button>
+  <div class="checkout-recover-row">
+    <button type="button" class="checkout-recover-link" id="wjRecoverBtn">已付款未看到订单号？点击查询</button>
+  </div>
+</div>
+
+<div class="checkout-modal" id="wjModal" role="dialog" aria-modal="true" aria-labelledby="wjModalTitle">
+  <div class="checkout-modal-panel">
+    <button type="button" class="checkout-modal-close" id="wjModalClose" aria-label="关闭">×</button>
+    <span class="alipay-badge">支付宝</span>
+    <h3 id="wjModalTitle">等待支付中</h3>
+    <div class="checkout-lookup-box" id="wjLookupBox" style="display:none">
+      <input type="text" id="wjLookupInput" class="checkout-email-input" placeholder="输入或粘贴订单号">
+      <button type="button" class="button small" id="wjLookupSubmit">查询订单</button>
+    </div>
+    <div class="checkout-order">
+      <div><span>订单号</span><strong id="wjModalOrder">-</strong></div>
+      <div><span>商品套餐</span><strong id="wjModalProduct">-</strong></div>
+    </div>
+    <div class="checkout-polling" id="wjPollingBox">
+      <div class="checkout-spinner" aria-hidden="true"></div>
+      <div class="checkout-polling-body">
+        <p id="wjPollingText">正在等待支付，每 2 秒自动查询入账状态...</p>
+        <div class="checkout-pay-link-wrap" id="wjPayLinkWrap" style="display:none">
+          <a id="wjPayDirectLink" class="button accent small" href="#" target="_blank" rel="noopener noreferrer">如未自动跳转，点此打开支付宝 →</a>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-success-box" id="wjSuccessBox" style="display:none">
+      <div class="success-banner">✅ 支付成功！请用下方订单号生成文匠激活码</div>
+      <div class="wj-order-box">
+        <span class="wj-order-label">您的订单号</span>
+        <code id="wjSuccessOrder">-</code>
+        <button type="button" class="copy-license-btn" id="wjCopyOrder">复制订单号</button>
+      </div>
+      <div class="license-key-box" id="wjFbBox" style="display:none">
+        <span class="wj-order-label">FileBeam 激活码</span>
+        <code id="wjFbKey">-</code>
+        <button type="button" class="copy-license-btn" id="wjCopyFb">一键复制</button>
+      </div>
+      <button type="button" class="checkout-submit" id="wjGoActivate">去输入机器码生成文匠激活码</button>
+    </div>
+    <div class="checkout-timeout-box" id="wjTimeoutBox" style="display:none">
+      <p id="wjTimeoutText">暂未检测到入账确认。如果您已完成付款，请点击下方重新查询。</p>
+      <button type="button" class="checkout-submit" id="wjRetryBtn">重新查询支付结果</button>
+    </div>
+  </div>
+</div>
+
+<div class="checkout-card act-card" id="wjActivate">
+  <div class="checkout-head">
+    <span class="section-kicker">SELF-SERVICE ACTIVATION</span>
+    <h2>凭订单号自助生成激活码</h2>
+    <p>一个订单最多支持绑定 3 台电脑，输入机器码自动生成对应激活码。同一台电脑重复提交会返回原激活码，不额外占用名额。</p>
+  </div>
+  <div class="act-field">
+    <label for="wjOrderInput">订单号</label>
+    <input type="text" id="wjOrderInput" class="checkout-email-input" placeholder="付款成功后显示的订单号，例如 20261212123456" autocomplete="off">
+  </div>
+  <div class="act-field">
+    <label for="wjMachineInput">机器码</label>
+    <input type="text" id="wjMachineInput" class="checkout-email-input" maxlength="32" placeholder="软件「关于」页显示的 12 位机器码，例如 8BDAFEFD90AB" autocomplete="off">
+    <small>带横杠也可以（如 8BD-AFEF-D90A-B），系统会自动识别并转换为大写。</small>
+  </div>
+  <div class="checkout-error" id="wjActError" style="display:none"></div>
+  <button type="button" class="checkout-submit" id="wjActSubmit">一键生成激活码</button>
+  <div class="act-result" id="wjActResult" style="display:none">
+    <div class="act-result-label">您的激活码</div>
+    <code id="wjActCode">-</code>
+    <button type="button" class="copy-license-btn" id="wjActCopy">一键复制</button>
+    <div class="act-result-meta" id="wjActMeta"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API_BASE = 'https://wojingfang.cn';
+  var ORDER_STORAGE = 'last_wenjiang_order_no';
+  var PRODUCT_NAMES = {
+    wenjiang: '文匠 Markdown_Office 终身版',
+    bundle_pack: '双子星组合包（FileBeam Pro + 文匠）'
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function show(el){ if (el) el.style.display = 'block'; }
+  function hide(el){ if (el) el.style.display = 'none'; }
+
+  function copyText(text, btn, okLabel, idleLabel){
+    if (!text) return;
+    var done = function(){
+      if (!btn) return;
+      btn.textContent = okLabel;
+      setTimeout(function(){ btn.textContent = idleLabel; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  // ── 收银台：套餐选择 ──
+  var planList = $('wjPlanList');
+  var totalEl = $('wjTotal');
+  var selectedId = 'wenjiang';
+
+  if (planList) {
+    planList.addEventListener('change', function(e){
+      var item = e.target.closest('.plan-option');
+      if (!item) return;
+      planList.querySelectorAll('.plan-option').forEach(function(x){ x.classList.remove('selected'); });
+      item.classList.add('selected');
+      var radio = item.querySelector('input[name="wjPlan"]');
+      if (radio) selectedId = radio.value;
+      if (totalEl) totalEl.textContent = '¥' + item.dataset.price;
+    });
+  }
+
+  // ── 支付方式：微信灰置 ──
+  document.querySelectorAll('.pay-method-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.dataset.method === 'wechat') {
+        var err = $('wjError');
+        if (err) {
+          err.textContent = '微信支付通道正在认证中，请优先使用支付宝（付款后秒级自动发码）';
+          err.style.display = 'block';
+          setTimeout(function(){ err.style.display = 'none'; }, 4000);
+        }
+        return;
+      }
+      document.querySelectorAll('.pay-method-btn').forEach(function(x){ x.classList.remove('selected'); });
+      btn.classList.add('selected');
+    });
+  });
+
+  // ── 收银台：建单与轮询 ──
+  var errBox = $('wjError');
+  var submitBtn = $('wjSubmit');
+  var modal = $('wjModal');
+  var pollTimer = null;
+
+  function showError(msg){
+    if (!errBox) return;
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+  }
+  function clearError(){ if (errBox) { errBox.textContent = ''; errBox.style.display = 'none'; } }
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function(){
+      clearError();
+      var email = $('wjEmail') ? $('wjEmail').value.trim() : '';
+      var remark = $('wjRemark') ? $('wjRemark').value.trim().slice(0, 100) : '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = '正在创建订单...';
+
+      var payWin = null;
+      try {
+        payWin = window.open('', '_blank');
+        if (payWin && payWin.document) {
+          payWin.document.write('<!doctype html><meta charset="utf-8"><title>正在前往支付宝...</title><p style="font-family:sans-serif;padding:40px;text-align:center;color:#333;">正在安全跳转至支付宝官方收银台，请稍候...</p>');
+        }
+      } catch (e) { payWin = null; }
+
+      fetch(API_BASE + '/api/pay/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ product_id: selectedId, email: email, remark: remark, pay_method: 'alipay' })
+      })
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        submitBtn.disabled = false;
+        submitBtn.textContent = '前往支付宝付款';
+        if (data && data.ok && data.pay_url && data.order_no) {
+          try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
+          if (payWin && !payWin.closed) payWin.location.href = data.pay_url;
+          var link = $('wjPayDirectLink');
+          var wrap = $('wjPayLinkWrap');
+          if (link) link.href = data.pay_url;
+          if (wrap) wrap.style.display = 'block';
+          hide($('wjLookupBox'));
+          startPolling(data.order_no, true);
+        } else {
+          if (payWin && !payWin.closed) payWin.close();
+          showError((data && data.message) || '创建支付订单失败，请稍后重试');
+        }
+      })
+      .catch(function(){
+        if (payWin && !payWin.closed) payWin.close();
+        submitBtn.disabled = false;
+        submitBtn.textContent = '前往支付宝付款';
+        showError('网络请求失败，请检查网络连接后重试');
+      });
+    });
+  }
+
+  function startPolling(orderNo, waitPay){
+    if (!modal || !orderNo) return;
+    if (pollTimer) clearInterval(pollTimer);
+    $('wjModalTitle').textContent = waitPay ? '等待支付中' : '支付结果查询';
+    if (!waitPay) hide($('wjPayLinkWrap'));
+    $('wjModalOrder').textContent = orderNo;
+    $('wjModalProduct').textContent = '查询中...';
+    var pollingBox = $('wjPollingBox');
+    if (pollingBox) pollingBox.style.display = 'flex';
+    hide($('wjSuccessBox'));
+    hide($('wjTimeoutBox'));
+    modal.classList.add('open');
+
+    var attempts = 0;
+    var maxAttempts = 30;
+
+    function checkOnce(){
+      attempts += 1;
+      $('wjPollingText').textContent = (waitPay ? '请在新标签页完成支付宝付款，' : '') + '正在查询入账状态（' + attempts + '/' + maxAttempts + '）...';
+      fetch(API_BASE + '/api/pay/status?order_no=' + encodeURIComponent(orderNo))
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          if (data && data.product_id) {
+            $('wjModalProduct').textContent = PRODUCT_NAMES[data.product_id] || data.product_id;
+          }
+          if (data && data.status === 'PAID') {
+            clearInterval(pollTimer); pollTimer = null;
+            $('wjModalTitle').textContent = '支付成功';
+            hide($('wjPollingBox'));
+            hide($('wjTimeoutBox'));
+            $('wjSuccessOrder').textContent = orderNo;
+            if (data.license_key) {
+              $('wjFbKey').textContent = data.license_key;
+              show($('wjFbBox'));
+            } else {
+              hide($('wjFbBox'));
+            }
+            try { localStorage.setItem(ORDER_STORAGE, orderNo); } catch (e) {}
+            show($('wjSuccessBox'));
+          } else if (data && data.status === 'NOT_FOUND') {
+            clearInterval(pollTimer); pollTimer = null;
+            hide($('wjPollingBox'));
+            $('wjTimeoutText').textContent = '未找到订单号 ' + orderNo + '，请核对订单号是否正确。';
+            show($('wjTimeoutBox'));
+          } else if (attempts >= maxAttempts) {
+            clearInterval(pollTimer); pollTimer = null;
+            hide($('wjPollingBox'));
+            $('wjTimeoutText').textContent = '暂未检测到入账确认。如果您已完成付款，请点击下方重新查询。';
+            show($('wjTimeoutBox'));
+          }
+        })
+        .catch(function(){
+          if (attempts >= maxAttempts) {
+            clearInterval(pollTimer); pollTimer = null;
+            hide($('wjPollingBox'));
+            $('wjTimeoutText').textContent = '查询请求超时，请点击下方重新查询。';
+            show($('wjTimeoutBox'));
+          }
+        });
+    }
+    checkOnce();
+    pollTimer = setInterval(checkOnce, 2000);
+  }
+
+  // 收银台弹窗按钮
+  var recoverBtn = $('wjRecoverBtn');
+  if (recoverBtn) {
+    recoverBtn.addEventListener('click', function(){
+      var saved = '';
+      try { saved = localStorage.getItem(ORDER_STORAGE) || ''; } catch (e) {}
+      show($('wjLookupBox'));
+      if ($('wjLookupInput')) $('wjLookupInput').value = saved;
+      hide($('wjPayLinkWrap'));
+      if (saved) {
+        startPolling(saved.trim(), false);
+      } else {
+        if (pollTimer) clearInterval(pollTimer);
+        $('wjModalTitle').textContent = '找回订单号';
+        $('wjModalOrder').textContent = '-';
+        $('wjModalProduct').textContent = '-';
+        hide($('wjPollingBox'));
+        hide($('wjSuccessBox'));
+        hide($('wjTimeoutBox'));
+        modal.classList.add('open');
+      }
+    });
+  }
+  var lookupSubmit = $('wjLookupSubmit');
+  if (lookupSubmit) {
+    lookupSubmit.addEventListener('click', function(){
+      var val = $('wjLookupInput').value.trim();
+      if (!val) return;
+      try { localStorage.setItem(ORDER_STORAGE, val); } catch (e) {}
+      startPolling(val, false);
+    });
+  }
+  var retryBtn = $('wjRetryBtn');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', function(){
+      var orderNo = $('wjModalOrder').textContent.trim();
+      if (orderNo && orderNo !== '-') startPolling(orderNo, false);
+    });
+  }
+  var modalClose = $('wjModalClose');
+  if (modalClose) {
+    modalClose.addEventListener('click', function(){
+      if (pollTimer) clearInterval(pollTimer);
+      modal.classList.remove('open');
+    });
+  }
+  if (modal) {
+    modal.addEventListener('click', function(e){
+      if (e.target === modal) {
+        if (pollTimer) clearInterval(pollTimer);
+        modal.classList.remove('open');
+      }
+    });
+  }
+  var copyOrderBtn = $('wjCopyOrder');
+  if (copyOrderBtn) {
+    copyOrderBtn.addEventListener('click', function(){
+      copyText($('wjSuccessOrder').textContent.trim(), copyOrderBtn, '已复制 ✓', '复制订单号');
+    });
+  }
+  var copyFbBtn = $('wjCopyFb');
+  if (copyFbBtn) {
+    copyFbBtn.addEventListener('click', function(){
+      copyText($('wjFbKey').textContent.trim(), copyFbBtn, '已复制 ✓', '一键复制');
+    });
+  }
+  var goActivate = $('wjGoActivate');
+  if (goActivate) {
+    goActivate.addEventListener('click', function(){
+      var orderNo = $('wjSuccessOrder').textContent.trim();
+      if ($('wjOrderInput')) $('wjOrderInput').value = orderNo;
+      if (modal) modal.classList.remove('open');
+      var panel = $('wjActivate');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if ($('wjMachineInput')) $('wjMachineInput').focus();
+    });
+  }
+
+  // ── 自助激活面板 ──
+  var actSubmit = $('wjActSubmit');
+  var actErr = $('wjActError');
+  if (actSubmit) {
+    actSubmit.addEventListener('click', function(){
+      if (actErr) { actErr.textContent = ''; actErr.style.display = 'none'; }
+      var orderNo = $('wjOrderInput').value.trim();
+      var machine = $('wjMachineInput').value.trim();
+      if (!orderNo) {
+        if (actErr) { actErr.textContent = '请先填写订单号'; actErr.style.display = 'block'; }
+        return;
+      }
+      if (!machine) {
+        if (actErr) { actErr.textContent = '请先填写机器码'; actErr.style.display = 'block'; }
+        return;
+      }
+      actSubmit.disabled = true;
+      actSubmit.textContent = '正在生成...';
+      fetch(API_BASE + '/api/activate/wenjiang', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_no: orderNo, machine_code: machine })
+      })
+      .then(function(res){ return res.json().then(function(d){ return { status: res.status, data: d }; }); })
+      .then(function(res){
+        actSubmit.disabled = false;
+        actSubmit.textContent = '一键生成激活码';
+        var data = res.data || {};
+        if (data.ok && data.activation_code) {
+          $('wjActCode').textContent = data.activation_code;
+          var meta = '订单号 ' + data.order_no + ' · 机器码 ' + data.machine_code
+            + ' · 已绑定 ' + data.bound + '/' + data.max + ' 台';
+          if (data.idempotent) meta = '该机器码此前已绑定，返回原激活码 · ' + meta;
+          $('wjActMeta').textContent = meta;
+          show($('wjActResult'));
+          try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
+        } else {
+          hide($('wjActResult'));
+          if (actErr) {
+            actErr.textContent = data.message || '生成失败，请稍后重试';
+            actErr.style.display = 'block';
+          }
+        }
+      })
+      .catch(function(){
+        actSubmit.disabled = false;
+        actSubmit.textContent = '一键生成激活码';
+        if (actErr) { actErr.textContent = '网络请求失败，请检查网络连接后重试'; actErr.style.display = 'block'; }
+      });
+    });
+  }
+  var actCopy = $('wjActCopy');
+  if (actCopy) {
+    actCopy.addEventListener('click', function(){
+      copyText($('wjActCode').textContent.trim(), actCopy, '已复制 ✓', '一键复制');
+    });
+  }
+
+  // ── 初始化：回填订单号 ──
+  (function initOrder(){
+    var params = new URLSearchParams(window.location.search);
+    var fromUrl = params.get('order_no') || params.get('out_trade_no');
+    var saved = '';
+    try { saved = localStorage.getItem(ORDER_STORAGE) || ''; } catch (e) {}
+    var orderNo = (fromUrl || saved || '').trim();
+    if (orderNo && $('wjOrderInput')) $('wjOrderInput').value = orderNo;
+    if (fromUrl && modal) {
+      hide($('wjLookupBox'));
+      startPolling(orderNo, false);
+    }
+  })();
+})();
 </script>"""
 
 
