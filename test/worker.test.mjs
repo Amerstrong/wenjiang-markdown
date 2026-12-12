@@ -194,4 +194,57 @@ await check('KV 建立了订单槽位与机器码索引', async () => {
   assert.equal(idx.activation_code, '67B855A2C06C1328');
 });
 
+console.log('\n支付宝配置读取与兼容命名');
+async function payCreate(env, body) {
+  const res = await worker.fetch(
+    new Request('https://wojingfang.cn/api/pay/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+    env,
+  );
+  return { status: res.status, data: await res.json() };
+}
+
+await check('缺少支付宝配置时报出具体缺失项', async () => {
+  const e = newEnv(orders);
+  const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'alipay' });
+  assert.equal(status, 500);
+  assert.deepEqual(data.missing, ['ALI_APP_ID', 'ALI_PRIVATE_KEY', 'ALI_PUBLIC_KEY']);
+  assert.match(data.message, /ALI_APP_ID/);
+});
+
+await check('ALI_* 命名可用（微信分支不再误报配置缺失）', async () => {
+  const e = newEnv(orders);
+  e.ALI_APP_ID = 'app-id-placeholder';
+  e.ALI_PRIVATE_KEY = 'private-key-placeholder';
+  e.ALI_PUBLIC_KEY = 'public-key-placeholder';
+  const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'wechat' });
+  assert.equal(status, 200);
+  assert.equal(data.status, 'UNAVAILABLE');
+});
+
+await check('ALIPAY_* 旧命名同样被识别', async () => {
+  const e = newEnv(orders);
+  e.ALIPAY_APP_ID = 'app-id-placeholder';
+  e.ALIPAY_PRIVATE_KEY = 'private-key-placeholder';
+  e.ALIPAY_PUBLIC_KEY = 'public-key-placeholder';
+  const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'wechat' });
+  assert.equal(status, 200);
+  assert.equal(data.status, 'UNAVAILABLE');
+});
+
+await check('配置自检接口只返回布尔值', async () => {
+  const e = newEnv(orders);
+  e.ALI_APP_ID = 'app-id-placeholder';
+  const res = await worker.fetch(new Request('https://wojingfang.cn/api/pay/config-check'), e);
+  const data = await res.json();
+  assert.equal(data.alipay.app_id, true);
+  assert.equal(data.alipay.private_key, false);
+  assert.deepEqual(data.alipay.missing.includes('ALI_PRIVATE_KEY'), true);
+  assert.equal(data.wenjiang_salt, true);
+  assert.equal(JSON.stringify(data).includes('placeholder'), false);
+});
+
 console.log(`\n全部通过：${passed} 项`);

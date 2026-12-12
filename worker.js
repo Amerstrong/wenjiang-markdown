@@ -30,6 +30,27 @@ export default {
     };
 
     // ────────────────────────────────────────
+    // 支付配置自检：GET /api/pay/config-check
+    // 只返回布尔值，不泄露任何密钥内容
+    // ────────────────────────────────────────
+    if (url.pathname === '/api/pay/config-check' && request.method === 'GET') {
+      const ali = resolveAlipayConfig(env);
+      return new Response(JSON.stringify({
+        ok: true,
+        d1: !!env.DB,
+        kv: !!env.ACTIVATION_KV,
+        alipay: {
+          app_id: !!ali.appId,
+          private_key: !!ali.privateKey,
+          public_key: !!ali.publicKey,
+          missing: ali.missing,
+        },
+        filebeam_secret: !!env.FILEBEAM_SECRET_KEY,
+        wenjiang_salt: !!env.WENJIANG_SALT,
+      }), { headers });
+    }
+
+    // ────────────────────────────────────────
     // Alipay PC Website Payment (alipay.trade.page.pay)
     // 1. POST /api/pay/create
     // 2. POST /api/pay/ali-notify
@@ -40,8 +61,13 @@ export default {
         if (!env.DB) {
           return new Response(JSON.stringify({ ok: false, message: 'D1 数据库未绑定' }), { status: 500, headers });
         }
-        if (!env.ALI_APP_ID || !env.ALI_PRIVATE_KEY) {
-          return new Response(JSON.stringify({ ok: false, message: '支付宝商户配置缺失' }), { status: 500, headers });
+        const ali = resolveAlipayConfig(env);
+        if (!ali.appId || !ali.privateKey) {
+          return new Response(JSON.stringify({
+            ok: false,
+            message: `支付宝商户配置缺失：未读到 ${ali.missing.join('、')}`,
+            missing: ali.missing,
+          }), { status: 500, headers });
         }
 
         const body = await request.json();
@@ -99,7 +125,7 @@ export default {
           : '/tools/filebeam.html';
 
         const aliParams = {
-          app_id: env.ALI_APP_ID,
+          app_id: ali.appId,
           method: 'alipay.trade.page.pay',
           format: 'JSON',
           charset: 'utf-8',
@@ -117,7 +143,7 @@ export default {
         };
 
         const signContent = buildAlipaySignContent(aliParams, ['sign']);
-        const sign = await signAlipayRSA2(signContent, env.ALI_PRIVATE_KEY);
+        const sign = await signAlipayRSA2(signContent, ali.privateKey);
         const query = new URLSearchParams({ ...aliParams, sign });
         const payUrl = `https://openapi.alipay.com/gateway.do?${query.toString()}`;
 
@@ -138,7 +164,8 @@ export default {
     if (url.pathname === '/api/pay/ali-notify' && request.method === 'POST') {
       const textHeaders = { 'Content-Type': 'text/plain; charset=utf-8' };
       try {
-        if (!env.DB || !env.ALI_PUBLIC_KEY || !env.ALI_APP_ID || !env.FILEBEAM_SECRET_KEY) {
+        const ali = resolveAlipayConfig(env);
+        if (!env.DB || !ali.publicKey || !ali.appId) {
           return new Response('failure', { status: 500, headers: textHeaders });
         }
 
@@ -151,12 +178,12 @@ export default {
 
         const sign = paramsObj.sign || '';
         const verifyContent = buildAlipaySignContent(paramsObj, ['sign', 'sign_type']);
-        const isValidSig = await verifyAlipayRSA2(verifyContent, sign, env.ALI_PUBLIC_KEY);
+        const isValidSig = await verifyAlipayRSA2(verifyContent, sign, ali.publicKey);
         if (!isValidSig) {
           return new Response('failure', { status: 400, headers: textHeaders });
         }
 
-        if (paramsObj.app_id !== env.ALI_APP_ID) {
+        if (paramsObj.app_id !== ali.appId) {
           return new Response('failure', { status: 400, headers: textHeaders });
         }
 
@@ -198,7 +225,9 @@ export default {
 
           // 文匠单品不发 FB- 码；组合包两者都发
           const licenseKey = needsFileBeam
-            ? await generateFileBeamCode(env.FILEBEAM_SECRET_KEY)
+            ? (env.FILEBEAM_SECRET_KEY
+                ? await generateFileBeamCode(env.FILEBEAM_SECRET_KEY)
+                : (() => { throw new Error('缺少 FILEBEAM_SECRET_KEY，无法生成 FileBeam 激活码'); })())
             : null;
 
           const tradeNo = paramsObj.trade_no || '';
@@ -883,6 +912,23 @@ export default {
 // ════════════════════════════════════════
 // 工具函数
 // ════════════════════════════════════════
+
+/**
+ * 支付宝配置解析：兼容历史上可能使用过的两套变量命名。
+ * 优先 ALI_*，其次 ALIPAY_*；只返回配置值与缺失项名称，绝不回显密钥内容。
+ */
+function resolveAlipayConfig(env) {
+  const appId = env.ALI_APP_ID || env.ALIPAY_APP_ID || env.ALIPAY_APPID || '';
+  const privateKey = env.ALI_PRIVATE_KEY || env.ALIPAY_PRIVATE_KEY || env.ALIPAY_APP_PRIVATE_KEY || '';
+  const publicKey = env.ALI_PUBLIC_KEY || env.ALIPAY_PUBLIC_KEY || env.ALIPAY_ALIPAY_PUBLIC_KEY || '';
+
+  const missing = [];
+  if (!appId) missing.push('ALI_APP_ID');
+  if (!privateKey) missing.push('ALI_PRIVATE_KEY');
+  if (!publicKey) missing.push('ALI_PUBLIC_KEY');
+
+  return { appId, privateKey, publicKey, missing };
+}
 
 const PAY_PRODUCTS = {
   filebeam_pro: { amount: '19.90', subject: 'FileBeam Pro 终身版' },
