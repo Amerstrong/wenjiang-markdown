@@ -3122,11 +3122,23 @@ body {
 
 /* 产品预览框 */
 .preview-frame {
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--shadow);
   overflow: hidden;
+}
+
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detail-side .preview-frame {
+  order: -1;
 }
 
 .preview-frame-bar {
@@ -3495,6 +3507,20 @@ pre {
   transform: translateY(-2px);
 }
 
+.product-shot {
+  margin: -28px -28px 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--paper-soft);
+}
+
+.product-shot img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: top center;
+}
+
 .product-badge {
   align-self: flex-start;
   padding: 3px 10px;
@@ -3744,6 +3770,8 @@ pre {
 
 @media (max-width: 720px) {
   .product-card { padding: 22px; }
+  .product-shot { margin: -22px -22px 0; }
+  .product-shot img { height: 170px; }
   .bundle-banner { padding: 20px; }
   .post-row {
     grid-template-columns: minmax(0, 1fr) 18px;
@@ -3812,15 +3840,24 @@ pre {
         <a class="button outline" href="https://github.com/Amerstrong/FileBeam_Lite/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 开源 Lite 版</a>
       </div>
     </div>
-    <aside class="fact-panel" aria-label="FileBeam Pro 关键信息">
-      <div class="tag-row" style="margin-bottom:18px"><span class="tag warm">Pro 个人终身 ¥19.9</span></div>
-      <dl class="fact-list">
-        <div><dt>当前版本</dt><dd>1.1.1（单包二合一）</dd></div>
-        <div><dt>运行平台</dt><dd>Windows 10 / 11（解压即用）</dd></div>
-        <div><dt>手机支持</dt><dd>鸿蒙 / Android / iOS（浏览器直连）</dd></div>
-        <div><dt>授权价格</dt><dd>基础版免费 / Pro 个人终身买断 ¥19.9</dd></div>
-        <div><dt>授权方式</dt><dd>一码多机 · 重装换机永久有效 · 离线可用</dd></div>
-      </dl>
+    <aside class="detail-side">
+      <figure class="preview-frame">
+        <div class="preview-frame-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="preview-frame-title">filebeam · PC + 手机端</span>
+        </div>
+        <img src="/assets/filebeam-ui.webp" alt="FileBeam 电脑端与手机端实时界面" width="1254" height="1254" loading="eager" decoding="async">
+      </figure>
+      <div class="fact-panel" aria-label="FileBeam Pro 关键信息">
+        <div class="tag-row" style="margin-bottom:18px"><span class="tag warm">Pro 个人终身 ¥19.9</span></div>
+        <dl class="fact-list">
+          <div><dt>当前版本</dt><dd>1.1.1（单包二合一）</dd></div>
+          <div><dt>运行平台</dt><dd>Windows 10 / 11（解压即用）</dd></div>
+          <div><dt>手机支持</dt><dd>鸿蒙 / Android / iOS（浏览器直连）</dd></div>
+          <div><dt>授权价格</dt><dd>基础版免费 / Pro 个人终身买断 ¥19.9</dd></div>
+          <div><dt>授权方式</dt><dd>一码多机 · 重装换机永久有效 · 离线可用</dd></div>
+        </dl>
+      </div>
     </aside>
   </header>
   <section class="section filebeam-checkout">

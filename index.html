@@ -3122,11 +3122,23 @@ body {
 
 /* 产品预览框 */
 .preview-frame {
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--shadow);
   overflow: hidden;
+}
+
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detail-side .preview-frame {
+  order: -1;
 }
 
 .preview-frame-bar {
@@ -3495,6 +3507,20 @@ pre {
   transform: translateY(-2px);
 }
 
+.product-shot {
+  margin: -28px -28px 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--paper-soft);
+}
+
+.product-shot img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: top center;
+}
+
 .product-badge {
   align-self: flex-start;
   padding: 3px 10px;
@@ -3744,6 +3770,8 @@ pre {
 
 @media (max-width: 720px) {
   .product-card { padding: 22px; }
+  .product-shot { margin: -22px -22px 0; }
+  .product-shot img { height: 170px; }
   .bundle-banner { padding: 20px; }
   .post-row {
     grid-template-columns: minmax(0, 1fr) 18px;
@@ -3879,6 +3907,9 @@ pre {
     </div>
     <div class="product-grid">
       <article class="product-card">
+        <figure class="product-shot">
+          <img src="/assets/wenjiang-ui.webp" alt="文匠 Markdown_Office 软件界面" width="713" height="602" loading="lazy" decoding="async">
+        </figure>
         <span class="product-badge">Windows · 离线运行</span>
         <h3>文匠 Markdown_Office</h3>
         <p>把 ChatGPT、DeepSeek 等模型输出的 Markdown 转成排版完整的 Word，标题、表格、代码块结构不塌陷。</p>
@@ -3893,6 +3924,9 @@ pre {
         </div>
       </article>
       <article class="product-card">
+        <figure class="product-shot">
+          <img src="/assets/filebeam-ui.webp" alt="FileBeam 电脑端与手机端界面" width="1254" height="1254" loading="lazy" decoding="async">
+        </figure>
         <span class="product-badge">Windows · 局域网</span>
         <h3>FileBeam Pro</h3>
         <p>手机与电脑连同一个 Wi-Fi，扫码即可互传文件，不经过云端服务器，大文件也能稳定跑满局域网带宽。</p>

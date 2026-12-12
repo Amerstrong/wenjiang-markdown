@@ -3122,11 +3122,23 @@ body {
 
 /* 产品预览框 */
 .preview-frame {
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
   box-shadow: var(--shadow);
   overflow: hidden;
+}
+
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detail-side .preview-frame {
+  order: -1;
 }
 
 .preview-frame-bar {
@@ -3495,6 +3507,20 @@ pre {
   transform: translateY(-2px);
 }
 
+.product-shot {
+  margin: -28px -28px 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--paper-soft);
+}
+
+.product-shot img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: top center;
+}
+
 .product-badge {
   align-self: flex-start;
   padding: 3px 10px;
@@ -3744,6 +3770,8 @@ pre {
 
 @media (max-width: 720px) {
   .product-card { padding: 22px; }
+  .product-shot { margin: -22px -22px 0; }
+  .product-shot img { height: 170px; }
   .bundle-banner { padding: 20px; }
   .post-row {
     grid-template-columns: minmax(0, 1fr) 18px;
@@ -3803,18 +3831,29 @@ pre {
   <figcaption>同一段 Markdown 内容在直接粘贴与文匠转换后的 Word 排版差异</figcaption>
 </figure>
     </div>
-    <aside class="fact-panel" aria-label="文匠 Markdown_Office关键信息">
-      <div class="tag-row" style="margin-bottom:18px"><span class="tag warm">免费试用 3 次 / ¥19.9 永久授权</span></div>
-      <dl class="fact-list">
-        <div><dt>运行平台</dt><dd>Windows 10 / 11（64 位）</dd></div>
-        <div><dt>当前版本</dt><dd>1.61</dd></div>
-        <div><dt>工具分类</dt><dd>文档效率</dd></div>
-        <div><dt>价格</dt><dd>免费试用 3 次 / ¥19.9 永久授权</dd></div>
-        <div><dt>许可</dt><dd>文档与模板 MIT；应用提供免费试用与授权版</dd></div>
-      </dl>
-      <div class="hero-actions" style="margin-top:0">
-        <a class="button small" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">从 GitHub 官方下载</a>
-        <a class="button outline small" href="https://github.com/Amerstrong/wenjiang-markdown" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <aside class="detail-side">
+
+<figure class="preview-frame">
+  <div class="preview-frame-bar">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="preview-frame-title">wenjiang_markdown_v1.61</span>
+  </div>
+  <img src="/assets/wenjiang-ui.webp" alt="文匠 Markdown_Office 主界面：机器码授权状态、Markdown 输入区与转换按钮"
+       width="713" height="602" loading="eager" decoding="async">
+</figure>
+      <div class="fact-panel" aria-label="文匠 Markdown_Office关键信息">
+        <div class="tag-row" style="margin-bottom:18px"><span class="tag warm">免费试用 3 次 / ¥19.9 永久授权</span></div>
+        <dl class="fact-list">
+          <div><dt>运行平台</dt><dd>Windows 10 / 11（64 位）</dd></div>
+          <div><dt>当前版本</dt><dd>1.61</dd></div>
+          <div><dt>工具分类</dt><dd>文档效率</dd></div>
+          <div><dt>价格</dt><dd>免费试用 3 次 / ¥19.9 永久授权</dd></div>
+          <div><dt>许可</dt><dd>文档与模板 MIT；应用提供免费试用与授权版</dd></div>
+        </dl>
+        <div class="hero-actions" style="margin-top:0">
+          <a class="button small" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">从 GitHub 官方下载</a>
+          <a class="button outline small" href="https://github.com/Amerstrong/wenjiang-markdown" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
       </div>
     </aside>
   </header>

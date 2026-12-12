@@ -27,6 +27,24 @@ ICP_BEIAN = "鲁ICP备2025138763号"
 ICP_URL = "https://beian.miit.gov.cn/"
 LEGAL_NAME = "沃境坊电子商务工作室"
 
+# 产品页右侧预览框使用的真实界面截图
+TOOL_SHOTS = {
+    "wenjiang": {
+        "src": "/assets/wenjiang-ui.webp",
+        "alt": "文匠 Markdown_Office 主界面：机器码授权状态、Markdown 输入区与转换按钮",
+        "title": "wenjiang_markdown_v1.61",
+        "w": 713,
+        "h": 602,
+    },
+    "filebeam": {
+        "src": "/assets/filebeam-ui.webp",
+        "alt": "FileBeam 电脑端扫码连接与手机端待发送文件列表",
+        "title": "filebeam · PC + 手机端",
+        "w": 1254,
+        "h": 1254,
+    },
+}
+
 
 @dataclass(slots=True)
 class Document:
@@ -613,6 +631,9 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
     </div>
     <div class="product-grid">
       <article class="product-card">
+        <figure class="product-shot">
+          <img src="/assets/wenjiang-ui.webp" alt="文匠 Markdown_Office 软件界面" width="713" height="602" loading="lazy" decoding="async">
+        </figure>
         <span class="product-badge">Windows · 离线运行</span>
         <h3>文匠 Markdown_Office</h3>
         <p>把 ChatGPT、DeepSeek 等模型输出的 Markdown 转成排版完整的 Word，标题、表格、代码块结构不塌陷。</p>
@@ -627,6 +648,9 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
         </div>
       </article>
       <article class="product-card">
+        <figure class="product-shot">
+          <img src="/assets/filebeam-ui.webp" alt="FileBeam 电脑端与手机端界面" width="1254" height="1254" loading="lazy" decoding="async">
+        </figure>
         <span class="product-badge">Windows · 局域网</span>
         <h3>FileBeam Pro</h3>
         <p>手机与电脑连同一个 Wi-Fi，扫码即可互传文件，不经过云端服务器，大文件也能稳定跑满局域网带宽。</p>
@@ -847,6 +871,18 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
   <figcaption>{html.escape(text_value(tool.meta, "cover_caption", name + " 实际界面或效果对比"))}</figcaption>
 </figure>"""
     repo_link = f'<a href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener noreferrer">查看源码</a>' if repo_url else ""
+    shot = TOOL_SHOTS.get(tool.slug)
+    preview_html = ""
+    if shot:
+        preview_html = f"""
+<figure class="preview-frame">
+  <div class="preview-frame-bar">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="preview-frame-title">{html.escape(shot["title"])}</span>
+  </div>
+  <img src="{html.escape(shot["src"], quote=True)}" alt="{html.escape(shot["alt"], quote=True)}"
+       width="{shot["w"]}" height="{shot["h"]}" loading="eager" decoding="async">
+</figure>"""
     content = f"""
 <div class="page-shell">
   <nav aria-label="面包屑">
@@ -864,18 +900,21 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
       </div>
       {cover_html}
     </div>
-    <aside class="fact-panel" aria-label="{html.escape(name)}关键信息">
-      <div class="tag-row" style="margin-bottom:18px">{tag_html(price_label, True)}</div>
-      <dl class="fact-list">
-        <div><dt>运行平台</dt><dd>{html.escape(platform)}</dd></div>
-        <div><dt>当前版本</dt><dd>{html.escape(version)}</dd></div>
-        <div><dt>工具分类</dt><dd>{html.escape(category)}</dd></div>
-        <div><dt>价格</dt><dd>{html.escape(price_label)}</dd></div>
-        <div><dt>许可</dt><dd>{html.escape(license_label)}</dd></div>
-      </dl>
-      <div class="hero-actions" style="margin-top:0">
-        {f'<a class="button small" href="{html.escape(download_url, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(download_label)}</a>' if download_url else ''}
-        {f'<a class="button outline small" href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>' if repo_url else ''}
+    <aside class="detail-side">
+      {preview_html}
+      <div class="fact-panel" aria-label="{html.escape(name)}关键信息">
+        <div class="tag-row" style="margin-bottom:18px">{tag_html(price_label, True)}</div>
+        <dl class="fact-list">
+          <div><dt>运行平台</dt><dd>{html.escape(platform)}</dd></div>
+          <div><dt>当前版本</dt><dd>{html.escape(version)}</dd></div>
+          <div><dt>工具分类</dt><dd>{html.escape(category)}</dd></div>
+          <div><dt>价格</dt><dd>{html.escape(price_label)}</dd></div>
+          <div><dt>许可</dt><dd>{html.escape(license_label)}</dd></div>
+        </dl>
+        <div class="hero-actions" style="margin-top:0">
+          {f'<a class="button small" href="{html.escape(download_url, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(download_label)}</a>' if download_url else ''}
+          {f'<a class="button outline small" href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>' if repo_url else ''}
+        </div>
       </div>
     </aside>
   </header>{checkout_section}
@@ -983,15 +1022,24 @@ def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str
         <a class="button outline" href="https://github.com/Amerstrong/FileBeam_Lite/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 开源 Lite 版</a>
       </div>
     </div>
-    <aside class="fact-panel" aria-label="FileBeam Pro 关键信息">
-      <div class="tag-row" style="margin-bottom:18px">{tag_html("Pro 个人终身 ¥19.9", True)}</div>
-      <dl class="fact-list">
-        <div><dt>当前版本</dt><dd>{html.escape(version)}（单包二合一）</dd></div>
-        <div><dt>运行平台</dt><dd>Windows 10 / 11（解压即用）</dd></div>
-        <div><dt>手机支持</dt><dd>鸿蒙 / Android / iOS（浏览器直连）</dd></div>
-        <div><dt>授权价格</dt><dd>基础版免费 / Pro 个人终身买断 ¥19.9</dd></div>
-        <div><dt>授权方式</dt><dd>一码多机 · 重装换机永久有效 · 离线可用</dd></div>
-      </dl>
+    <aside class="detail-side">
+      <figure class="preview-frame">
+        <div class="preview-frame-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="preview-frame-title">filebeam · PC + 手机端</span>
+        </div>
+        <img src="/assets/filebeam-ui.webp" alt="FileBeam 电脑端与手机端实时界面" width="1254" height="1254" loading="eager" decoding="async">
+      </figure>
+      <div class="fact-panel" aria-label="FileBeam Pro 关键信息">
+        <div class="tag-row" style="margin-bottom:18px">{tag_html("Pro 个人终身 ¥19.9", True)}</div>
+        <dl class="fact-list">
+          <div><dt>当前版本</dt><dd>{html.escape(version)}（单包二合一）</dd></div>
+          <div><dt>运行平台</dt><dd>Windows 10 / 11（解压即用）</dd></div>
+          <div><dt>手机支持</dt><dd>鸿蒙 / Android / iOS（浏览器直连）</dd></div>
+          <div><dt>授权价格</dt><dd>基础版免费 / Pro 个人终身买断 ¥19.9</dd></div>
+          <div><dt>授权方式</dt><dd>一码多机 · 重装换机永久有效 · 离线可用</dd></div>
+        </dl>
+      </div>
     </aside>
   </header>
   <section class="section filebeam-checkout">
