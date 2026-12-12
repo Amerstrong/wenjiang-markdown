@@ -26,6 +26,7 @@
   <meta name="twitter:description" content="以 FileBeam Lite 为例，介绍 Python Web 工具使用 PyInstaller 打包 Windows EXE、执行 HTTP 冒烟测试、生成 SHA256，并通过 GitHub API 发布 Release 的完整流程。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战","description":"以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。","datePublished":"2026-11-21","dateModified":"2026-11-21","articleSection":"工程自动化","keywords":["Python","PyInstaller","GitHub","软件发布"],"url":"https://wojingfang.cn/posts/filebeam-python-release-pipeline.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/filebeam-python-release-pipeline.html"},"inLanguage":"zh-CN","author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"},"publisher":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"}}</script>
+  <script src="/assets/qr.js" defer></script>
   <style>
 *,
 *::before,
@@ -2516,6 +2517,52 @@ input {
 .wj-order-box code {
   font-weight: 800;
   color: #074738;
+  word-break: break-all;
+}
+
+/* ── 微信扫码支付二维码 ── */
+.checkout-qr-box {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #cfe2da;
+  border-radius: 14px;
+  background: var(--paper-soft);
+  text-align: center;
+}
+
+.checkout-qr-canvas {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.checkout-qr-canvas svg {
+  width: min(220px, 72vw);
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px;
+}
+
+.checkout-qr-tip {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.checkout-qr-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.checkout-qr-meta strong {
+  color: var(--ink);
+  font-family: var(--mono);
   word-break: break-all;
 }
 

@@ -26,6 +26,7 @@
   <meta name="twitter:description" content="AI探索者工具库：FileBeam免费开箱即用的局域网文件互传、文匠Markdown_Office离线Markdown转Word，以及持续增加的本地效率工具。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI探索者工具库","url":"https://wojingfang.cn/tools/","description":"收录FileBeam、文匠 Markdown_Office等本地优先、跨设备与效率类软件。","inLanguage":"zh-CN","hasPart":[{"@type":"SoftwareApplication","name":"FileBeam","url":"https://wojingfang.cn/tools/filebeam.html"},{"@type":"SoftwareApplication","name":"文匠 Markdown_Office","url":"https://wojingfang.cn/tools/wenjiang.html"}]}</script>
+  <script src="/assets/qr.js" defer></script>
   <style>
 *,
 *::before,
@@ -2516,6 +2517,52 @@ input {
 .wj-order-box code {
   font-weight: 800;
   color: #074738;
+  word-break: break-all;
+}
+
+/* ── 微信扫码支付二维码 ── */
+.checkout-qr-box {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #cfe2da;
+  border-radius: 14px;
+  background: var(--paper-soft);
+  text-align: center;
+}
+
+.checkout-qr-canvas {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.checkout-qr-canvas svg {
+  width: min(220px, 72vw);
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px;
+}
+
+.checkout-qr-tip {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.checkout-qr-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.checkout-qr-meta strong {
+  color: var(--ink);
+  font-family: var(--mono);
   word-break: break-all;
 }
 

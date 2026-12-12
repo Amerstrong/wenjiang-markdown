@@ -215,24 +215,34 @@ await check('缺少支付宝配置时报出具体缺失项', async () => {
   assert.match(data.message, /ALI_APP_ID/);
 });
 
-await check('ALI_* 命名可用（微信分支不再误报配置缺失）', async () => {
+await check('ALI_* 命名可被识别（通过配置检查，止步于签名）', async () => {
   const e = newEnv(orders);
   e.ALI_APP_ID = 'app-id-placeholder';
-  e.ALI_PRIVATE_KEY = 'private-key-placeholder';
+  e.ALI_PRIVATE_KEY = 'not-a-real-pem';
   e.ALI_PUBLIC_KEY = 'public-key-placeholder';
-  const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'wechat' });
-  assert.equal(status, 200);
-  assert.equal(data.status, 'UNAVAILABLE');
+  const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'alipay' });
+  assert.equal(status, 500);
+  assert.doesNotMatch(data.message, /配置缺失/);
+  assert.match(data.message, /创建订单失败/);
 });
 
 await check('ALIPAY_* 旧命名同样被识别', async () => {
   const e = newEnv(orders);
   e.ALIPAY_APP_ID = 'app-id-placeholder';
-  e.ALIPAY_PRIVATE_KEY = 'private-key-placeholder';
+  e.ALIPAY_PRIVATE_KEY = 'not-a-real-pem';
   e.ALIPAY_PUBLIC_KEY = 'public-key-placeholder';
+  const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'alipay' });
+  assert.equal(status, 500);
+  assert.doesNotMatch(data.message, /配置缺失/);
+  assert.match(data.message, /创建订单失败/);
+});
+
+await check('微信分支不依赖支付宝配置', async () => {
+  const e = newEnv(orders);
   const { status, data } = await payCreate(e, { product_id: 'wenjiang', pay_method: 'wechat' });
-  assert.equal(status, 200);
-  assert.equal(data.status, 'UNAVAILABLE');
+  assert.equal(status, 500);
+  assert.match(data.message, /微信支付配置缺失/);
+  assert.deepEqual(data.missing, ['WECHAT_APP_ID', 'WECHAT_MCH_ID', 'WECHAT_MCH_SERIAL_NO', 'WECHAT_PRIVATE_KEY']);
 });
 
 await check('配置自检接口只返回布尔值', async () => {

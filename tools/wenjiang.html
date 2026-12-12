@@ -26,6 +26,7 @@
   <meta name="twitter:description" content="文匠 Markdown_Office 是本地离线的 Markdown 转 Word 工具，稳定保留 AI 内容中的标题、表格、列表、代码块和语法高亮，支持免费试用与终身授权。">
   <meta name="twitter:image" content="https://wojingfang.cn/comparison.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"文匠 Markdown_Office","description":"文匠是一款本地离线运行的 Markdown 转 Word 工具，重点解决 AI 输出内容粘贴到 Word 后标题、表格、代码块和列表格式混乱的问题。","applicationCategory":"文档效率","operatingSystem":"Windows 10 / 11（64 位）","softwareVersion":"1.61","downloadUrl":"https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip","url":"https://wojingfang.cn/tools/wenjiang.html","inLanguage":"zh-CN","isAccessibleForFree":false,"offers":[{"@type":"Offer","name":"免费使用","price":"0","priceCurrency":"CNY","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"免费试用 3 次 / ¥19.9 永久授权","price":"19.9","priceCurrency":"CNY","url":"https://wojingfang.cn/tools/wenjiang.html"}],"author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"},"sameAs":["https://github.com/Amerstrong/wenjiang-markdown"],"image":"https://wojingfang.cn/comparison.png"}</script>
+  <script src="/assets/qr.js" defer></script>
   <style>
 *,
 *::before,
@@ -2519,6 +2520,52 @@ input {
   word-break: break-all;
 }
 
+/* ── 微信扫码支付二维码 ── */
+.checkout-qr-box {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #cfe2da;
+  border-radius: 14px;
+  background: var(--paper-soft);
+  text-align: center;
+}
+
+.checkout-qr-canvas {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.checkout-qr-canvas svg {
+  width: min(220px, 72vw);
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px;
+}
+
+.checkout-qr-tip {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.checkout-qr-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.checkout-qr-meta strong {
+  color: var(--ink);
+  font-family: var(--mono);
+  word-break: break-all;
+}
+
   </style>
 </head>
 <body>
@@ -2708,10 +2755,10 @@ input {
   </div>
   <div class="pay-method-row" role="group" aria-label="支付方式">
     <button type="button" class="pay-method-btn selected" data-method="alipay">
-      <strong>支付宝</strong><span>推荐 · 付款后秒级自动发码</span>
+      <strong>支付宝</strong><span>电脑网站支付 · 付款后秒级自动发码</span>
     </button>
-    <button type="button" class="pay-method-btn disabled" data-method="wechat" aria-disabled="true" title="微信支付通道正在认证中">
-      <strong>微信支付 <em class="pay-badge">认证中 · 即将上线</em></strong><span>通道认证完成后开放</span>
+    <button type="button" class="pay-method-btn" data-method="wechat">
+      <strong>微信支付</strong><span>扫码支付 · 支持微信余额与银行卡</span>
     </button>
   </div>
   <div class="checkout-total">应付金额 <strong id="wjTotal">¥19.90</strong></div>
@@ -2734,6 +2781,12 @@ input {
     <div class="checkout-order">
       <div><span>订单号</span><strong id="wjModalOrder">-</strong></div>
       <div><span>商品套餐</span><strong id="wjModalProduct">-</strong></div>
+    </div>
+    <div class="checkout-qr-box" id="wjQrBox" style="display:none">
+      <div class="checkout-qr-canvas" id="wjQr"></div>
+      <p class="checkout-qr-tip">请使用微信「扫一扫」完成付款，支付成功后本页会自动刷新结果</p>
+      <div class="checkout-qr-meta"><span>应付金额</span><strong id="wjQrAmount">-</strong></div>
+      <div class="checkout-qr-meta"><span>订单号</span><strong id="wjQrOrder">-</strong></div>
     </div>
     <div class="checkout-polling" id="wjPollingBox">
       <div class="checkout-spinner" aria-hidden="true"></div>
@@ -2841,20 +2894,17 @@ input {
     });
   }
 
-  // ── 支付方式：微信灰置 ──
+  // ── 支付方式切换 ──
+  var payMethod = 'alipay';
   document.querySelectorAll('.pay-method-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
-      if (btn.dataset.method === 'wechat') {
-        var err = $('wjError');
-        if (err) {
-          err.textContent = '微信支付通道正在认证中，请优先使用支付宝（付款后秒级自动发码）';
-          err.style.display = 'block';
-          setTimeout(function(){ err.style.display = 'none'; }, 4000);
-        }
-        return;
-      }
       document.querySelectorAll('.pay-method-btn').forEach(function(x){ x.classList.remove('selected'); });
       btn.classList.add('selected');
+      payMethod = btn.dataset.method || 'alipay';
+      var sub = $('wjSubmit');
+      if (sub && !sub.disabled) {
+        sub.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+      }
     });
   });
 
@@ -2890,13 +2940,17 @@ input {
       fetch(API_BASE + '/api/pay/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product_id: selectedId, email: email, remark: remark, pay_method: 'alipay' })
+        body: JSON.stringify({ product_id: selectedId, email: email, remark: remark, pay_method: payMethod })
       })
       .then(function(res){ return res.json(); })
       .then(function(data){
         submitBtn.disabled = false;
-        submitBtn.textContent = '前往支付宝付款';
-        if (data && data.ok && data.pay_url && data.order_no) {
+        submitBtn.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+        if (data && data.ok && data.code_url && data.order_no) {
+          if (payWin && !payWin.closed) payWin.close();
+          try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
+          showWechatQr(data);
+        } else if (data && data.ok && data.pay_url && data.order_no) {
           try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
           if (payWin && !payWin.closed) payWin.location.href = data.pay_url;
           var link = $('wjPayDirectLink');
@@ -2913,10 +2967,31 @@ input {
       .catch(function(){
         if (payWin && !payWin.closed) payWin.close();
         submitBtn.disabled = false;
-        submitBtn.textContent = '前往支付宝付款';
+        submitBtn.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
         showError('网络请求失败，请检查网络连接后重试');
       });
     });
+  }
+
+  function showWechatQr(data){
+    if (!modal) return;
+    hide($('wjLookupBox'));
+    hide($('wjPayLinkWrap'));
+    var qrOrder = $('wjQrOrder');
+    var qrAmount = $('wjQrAmount');
+    if (qrOrder) qrOrder.textContent = data.order_no || '-';
+    if (qrAmount) qrAmount.textContent = '¥' + (data.amount || '-');
+    startPolling(data.order_no, false);
+    $('wjModalTitle').textContent = '微信扫码支付';
+    show($('wjQrBox'));
+    var container = $('wjQr');
+    if (container) {
+      if (window.FBQr && data.code_url) {
+        container.innerHTML = window.FBQr.renderQrSvg(data.code_url, { size: 200, margin: 2 });
+      } else {
+        container.innerHTML = '<p style="color:#a23e1d">二维码组件未加载，请刷新页面后重试</p>';
+      }
+    }
   }
 
   function startPolling(orderNo, waitPay){
@@ -2930,6 +3005,7 @@ input {
     if (pollingBox) pollingBox.style.display = 'flex';
     hide($('wjSuccessBox'));
     hide($('wjTimeoutBox'));
+    hide($('wjQrBox'));
     modal.classList.add('open');
 
     var attempts = 0;

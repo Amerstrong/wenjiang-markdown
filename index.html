@@ -26,6 +26,7 @@
   <meta name="twitter:description" content="AI探索者专注本地离线AI、跨设备效率工具、Jetson与树莓派边缘实践、自动化脚本和免费开源软件，归档FileBeam、文匠及真实工程踩坑记录。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AI探索者","alternateName":"AI 探索者","url":"https://wojingfang.cn/","description":"专注本地离线 AI 应用、跨设备效率工具与自动化脚本实战的个人品牌官网。","inLanguage":"zh-CN","publisher":{"@type":"Person","name":"AI探索者","email":"xiaoyu12657@qq.com","url":"https://wojingfang.cn/about.html"}}</script>
+  <script src="/assets/qr.js" defer></script>
   <style>
 *,
 *::before,
@@ -2516,6 +2517,52 @@ input {
 .wj-order-box code {
   font-weight: 800;
   color: #074738;
+  word-break: break-all;
+}
+
+/* ── 微信扫码支付二维码 ── */
+.checkout-qr-box {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #cfe2da;
+  border-radius: 14px;
+  background: var(--paper-soft);
+  text-align: center;
+}
+
+.checkout-qr-canvas {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.checkout-qr-canvas svg {
+  width: min(220px, 72vw);
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px;
+}
+
+.checkout-qr-tip {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.checkout-qr-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 2px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.checkout-qr-meta strong {
+  color: var(--ink);
+  font-family: var(--mono);
   word-break: break-all;
 }
 

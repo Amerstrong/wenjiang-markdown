@@ -3,6 +3,11 @@ import {
   isValidMachineCode,
   wenjiangKeygen,
 } from './lib/wenjiang.mjs';
+import {
+  createWechatNativeOrder,
+  parseWechatNotification,
+  WECHAT_NOTIFY_OK,
+} from './lib/wechatpay.mjs';
 
 // 支持文匠自助激活的产品（组合包含 FileBeam + 文匠）
 const WENJIANG_PRODUCTS = ['wenjiang', 'bundle_pack'];
@@ -35,6 +40,7 @@ export default {
     // ────────────────────────────────────────
     if (url.pathname === '/api/pay/config-check' && request.method === 'GET') {
       const ali = resolveAlipayConfig(env);
+      const wx = resolveWechatConfig(env);
       return new Response(JSON.stringify({
         ok: true,
         d1: !!env.DB,
@@ -44,6 +50,16 @@ export default {
           private_key: !!ali.privateKey,
           public_key: !!ali.publicKey,
           missing: ali.missing,
+        },
+        wechat: {
+          app_id: !!wx.appId,
+          mch_id: !!wx.mchId,
+          serial_no: !!wx.serialNo,
+          private_key: !!wx.privateKey,
+          api_v3_key: !!wx.apiV3Key,
+          platform_public_key: !!wx.platformPublicKey,
+          missing: wx.missing,
+          notify_missing: wx.notifyMissing,
         },
         filebeam_secret: !!env.FILEBEAM_SECRET_KEY,
         wenjiang_salt: !!env.WENJIANG_SALT,
@@ -61,15 +77,6 @@ export default {
         if (!env.DB) {
           return new Response(JSON.stringify({ ok: false, message: 'D1 数据库未绑定' }), { status: 500, headers });
         }
-        const ali = resolveAlipayConfig(env);
-        if (!ali.appId || !ali.privateKey) {
-          return new Response(JSON.stringify({
-            ok: false,
-            message: `支付宝商户配置缺失：未读到 ${ali.missing.join('、')}`,
-            missing: ali.missing,
-          }), { status: 500, headers });
-        }
-
         const body = await request.json();
         const productId = String(body.product_id || '').trim();
         const email = String(body.email || '').trim().slice(0, 120);
@@ -89,29 +96,74 @@ export default {
           return new Response(JSON.stringify({ ok: false, message: '无效的商品 ID' }), { status: 400, headers });
         }
 
-        // 支付渠道：默认支付宝；微信支付通道认证中，先返回结构化提示
+        // 支付渠道：默认支付宝，支持微信 Native 扫码
         const payMethod = String(body.pay_method || body.channel || 'alipay').trim().toLowerCase();
-        if (payMethod === 'wechat' || payMethod === 'weixin' || payMethod === 'wxpay') {
-          // TODO(微信支付): 商户号认证通过后，在此调用 Native 下单接口
-          //   POST https://api.mch.weixin.qq.com/v3/pay/transactions/native
-          //   body: { appid, mchid, description: product.subject, out_trade_no, notify_url,
-          //           amount: { total: Math.round(Number(product.amount) * 100), currency: 'CNY' } }
-          //   返回 { ok: true, pay_method: 'wechat', code_url: 'weixin://wxpay/bizpayurl?...' }
-          //   并新增 POST /api/pay/wx-notify 回调（验签 V3 平台证书）
-          return new Response(JSON.stringify({
-            ok: false,
-            status: 'UNAVAILABLE',
-            pay_method: 'wechat',
-            message: '微信支付通道正在认证中，请优先使用支付宝（付款后秒级自动发码）',
-          }), { status: 200, headers });
-        }
-        if (payMethod !== 'alipay') {
+        const isWechat = payMethod === 'wechat' || payMethod === 'weixin' || payMethod === 'wxpay';
+        if (!isWechat && payMethod !== 'alipay') {
           return new Response(JSON.stringify({ ok: false, message: '暂不支持该支付方式' }), { status: 400, headers });
         }
 
         const outTradeNo = generateOutTradeNo();
-        const { timestamp } = getBeijingTimeParts();
         const createdAt = new Date().toISOString();
+
+        // ── 微信支付：Native 扫码下单 ──
+        if (isWechat) {
+          const wx = resolveWechatConfig(env);
+          if (wx.missing.length) {
+            return new Response(JSON.stringify({
+              ok: false,
+              pay_method: 'wechat',
+              message: `微信支付配置缺失：未读到 ${wx.missing.join('、')}`,
+              missing: wx.missing,
+            }), { status: 500, headers });
+          }
+
+          await env.DB.prepare(
+            'INSERT INTO orders (out_trade_no, product_id, amount, email, remark, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+          )
+            .bind(outTradeNo, productId, Number(product.amount), email, remark || null, 'PENDING', createdAt)
+            .run();
+
+          try {
+            const wxOrder = await createWechatNativeOrder({
+              appId: wx.appId,
+              mchId: wx.mchId,
+              serialNo: wx.serialNo,
+              privateKeyPem: wx.privateKey,
+              outTradeNo,
+              description: product.subject,
+              amountYuan: product.amount,
+              notifyUrl: 'https://wojingfang.cn/api/pay/wx-notify',
+            });
+            return new Response(JSON.stringify({
+              ok: true,
+              pay_method: 'wechat',
+              order_no: outTradeNo,
+              code_url: wxOrder.code_url,
+              amount: product.amount,
+              subject: product.subject,
+              remark: remark || null,
+            }), { headers });
+          } catch (e) {
+            return new Response(JSON.stringify({
+              ok: false,
+              pay_method: 'wechat',
+              message: '微信下单失败: ' + e.message,
+            }), { status: 502, headers });
+          }
+        }
+
+        // ── 支付宝：电脑网站支付 ──
+        const ali = resolveAlipayConfig(env);
+        if (!ali.appId || !ali.privateKey) {
+          return new Response(JSON.stringify({
+            ok: false,
+            message: `支付宝商户配置缺失：未读到 ${ali.missing.join('、')}`,
+            missing: ali.missing,
+          }), { status: 500, headers });
+        }
+
+        const { timestamp } = getBeijingTimeParts();
 
         await env.DB.prepare(
           'INSERT INTO orders (out_trade_no, product_id, amount, email, remark, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
@@ -218,50 +270,88 @@ export default {
         }
 
         if (order.status === 'PENDING') {
-          const productId = order.product_id;
-          const isWenjiang = WENJIANG_PRODUCTS.includes(productId);
-          const isBundle = productId === 'bundle_pack';
-          const needsFileBeam = productId !== 'wenjiang';
-
-          // 文匠单品不发 FB- 码；组合包两者都发
-          const licenseKey = needsFileBeam
-            ? (env.FILEBEAM_SECRET_KEY
-                ? await generateFileBeamCode(env.FILEBEAM_SECRET_KEY)
-                : (() => { throw new Error('缺少 FILEBEAM_SECRET_KEY，无法生成 FileBeam 激活码'); })())
-            : null;
-
-          const tradeNo = paramsObj.trade_no || '';
-          const paidAt = new Date().toISOString();
-
-          await env.DB.prepare(
-            'UPDATE orders SET status = ?, license_key = ?, trade_no = ?, paid_at = ? WHERE out_trade_no = ? AND status = ?'
-          )
-            .bind('PAID', licenseKey, tradeNo, paidAt, outTradeNo, 'PENDING')
-            .run();
-
-          // 文匠 / 组合包：初始化「一码三机」订单绑定槽位
-          let wenjiangMsg = '';
-          if (isWenjiang) {
-            try {
-              await initWenjiangOrder(env, outTradeNo, productId);
-              wenjiangMsg = '\n文匠授权: 已开启（0/3 台，等待用户输入机器码）';
-            } catch (e) {
-              wenjiangMsg = `\n文匠授权初始化失败: ${e.message}`;
-            }
-          }
-
-          const remarkLine = order.remark ? `\n备注: ${order.remark}` : '';
-          const licenseLine = licenseKey ? `\n激活码: ${licenseKey}` : '';
-          const bundleLine = isBundle ? '（含文匠授权）' : '';
-          await sendFeishu(
-            env,
-            `💰【支付宝自动成单】\n订单号: ${outTradeNo}\n商品: ${productId}${bundleLine}\n金额: ¥${expectedAmount}${licenseLine}${wenjiangMsg}\n支付宝流水: ${tradeNo}${remarkLine}`
-          );
+          await fulfillPaidOrder(env, order, {
+            tradeNo: paramsObj.trade_no || '',
+            channel: '支付宝',
+            tradeNoLabel: '支付宝流水',
+            amountYuan: expectedAmount,
+          });
         }
 
         return new Response('success', { status: 200, headers: textHeaders });
       } catch (e) {
         return new Response('failure', { status: 500, headers: textHeaders });
+      }
+    }
+
+    // ────────────────────────────────────────
+    // 微信支付异步回调：POST /api/pay/wx-notify
+    // 验签 + AES-GCM 解密 → 复用统一履约逻辑
+    // ────────────────────────────────────────
+    if (url.pathname === '/api/pay/wx-notify' && request.method === 'POST') {
+      const jsonHeaders = { 'Content-Type': 'application/json' };
+      const fail = (status, message) => new Response(
+        JSON.stringify({ code: 'FAIL', message }),
+        { status, headers: jsonHeaders },
+      );
+      const ack = () => new Response(JSON.stringify(WECHAT_NOTIFY_OK), { status: 200, headers: jsonHeaders });
+
+      try {
+        if (!env.DB) return fail(500, 'D1 数据库未绑定');
+
+        const wx = resolveWechatConfig(env);
+        if (wx.notifyMissing.length) {
+          return fail(500, `微信回调配置缺失：${wx.notifyMissing.join('、')}`);
+        }
+
+        const rawBody = await request.text();
+        const parsed = await parseWechatNotification({
+          headers: request.headers,
+          rawBody,
+          platformPublicKeyPem: wx.platformPublicKey,
+          apiV3Key: wx.apiV3Key,
+        });
+        if (!parsed.ok) {
+          return fail(400, parsed.reason || '回调校验失败');
+        }
+
+        const data = parsed.data || {};
+        // 非成功态（如 CLOSED / REFUND）只需应答，不发货
+        if (data.trade_state !== 'SUCCESS') {
+          return ack();
+        }
+
+        const outTradeNo = String(data.out_trade_no || '').trim();
+        if (!outTradeNo) return fail(400, '回调缺少 out_trade_no');
+
+        const order = await env.DB.prepare(
+          'SELECT out_trade_no, product_id, amount, email, remark, status, license_key FROM orders WHERE out_trade_no = ?'
+        )
+          .bind(outTradeNo)
+          .first();
+
+        if (!order) return fail(404, '订单不存在');
+
+        // 幂等：已支付直接应答成功，微信不再重试
+        if (order.status === 'PAID') return ack();
+
+        // 金额校验：微信单位为分
+        const expectedFen = Math.round(Number(order.amount) * 100);
+        const actualFen = Number(data.amount && data.amount.total);
+        if (!Number.isFinite(actualFen) || actualFen !== expectedFen) {
+          return fail(400, `金额不一致：期望 ${expectedFen} 分，实际 ${actualFen}`);
+        }
+
+        await fulfillPaidOrder(env, order, {
+          tradeNo: String(data.transaction_id || ''),
+          channel: '微信支付',
+          tradeNoLabel: '微信流水号',
+          amountYuan: (expectedFen / 100).toFixed(2),
+        });
+
+        return ack();
+      } catch (e) {
+        return fail(500, '处理回调失败: ' + e.message);
       }
     }
 
@@ -930,6 +1020,32 @@ function resolveAlipayConfig(env) {
   return { appId, privateKey, publicKey, missing };
 }
 
+/**
+ * 微信支付配置解析：全部从 env 读取，不落库、不回显密钥内容。
+ * 下单必需 appId / mchId / serialNo / privateKey；
+ * 回调另需 apiV3Key 与 platformPublicKey。
+ */
+function resolveWechatConfig(env) {
+  const appId = env.WECHAT_APP_ID || '';
+  const mchId = env.WECHAT_MCH_ID || '';
+  const serialNo = env.WECHAT_MCH_SERIAL_NO || '';
+  const privateKey = env.WECHAT_PRIVATE_KEY || '';
+  const apiV3Key = env.WECHAT_API_V3_KEY || '';
+  const platformPublicKey = env.WECHAT_PLATFORM_PUBLIC_KEY || '';
+
+  const missing = [];
+  if (!appId) missing.push('WECHAT_APP_ID');
+  if (!mchId) missing.push('WECHAT_MCH_ID');
+  if (!serialNo) missing.push('WECHAT_MCH_SERIAL_NO');
+  if (!privateKey) missing.push('WECHAT_PRIVATE_KEY');
+
+  const notifyMissing = missing.slice();
+  if (!apiV3Key) notifyMissing.push('WECHAT_API_V3_KEY');
+  if (!platformPublicKey) notifyMissing.push('WECHAT_PLATFORM_PUBLIC_KEY');
+
+  return { appId, mchId, serialNo, privateKey, apiV3Key, platformPublicKey, missing, notifyMissing };
+}
+
 const PAY_PRODUCTS = {
   filebeam_pro: { amount: '19.90', subject: 'FileBeam Pro 终身版' },
   wenjiang: { amount: '19.90', subject: '文匠 Markdown_Office 终身版' },
@@ -1128,6 +1244,53 @@ async function initWenjiangOrder(env, orderNo, productId) {
   const record = createWenjiangRecord(orderNo, productId);
   await writeJsonKV(env.ACTIVATION_KV, key, record);
   return record;
+}
+
+/**
+ * 统一履约：支付宝与微信回调共用同一套发货逻辑，保证行为一致。
+ * 幂等由调用方通过 order.status 判定。
+ */
+async function fulfillPaidOrder(env, order, { tradeNo = '', channel = '在线支付', tradeNoLabel = '支付流水', amountYuan = '' } = {}) {
+  const outTradeNo = order.out_trade_no;
+  const productId = order.product_id;
+  const isWenjiang = WENJIANG_PRODUCTS.includes(productId);
+  const isBundle = productId === 'bundle_pack';
+  const needsFileBeam = productId !== 'wenjiang';
+
+  let licenseKey = null;
+  if (needsFileBeam) {
+    if (!env.FILEBEAM_SECRET_KEY) {
+      throw new Error('缺少 FILEBEAM_SECRET_KEY，无法生成 FileBeam 激活码');
+    }
+    licenseKey = await generateFileBeamCode(env.FILEBEAM_SECRET_KEY);
+  }
+
+  const paidAt = new Date().toISOString();
+  await env.DB.prepare(
+    'UPDATE orders SET status = ?, license_key = ?, trade_no = ?, paid_at = ? WHERE out_trade_no = ? AND status = ?'
+  )
+    .bind('PAID', licenseKey, tradeNo, paidAt, outTradeNo, 'PENDING')
+    .run();
+
+  let wenjiangMsg = '';
+  if (isWenjiang) {
+    try {
+      await initWenjiangOrder(env, outTradeNo, productId);
+      wenjiangMsg = '\n文匠授权: 已开启（0/3 台，等待用户输入机器码）';
+    } catch (e) {
+      wenjiangMsg = `\n文匠授权初始化失败: ${e.message}`;
+    }
+  }
+
+  const remarkLine = order.remark ? `\n备注: ${order.remark}` : '';
+  const licenseLine = licenseKey ? `\n激活码: ${licenseKey}` : '';
+  const bundleLine = isBundle ? '（含文匠授权）' : '';
+  await sendFeishu(
+    env,
+    `💰【${channel}自动成单】\n订单号: ${outTradeNo}\n商品: ${productId}${bundleLine}\n金额: ¥${amountYuan}${licenseLine}${wenjiangMsg}\n${tradeNoLabel}: ${tradeNo}${remarkLine}`
+  );
+
+  return { licenseKey };
 }
 
 async function readJsonKV(kv, key) {

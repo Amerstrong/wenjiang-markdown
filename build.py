@@ -357,6 +357,19 @@ def footer_html() -> str:
 """
 
 
+def build_qr_asset() -> str:
+    """把 lib/qrcode.mjs 转成浏览器可直接加载的经典脚本（暴露 window.FBQr）。"""
+    source = (ROOT / "lib" / "qrcode.mjs").read_text(encoding="utf-8").replace("\r\n", "\n")
+    body = re.sub(r"^export\s+", "", source, flags=re.MULTILINE)
+    return (
+        "/* 由 build.py 自动生成，请勿直接修改；源码见 lib/qrcode.mjs */\n"
+        "(function(){\n"
+        f"{body}\n"
+        "window.FBQr = { createQrMatrix: createQrMatrix, renderQrSvg: renderQrSvg };\n"
+        "})();\n"
+    )
+
+
 def page_html(
     *,
     route: str,
@@ -401,6 +414,7 @@ def page_html(
   <meta name="twitter:description" content="{html.escape(description, quote=True)}">
   <meta name="twitter:image" content="{og_image}">
   <script type="application/ld+json">{schema_json}</script>
+  <script src="/assets/qr.js" defer></script>
   <style>
 {styles}
   </style>
@@ -1181,10 +1195,13 @@ def checkout_html() -> str:
     <label for="checkoutRemark" class="checkout-email-label">订单备注（选填，最多 100 字）</label>
     <input type="text" id="checkoutRemark" class="checkout-email-input" maxlength="100" placeholder="选填：备注信息（最多 100 字）">
   </div>
-  <div class="checkout-payment">
-    <span class="alipay-badge">支付宝</span>
-    <span>支付宝（电脑网站支付）</span>
-    <small>官方网页收银台 · 支付后自动返回发码</small>
+  <div class="pay-method-row" role="group" aria-label="支付方式">
+    <button type="button" class="pay-method-btn selected" data-method="alipay">
+      <strong>支付宝</strong><span>电脑网站支付 · 付款后秒级自动发码</span>
+    </button>
+    <button type="button" class="pay-method-btn" data-method="wechat">
+      <strong>微信支付</strong><span>扫码支付 · 支持微信余额与银行卡</span>
+    </button>
   </div>
   <div class="checkout-total">应付金额 <strong id="checkoutTotal">¥19.90</strong></div>
   <div class="checkout-error" id="checkoutError" style="display:none"></div>
@@ -1206,6 +1223,12 @@ def checkout_html() -> str:
       <div><span>订单号</span><strong id="modalOrder">-</strong></div>
       <div><span>商品套餐</span><strong id="modalProduct">-</strong></div>
       <div id="modalRemarkRow" style="display:none"><span>订单备注</span><strong id="modalRemark"></strong></div>
+    </div>
+    <div class="checkout-qr-box" id="modalQrBox" style="display:none">
+      <div class="checkout-qr-canvas" id="modalQr"></div>
+      <p class="checkout-qr-tip">请使用微信「扫一扫」完成付款，支付成功后本页会自动刷新结果</p>
+      <div class="checkout-qr-meta"><span>应付金额</span><strong id="modalQrAmount">-</strong></div>
+      <div class="checkout-qr-meta"><span>订单号</span><strong id="modalQrOrder">-</strong></div>
     </div>
     <div class="checkout-polling" id="modalPollingBox">
       <div class="checkout-spinner" aria-hidden="true"></div>
@@ -1277,9 +1300,26 @@ def checkout_html() -> str:
   var licenseKeyEl = document.getElementById('modalLicenseKey');
   var copyBtn = document.getElementById('copyLicenseBtn');
   var retryBtn = document.getElementById('retryStatusBtn');
+  var qrBox = document.getElementById('modalQrBox');
+  var qrContainer = document.getElementById('modalQr');
+  var qrOrder = document.getElementById('modalQrOrder');
+  var qrAmount = document.getElementById('modalQrAmount');
 
   var selectedId = 'filebeam_pro';
+  var payMethod = 'alipay';
   var pollTimer = null;
+
+  // 支付方式切换
+  document.querySelectorAll('.pay-method-btn').forEach(function(btn){{
+    btn.addEventListener('click', function(){{
+      document.querySelectorAll('.pay-method-btn').forEach(function(x){{ x.classList.remove('selected'); }});
+      btn.classList.add('selected');
+      payMethod = btn.dataset.method || 'alipay';
+      if (submit && !submit.disabled) {{
+        submit.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+      }}
+    }});
+  }});
 
   if (list) {{
     list.addEventListener('change', function(e){{
@@ -1326,25 +1366,32 @@ def checkout_html() -> str:
       submit.textContent = '正在创建订单...';
 
       var payWin = null;
-      try {{
-        payWin = window.open('', '_blank');
-        if (payWin && payWin.document) {{
-          payWin.document.write('<!doctype html><meta charset="utf-8"><title>正在前往支付宝...</title><p style="font-family:sans-serif;padding:40px;text-align:center;color:#333;">正在安全跳转至支付宝官方收银台，请稍候...</p>');
+      if (payMethod === 'alipay') {{
+        try {{
+          payWin = window.open('', '_blank');
+          if (payWin && payWin.document) {{
+            payWin.document.write('<!doctype html><meta charset="utf-8"><title>正在前往支付宝...</title><p style="font-family:sans-serif;padding:40px;text-align:center;color:#333;">正在安全跳转至支付宝官方收银台，请稍候...</p>');
+          }}
+        }} catch (e) {{
+          payWin = null;
         }}
-      }} catch (e) {{
-        payWin = null;
       }}
 
       fetch(API_BASE + '/api/pay/create', {{
         method: 'POST',
         headers: {{ 'Content-Type': 'application/json' }},
-        body: JSON.stringify({{ product_id: selectedId, email: email, remark: remark }})
+        body: JSON.stringify({{ product_id: selectedId, email: email, remark: remark, pay_method: payMethod }})
       }})
       .then(function(res){{ return res.json(); }})
       .then(function(data){{
         submit.disabled = false;
-        submit.textContent = '前往支付宝付款';
-        if (data && data.ok && data.pay_url && data.order_no) {{
+        submit.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+        if (data && data.ok && data.code_url && data.order_no) {{
+          // 微信 Native：本页直接展示二维码
+          if (payWin && !payWin.closed) payWin.close();
+          try {{ localStorage.setItem(STORAGE_KEY, data.order_no); }} catch (e) {{}}
+          showWechatQr(data, remark);
+        }} else if (data && data.ok && data.pay_url && data.order_no) {{
           try {{ localStorage.setItem(STORAGE_KEY, data.order_no); }} catch (e) {{}}
           if (payWin && !payWin.closed) {{
             payWin.location.href = data.pay_url;
@@ -1363,10 +1410,29 @@ def checkout_html() -> str:
       .catch(function(){{
         if (payWin && !payWin.closed) payWin.close();
         submit.disabled = false;
-        submit.textContent = '前往支付宝付款';
+        submit.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
         showError('网络请求失败，请检查网络连接后重试');
       }});
     }});
+  }}
+
+  function showWechatQr(data, remark) {{
+    if (!modal) return;
+    if (lookupBox) lookupBox.style.display = 'none';
+    if (payLinkWrap) payLinkWrap.style.display = 'none';
+    setModalRemark(remark || '');
+    if (qrOrder) qrOrder.textContent = data.order_no || '-';
+    if (qrAmount) qrAmount.textContent = '¥' + (data.amount || '-');
+    startPolling(data.order_no, false, remark);
+    if (modalTitle) modalTitle.textContent = '微信扫码支付';
+    if (qrBox) qrBox.style.display = 'block';
+    if (qrContainer) {{
+      if (window.FBQr && data.code_url) {{
+        qrContainer.innerHTML = window.FBQr.renderQrSvg(data.code_url, {{ size: 200, margin: 2 }});
+      }} else {{
+        qrContainer.innerHTML = '<p style="color:#a23e1d">二维码组件未加载，请刷新页面后重试</p>';
+      }}
+    }}
   }}
 
   function startPolling(orderNo, showPayLink, initialRemark) {{
@@ -1380,6 +1446,7 @@ def checkout_html() -> str:
     pollingBox.style.display = 'flex';
     successBox.style.display = 'none';
     timeoutBox.style.display = 'none';
+    if (qrBox) qrBox.style.display = 'none';
     modal.classList.add('open');
 
     var attempts = 0;
@@ -1403,6 +1470,7 @@ def checkout_html() -> str:
             if (modalTitle) modalTitle.textContent = '支付成功';
             pollingBox.style.display = 'none';
             timeoutBox.style.display = 'none';
+            if (qrBox) qrBox.style.display = 'none';
             licenseKeyEl.textContent = data.license_key;
             successBox.style.display = 'block';
           }} else if (data && data.status === 'NOT_FOUND') {{
@@ -1559,10 +1627,10 @@ def wenjiang_purchase_html() -> str:
   </div>
   <div class="pay-method-row" role="group" aria-label="支付方式">
     <button type="button" class="pay-method-btn selected" data-method="alipay">
-      <strong>支付宝</strong><span>推荐 · 付款后秒级自动发码</span>
+      <strong>支付宝</strong><span>电脑网站支付 · 付款后秒级自动发码</span>
     </button>
-    <button type="button" class="pay-method-btn disabled" data-method="wechat" aria-disabled="true" title="微信支付通道正在认证中">
-      <strong>微信支付 <em class="pay-badge">认证中 · 即将上线</em></strong><span>通道认证完成后开放</span>
+    <button type="button" class="pay-method-btn" data-method="wechat">
+      <strong>微信支付</strong><span>扫码支付 · 支持微信余额与银行卡</span>
     </button>
   </div>
   <div class="checkout-total">应付金额 <strong id="wjTotal">¥19.90</strong></div>
@@ -1585,6 +1653,12 @@ def wenjiang_purchase_html() -> str:
     <div class="checkout-order">
       <div><span>订单号</span><strong id="wjModalOrder">-</strong></div>
       <div><span>商品套餐</span><strong id="wjModalProduct">-</strong></div>
+    </div>
+    <div class="checkout-qr-box" id="wjQrBox" style="display:none">
+      <div class="checkout-qr-canvas" id="wjQr"></div>
+      <p class="checkout-qr-tip">请使用微信「扫一扫」完成付款，支付成功后本页会自动刷新结果</p>
+      <div class="checkout-qr-meta"><span>应付金额</span><strong id="wjQrAmount">-</strong></div>
+      <div class="checkout-qr-meta"><span>订单号</span><strong id="wjQrOrder">-</strong></div>
     </div>
     <div class="checkout-polling" id="wjPollingBox">
       <div class="checkout-spinner" aria-hidden="true"></div>
@@ -1692,20 +1766,17 @@ def wenjiang_purchase_html() -> str:
     });
   }
 
-  // ── 支付方式：微信灰置 ──
+  // ── 支付方式切换 ──
+  var payMethod = 'alipay';
   document.querySelectorAll('.pay-method-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
-      if (btn.dataset.method === 'wechat') {
-        var err = $('wjError');
-        if (err) {
-          err.textContent = '微信支付通道正在认证中，请优先使用支付宝（付款后秒级自动发码）';
-          err.style.display = 'block';
-          setTimeout(function(){ err.style.display = 'none'; }, 4000);
-        }
-        return;
-      }
       document.querySelectorAll('.pay-method-btn').forEach(function(x){ x.classList.remove('selected'); });
       btn.classList.add('selected');
+      payMethod = btn.dataset.method || 'alipay';
+      var sub = $('wjSubmit');
+      if (sub && !sub.disabled) {
+        sub.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+      }
     });
   });
 
@@ -1741,13 +1812,17 @@ def wenjiang_purchase_html() -> str:
       fetch(API_BASE + '/api/pay/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product_id: selectedId, email: email, remark: remark, pay_method: 'alipay' })
+        body: JSON.stringify({ product_id: selectedId, email: email, remark: remark, pay_method: payMethod })
       })
       .then(function(res){ return res.json(); })
       .then(function(data){
         submitBtn.disabled = false;
-        submitBtn.textContent = '前往支付宝付款';
-        if (data && data.ok && data.pay_url && data.order_no) {
+        submitBtn.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+        if (data && data.ok && data.code_url && data.order_no) {
+          if (payWin && !payWin.closed) payWin.close();
+          try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
+          showWechatQr(data);
+        } else if (data && data.ok && data.pay_url && data.order_no) {
           try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
           if (payWin && !payWin.closed) payWin.location.href = data.pay_url;
           var link = $('wjPayDirectLink');
@@ -1764,10 +1839,31 @@ def wenjiang_purchase_html() -> str:
       .catch(function(){
         if (payWin && !payWin.closed) payWin.close();
         submitBtn.disabled = false;
-        submitBtn.textContent = '前往支付宝付款';
+        submitBtn.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
         showError('网络请求失败，请检查网络连接后重试');
       });
     });
+  }
+
+  function showWechatQr(data){
+    if (!modal) return;
+    hide($('wjLookupBox'));
+    hide($('wjPayLinkWrap'));
+    var qrOrder = $('wjQrOrder');
+    var qrAmount = $('wjQrAmount');
+    if (qrOrder) qrOrder.textContent = data.order_no || '-';
+    if (qrAmount) qrAmount.textContent = '¥' + (data.amount || '-');
+    startPolling(data.order_no, false);
+    $('wjModalTitle').textContent = '微信扫码支付';
+    show($('wjQrBox'));
+    var container = $('wjQr');
+    if (container) {
+      if (window.FBQr && data.code_url) {
+        container.innerHTML = window.FBQr.renderQrSvg(data.code_url, { size: 200, margin: 2 });
+      } else {
+        container.innerHTML = '<p style="color:#a23e1d">二维码组件未加载，请刷新页面后重试</p>';
+      }
+    }
   }
 
   function startPolling(orderNo, waitPay){
@@ -1781,6 +1877,7 @@ def wenjiang_purchase_html() -> str:
     if (pollingBox) pollingBox.style.display = 'flex';
     hide($('wjSuccessBox'));
     hide($('wjTimeoutBox'));
+    hide($('wjQrBox'));
     modal.classList.add('open');
 
     var attempts = 0;
@@ -2398,6 +2495,11 @@ def build() -> None:
         destination = ROOT / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8")
+
+    # 浏览器端二维码库（由 lib/qrcode.mjs 生成）
+    qr_asset = ROOT / "assets" / "qr.js"
+    qr_asset.parent.mkdir(parents=True, exist_ok=True)
+    qr_asset.write_text(build_qr_asset(), encoding="utf-8", newline="\n")
 
     today = date.today().isoformat()
     sitemap_routes: list[tuple[str, str, str]] = []
