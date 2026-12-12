@@ -766,15 +766,16 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
     download_label = text_value(tool.meta, "download_label", "立即下载")
     repo_url = text_value(tool.meta, "repo_url")
     body_html = render_markdown(tool.body)
-    # 收银台优先注入内容中的占位标记；没有标记时才追加到正文末尾
-    purchase_block = ""
+    # 文匠收银台独立成段紧随首屏，避免用户长距离滚动
+    checkout_section = ""
+    purchase_cta = ""
     if tool.slug == "wenjiang":
-        block = wenjiang_purchase_html()
-        marker = "<!--WENJIANG-CHECKOUT-->"
-        if marker in body_html:
-            body_html = body_html.replace(marker, block)
-        else:
-            purchase_block = block
+        body_html = body_html.replace("<!--WENJIANG-CHECKOUT-->", "")
+        checkout_section = f"""
+<section class="section" id="checkout" aria-labelledby="checkout-title">
+  {wenjiang_purchase_html()}
+</section>"""
+        purchase_cta = '<a class="button accent" href="#checkout">立即下单获取激活码 ¥19.9 ↓</a>'
     related_posts = [post for post in posts if text_value(post.meta, "related_tool") == tool.slug]
     related_posts_html = ""
     if related_posts:
@@ -803,7 +804,8 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
       <h1>{html.escape(name)}</h1>
       <p class="summary">{html.escape(summary)}</p>
       <div class="hero-actions">
-        {f'<a class="button accent" href="{html.escape(download_url, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(download_label)} →</a>' if download_url else ''}
+        {purchase_cta}
+        {f'<a class="button {"outline" if purchase_cta else "accent"}" href="{html.escape(download_url, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(download_label)} →</a>' if download_url else ''}
         <a class="button outline" href="#details">查看功能与说明</a>
       </div>
       {cover_html}
@@ -822,10 +824,10 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
         {f'<a class="button outline small" href="{html.escape(repo_url, quote=True)}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>' if repo_url else ''}
       </div>
     </aside>
-  </header>
+  </header>{checkout_section}
   <section class="section" id="details">
     <div class="article-layout">
-      <article class="tool-content">{body_html}{purchase_block}</article>
+      <article class="tool-content">{body_html}</article>
       <aside class="article-aside">
         <strong>快速判断</strong>
         <p>{html.escape(text_value(tool.meta, "quick_take", summary))}</p>

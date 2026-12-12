@@ -2609,7 +2609,8 @@ input {
       <h1>文匠 Markdown_Office</h1>
       <p class="summary">文匠是一款本地离线运行的 Markdown 转 Word 工具，重点解决 AI 输出内容粘贴到 Word 后标题、表格、代码块和列表格式混乱的问题。</p>
       <div class="hero-actions">
-        <a class="button accent" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">从 GitHub 官方下载 →</a>
+        <a class="button accent" href="#checkout">立即下单获取激活码 ¥19.9 ↓</a>
+        <a class="button outline" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">从 GitHub 官方下载 →</a>
         <a class="button outline" href="#details">查看功能与说明</a>
       </div>
 
@@ -2633,74 +2634,7 @@ input {
       </div>
     </aside>
   </header>
-  <section class="section" id="details">
-    <div class="article-layout">
-      <article class="tool-content"><h2 id="一句话认识文匠">一句话认识文匠</h2>
-<p><strong>文匠 Markdown_Office</strong> 是一款本地单机运行的 Markdown → Word 格式转换工具。它专门解决 ChatGPT、DeepSeek、Gemini、Kimi 等大语言模型输出内容粘贴至 Word 时出现的标题层级缺失、表格错乱、代码块退化和列表层级混乱问题。</p>
-<p>软件在本地完成 Markdown 语法解析与 OOXML 格式映射，生成结构完整的 <code>.docx</code> 文件。转换过程不上传文档内容，不需要注册账号，也不需要保持联网。</p>
-<div class="feature-grid">
-  <div class="feature-item"><strong>🔒 完全离线运行</strong><span>单机处理文档，原始内容不会上传到第三方服务器。</span></div>
-  <div class="feature-item"><strong>⚡ 一键转换</strong><span>粘贴 Markdown 内容，直接生成排版完成的 Word 文件。</span></div>
-  <div class="feature-item"><strong>🎨 稳定排版</strong><span>针对标题、表格、代码块和列表配置专用 Word 样式。</span></div>
-  <div class="feature-item"><strong>💡 绿色免安装</strong><span>解压即可使用，适合 Windows 10 / 11 日常办公环境。</span></div>
-</div>
-<h2 id="它解决的真实问题">它解决的真实问题</h2>
-<p>AI 让内容生成变得很快，但交付环节经常被格式问题拖慢。直接把 Markdown 内容粘贴到 Word，常见结果是：</p>
-<ul><li><code>#</code>、<code>##</code>、<code>###</code> 不再对应 Word 标题样式，目录结构无法自动生成。</li><li>Markdown 表格变成竖线和横杠组成的普通文本。</li><li>Python、YAML、JSON 等依赖缩进的代码失去等宽字体、底色和边框。</li><li>有序列表、无序列表和嵌套层级被压平，长文档难以阅读。</li><li>行内代码失去强调样式，技术方案和实验报告显得不专业。</li></ul>
-<p>文匠不是简单替换几个 Markdown 符号，而是通过预设 Word 样式模板，把 Markdown 的抽象语法树映射到真实的 Word 标题、表格、代码段落和列表对象。</p>
-<h2 id="转换前后对比">转换前后对比</h2>
-<p>同一段 AI 生成内容，直接粘贴和经文匠转换的效果差异非常明显：</p>
-<p><img src="/comparison.png" alt="文匠 Markdown_Office 转换前后 Word 排版对比" title="文匠 Markdown_Office 转换前后 Word 排版对比" loading="lazy"></p>
-<p>代码内容的原始结构也应被稳定保留：</p>
-<p><img src="/screenshots/AI代码内容.PNG" alt="AI 生成的 Python 代码内容截图" title="AI 生成的 Python 代码内容截图" loading="lazy"></p>
-<p>转换后的文档会继续保留代码缩进、等宽字体、代码底色和表格结构：</p>
-<p><img src="/screenshots/使用文匠转换后的效果.PNG" alt="文匠转换后的 Word 文档效果" title="文匠转换后的 Word 文档效果" loading="lazy"></p>
-<h2 id="核心能力">核心能力</h2>
-<h3 id="AI-内容转-Word">AI 内容转 Word</h3>
-<p>支持 ChatGPT、DeepSeek、Gemini、Kimi、文心等模型输出的 Markdown 内容。标准流程是复制模型原文，粘贴到文匠，点击转换，然后在本地生成 <code>.docx</code> 文件。</p>
-<h3 id="代码块稳定排版">代码块稳定排版</h3>
-<p>文匠内置经过调优的 Word 模板，重点处理 <code>SourceCode</code> 与 <code>Verbatim Char</code> 样式。代码块可使用等宽字体、浅灰背景、细边框和合理行距，减少转换后再次手工调格式的时间。</p>
-<h3 id="标题、表格与列表结构保留">标题、表格与列表结构保留</h3>
-<p>Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格对象，列表则保留层级与编号关系。对于技术方案、实验报告、课程作业和书籍稿件，结构完整性比单纯“能打开”更重要。</p>
-<h3 id="本地离线与隐私边界">本地离线与隐私边界</h3>
-<p>文档解析和转换都在你的电脑上完成。文匠不依赖云端转换服务，也不要求登录账号。对于包含商业信息、个人信息或研究数据的文档，这是选择本地工具的主要原因。</p>
-<h2 id="下载与安装">下载与安装</h2>
-<p>当前官网保留的稳定版本为 <strong>v1.61</strong>，适用于 Windows 10 / 11 64 位系统。</p>
-<div class="inline-cta">
-  <div><strong>GitHub 官方下载</strong><span>直接下载完整压缩包，解压后运行 `文匠.exe`。</span></div>
-  <a class="button accent" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">下载 v1.61 →</a>
-</div>
-<p>备用下载节点：</p>
-<ul><li><a href="https://pan.baidu.com/s/1Z3_p_ovXKT8gTfJTN2XMkA?pwd=3bwp" target="_blank" rel="noopener noreferrer">百度网盘</a>，提取码 <code>3bwp</code></li><li><a href="https://pan.quark.cn/s/1ce1ff8207ec" target="_blank" rel="noopener noreferrer">夸克网盘</a>，提取码 <code>WHdt</code></li><li><a href="https://wwamg.lanzn.com/iilrb3pnoo1g" target="_blank" rel="noopener noreferrer">蓝奏云</a></li><li><a href="https://github.com/Amerstrong/wenjiang-markdown/releases" target="_blank" rel="noopener noreferrer">查看全部 GitHub Release</a></li></ul>
-<p>使用步骤：</p>
-<ol><li>下载压缩包并解压到普通文件夹。</li><li>双击运行文匠程序，不需要安装 Python 或 Pandoc。</li><li>粘贴 AI 生成的 Markdown 原文，或导入 Markdown 文件。</li><li>选择输出目录，点击转换并检查生成的 Word 文档。</li></ol>
-<div class="notice"><strong>安全说明：</strong>软件采用本地打包方式发布，不联网验证文档内容。部分杀毒软件可能对体积较大的 Python 打包程序进行首次扫描，请从本页或 GitHub 官方 Release 下载，并在运行前检查文件来源。</div>
-<h2 id="免费试用与终身授权">免费试用与终身授权</h2>
-<div class="purchase-grid">
-  <div class="price-card">
-    <div class="tag-row"><span class="tag">FREE TRIAL</span></div>
-    <h3>免费试用 3 次</h3>
-    <div class="price">¥0</div>
-    <ul>
-      <li>每次均为完整功能</li>
-      <li>不限制文档字数</li>
-      <li>不会自动扣费或强制订阅</li>
-      <li>试用满意后再决定是否激活</li>
-    </ul>
-  </div>
-  <div class="price-card featured">
-    <div class="tag-row"><span class="tag warm">LIFETIME</span></div>
-    <h3>终身授权版</h3>
-    <div class="price">¥19.9</div>
-    <ul>
-      <li>一次购买，永久激活</li>
-      <li>一个订单最多绑定 3 台电脑</li>
-      <li>V1.x 版本内免费更新</li>
-      <li>本地离线运行，无限次使用</li>
-      <li>提供一对一售后支持</li>
-    </ul>
-  </div>
-</div>
+<section class="section" id="checkout" aria-labelledby="checkout-title">
 
 <div class="checkout-card" id="wjCheckout">
   <div class="checkout-head">
@@ -3205,6 +3139,75 @@ input {
   })();
 })();
 </script>
+</section>
+  <section class="section" id="details">
+    <div class="article-layout">
+      <article class="tool-content"><h2 id="一句话认识文匠">一句话认识文匠</h2>
+<p><strong>文匠 Markdown_Office</strong> 是一款本地单机运行的 Markdown → Word 格式转换工具。它专门解决 ChatGPT、DeepSeek、Gemini、Kimi 等大语言模型输出内容粘贴至 Word 时出现的标题层级缺失、表格错乱、代码块退化和列表层级混乱问题。</p>
+<p>软件在本地完成 Markdown 语法解析与 OOXML 格式映射，生成结构完整的 <code>.docx</code> 文件。转换过程不上传文档内容，不需要注册账号，也不需要保持联网。</p>
+<div class="feature-grid">
+  <div class="feature-item"><strong>🔒 完全离线运行</strong><span>单机处理文档，原始内容不会上传到第三方服务器。</span></div>
+  <div class="feature-item"><strong>⚡ 一键转换</strong><span>粘贴 Markdown 内容，直接生成排版完成的 Word 文件。</span></div>
+  <div class="feature-item"><strong>🎨 稳定排版</strong><span>针对标题、表格、代码块和列表配置专用 Word 样式。</span></div>
+  <div class="feature-item"><strong>💡 绿色免安装</strong><span>解压即可使用，适合 Windows 10 / 11 日常办公环境。</span></div>
+</div>
+<h2 id="它解决的真实问题">它解决的真实问题</h2>
+<p>AI 让内容生成变得很快，但交付环节经常被格式问题拖慢。直接把 Markdown 内容粘贴到 Word，常见结果是：</p>
+<ul><li><code>#</code>、<code>##</code>、<code>###</code> 不再对应 Word 标题样式，目录结构无法自动生成。</li><li>Markdown 表格变成竖线和横杠组成的普通文本。</li><li>Python、YAML、JSON 等依赖缩进的代码失去等宽字体、底色和边框。</li><li>有序列表、无序列表和嵌套层级被压平，长文档难以阅读。</li><li>行内代码失去强调样式，技术方案和实验报告显得不专业。</li></ul>
+<p>文匠不是简单替换几个 Markdown 符号，而是通过预设 Word 样式模板，把 Markdown 的抽象语法树映射到真实的 Word 标题、表格、代码段落和列表对象。</p>
+<h2 id="转换前后对比">转换前后对比</h2>
+<p>同一段 AI 生成内容，直接粘贴和经文匠转换的效果差异非常明显：</p>
+<p><img src="/comparison.png" alt="文匠 Markdown_Office 转换前后 Word 排版对比" title="文匠 Markdown_Office 转换前后 Word 排版对比" loading="lazy"></p>
+<p>代码内容的原始结构也应被稳定保留：</p>
+<p><img src="/screenshots/AI代码内容.PNG" alt="AI 生成的 Python 代码内容截图" title="AI 生成的 Python 代码内容截图" loading="lazy"></p>
+<p>转换后的文档会继续保留代码缩进、等宽字体、代码底色和表格结构：</p>
+<p><img src="/screenshots/使用文匠转换后的效果.PNG" alt="文匠转换后的 Word 文档效果" title="文匠转换后的 Word 文档效果" loading="lazy"></p>
+<h2 id="核心能力">核心能力</h2>
+<h3 id="AI-内容转-Word">AI 内容转 Word</h3>
+<p>支持 ChatGPT、DeepSeek、Gemini、Kimi、文心等模型输出的 Markdown 内容。标准流程是复制模型原文，粘贴到文匠，点击转换，然后在本地生成 <code>.docx</code> 文件。</p>
+<h3 id="代码块稳定排版">代码块稳定排版</h3>
+<p>文匠内置经过调优的 Word 模板，重点处理 <code>SourceCode</code> 与 <code>Verbatim Char</code> 样式。代码块可使用等宽字体、浅灰背景、细边框和合理行距，减少转换后再次手工调格式的时间。</p>
+<h3 id="标题、表格与列表结构保留">标题、表格与列表结构保留</h3>
+<p>Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格对象，列表则保留层级与编号关系。对于技术方案、实验报告、课程作业和书籍稿件，结构完整性比单纯“能打开”更重要。</p>
+<h3 id="本地离线与隐私边界">本地离线与隐私边界</h3>
+<p>文档解析和转换都在你的电脑上完成。文匠不依赖云端转换服务，也不要求登录账号。对于包含商业信息、个人信息或研究数据的文档，这是选择本地工具的主要原因。</p>
+<h2 id="下载与安装">下载与安装</h2>
+<p>当前官网保留的稳定版本为 <strong>v1.61</strong>，适用于 Windows 10 / 11 64 位系统。</p>
+<div class="inline-cta">
+  <div><strong>GitHub 官方下载</strong><span>直接下载完整压缩包，解压后运行 `文匠.exe`。</span></div>
+  <a class="button accent" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">下载 v1.61 →</a>
+</div>
+<p>备用下载节点：</p>
+<ul><li><a href="https://pan.baidu.com/s/1Z3_p_ovXKT8gTfJTN2XMkA?pwd=3bwp" target="_blank" rel="noopener noreferrer">百度网盘</a>，提取码 <code>3bwp</code></li><li><a href="https://pan.quark.cn/s/1ce1ff8207ec" target="_blank" rel="noopener noreferrer">夸克网盘</a>，提取码 <code>WHdt</code></li><li><a href="https://wwamg.lanzn.com/iilrb3pnoo1g" target="_blank" rel="noopener noreferrer">蓝奏云</a></li><li><a href="https://github.com/Amerstrong/wenjiang-markdown/releases" target="_blank" rel="noopener noreferrer">查看全部 GitHub Release</a></li></ul>
+<p>使用步骤：</p>
+<ol><li>下载压缩包并解压到普通文件夹。</li><li>双击运行文匠程序，不需要安装 Python 或 Pandoc。</li><li>粘贴 AI 生成的 Markdown 原文，或导入 Markdown 文件。</li><li>选择输出目录，点击转换并检查生成的 Word 文档。</li></ol>
+<div class="notice"><strong>安全说明：</strong>软件采用本地打包方式发布，不联网验证文档内容。部分杀毒软件可能对体积较大的 Python 打包程序进行首次扫描，请从本页或 GitHub 官方 Release 下载，并在运行前检查文件来源。</div>
+<h2 id="免费试用与终身授权">免费试用与终身授权</h2>
+<div class="purchase-grid">
+  <div class="price-card">
+    <div class="tag-row"><span class="tag">FREE TRIAL</span></div>
+    <h3>免费试用 3 次</h3>
+    <div class="price">¥0</div>
+    <ul>
+      <li>每次均为完整功能</li>
+      <li>不限制文档字数</li>
+      <li>不会自动扣费或强制订阅</li>
+      <li>试用满意后再决定是否激活</li>
+    </ul>
+  </div>
+  <div class="price-card featured">
+    <div class="tag-row"><span class="tag warm">LIFETIME</span></div>
+    <h3>终身授权版</h3>
+    <div class="price">¥19.9</div>
+    <ul>
+      <li>一次购买，永久激活</li>
+      <li>一个订单最多绑定 3 台电脑</li>
+      <li>V1.x 版本内免费更新</li>
+      <li>本地离线运行，无限次使用</li>
+      <li>提供一对一售后支持</li>
+    </ul>
+  </div>
+</div>
 <h2 id="购买、激活与售后">购买、激活与售后</h2>
 <p>在上方在线收银台选择支付宝或微信支付完成付款后，订单号会即时显示在页面中。复制订单号，填入「凭订单号自助生成激活码」面板，输入软件里的 12 位机器码，即可秒级获取专属激活码，无需等待人工处理。</p>
 <p><strong>一个订单最多支持绑定 3 台电脑</strong>，同一台电脑重复提交只会返回原激活码，不额外占用名额。已付款的老订单同样可以直接用订单号自助兑换。</p>
