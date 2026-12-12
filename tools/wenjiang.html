@@ -2566,6 +2566,13 @@ input {
   word-break: break-all;
 }
 
+/* 微信支付渠道徽标 */
+.alipay-badge.wechat {
+  background: #e7f8ee;
+  color: #07803c;
+  border-color: #b7e7cb;
+}
+
   </style>
 </head>
 <body>
@@ -2694,30 +2701,7 @@ input {
     </ul>
   </div>
 </div>
-<h2 id="购买、激活与售后">购买、激活与售后</h2>
-<p>在下方在线收银台使用支付宝完成付款后，订单号会即时显示在页面中。复制订单号，填入「凭订单号自助生成激活码」面板，输入软件里的 12 位机器码，即可秒级获取专属激活码，无需等待人工处理。</p>
-<p><strong>一个订单最多支持绑定 3 台电脑</strong>，同一台电脑重复提交只会返回原激活码，不额外占用名额。已付款的老订单同样可以直接用订单号自助兑换。</p>
-<div class="inline-cta">
-  <div><strong>已经有订单号？</strong><span>直接跳到下方自助面板，或进入统一激活中心兑换。</span></div>
-  <a class="button" href="/activate.html">打开激活中心 →</a>
-</div>
-<p>售后与问题反馈：</p>
-<ul><li>邮箱：<a href="mailto:xiaoyu12657@qq.com">xiaoyu12657@qq.com</a></li><li>GitHub Issues：<a href="https://github.com/Amerstrong/wenjiang-markdown/issues" target="_blank" rel="noopener noreferrer">Amerstrong/wenjiang-markdown</a></li></ul>
-<h2 id="配套-Word-模板">配套 Word 模板</h2>
-<p>如果你已经安装 Pandoc，或想在文匠软件中获得更强的代码排版效果，可以下载官方精调的 <code>WenJiangCode.docx</code> 模板。</p>
-<ol><li>下载 <a href="/templates/WenJiangCode.docx"><code>WenJiangCode.docx</code></a>。</li><li>将模板复制到文匠软件根目录下的 <code>templates</code> 文件夹。</li><li>保留软件原有的默认模板，不要删除默认样式。</li><li>在软件中切换使用所需模板。</li></ol>
-<p>模板经过多种代码排版场景验证，可用于 Python 多层缩进、复杂 JSON 嵌套、表格和连续混合排版。详细过程可阅读 <a href="/blog/template-test-report.html">文匠 Word 模板开发成果与测试报告</a>。</p>
-<h2 id="常见问题">常见问题</h2>
-<h3 id="永久使用是真的吗">永久使用是真的吗？</h3>
-<p>是的。授权版采用买断方式，已购买版本可以持续在对应设备上运行。V1.x 版本内的常规更新免费；未来若推出 V2.0 重大版本，老用户可享受升级优惠，但不强制升级。</p>
-<h3 id="激活码可以绑定几台电脑">激活码可以绑定几台电脑？</h3>
-<p>一个订单最多支持绑定 3 台电脑。每台电脑凭自己的机器码生成一枚对应激活码，同一台电脑重复提交只会返回原激活码，不会额外占用名额。超过 3 台后系统会提示已达设备上限。</p>
-<h3 id="需要联网激活吗">需要联网激活吗？</h3>
-<p>软件内的激活验证在本地完成，不要求联网。查询激活码时使用本网站的激活中心。</p>
-<h3 id="可以自定义代码样式吗">可以自定义代码样式吗？</h3>
-<p>可以。文匠使用 Word 样式模板控制代码块、行内代码与正文格式，熟悉 Word 样式的用户可以进一步调整字体、背景、边框和行距。</p>
-<h3 id="软件类产品可以退款吗">软件类产品可以退款吗？</h3>
-<p>软件类产品激活后不支持退款。建议先使用 3 次免费试用，确认功能、系统和文档场景都符合需求后再购买。</p>
+
 <div class="checkout-card" id="wjCheckout">
   <div class="checkout-head">
     <span class="section-kicker">ONLINE CHECKOUT</span>
@@ -2772,7 +2756,7 @@ input {
 <div class="checkout-modal" id="wjModal" role="dialog" aria-modal="true" aria-labelledby="wjModalTitle">
   <div class="checkout-modal-panel">
     <button type="button" class="checkout-modal-close" id="wjModalClose" aria-label="关闭">×</button>
-    <span class="alipay-badge">支付宝</span>
+    <span class="alipay-badge" id="wjModalBadge">支付宝</span>
     <h3 id="wjModalTitle">等待支付中</h3>
     <div class="checkout-lookup-box" id="wjLookupBox" style="display:none">
       <input type="text" id="wjLookupInput" class="checkout-email-input" placeholder="输入或粘贴订单号">
@@ -2856,6 +2840,14 @@ input {
   function show(el){ if (el) el.style.display = 'block'; }
   function hide(el){ if (el) el.style.display = 'none'; }
 
+  function setChannelBadge(method){
+    var badge = $('wjModalBadge');
+    if (!badge) return;
+    var isWechat = method === 'wechat';
+    badge.textContent = isWechat ? '微信支付' : '支付宝';
+    badge.classList.toggle('wechat', isWechat);
+  }
+
   function copyText(text, btn, okLabel, idleLabel){
     if (!text) return;
     var done = function(){
@@ -2901,9 +2893,10 @@ input {
       document.querySelectorAll('.pay-method-btn').forEach(function(x){ x.classList.remove('selected'); });
       btn.classList.add('selected');
       payMethod = btn.dataset.method || 'alipay';
+      setChannelBadge(payMethod);
       var sub = $('wjSubmit');
       if (sub && !sub.disabled) {
-        sub.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+        sub.textContent = payMethod === 'wechat' ? '前往微信支付' : '前往支付宝付款';
       }
     });
   });
@@ -2930,12 +2923,14 @@ input {
       submitBtn.textContent = '正在创建订单...';
 
       var payWin = null;
-      try {
-        payWin = window.open('', '_blank');
-        if (payWin && payWin.document) {
-          payWin.document.write('<!doctype html><meta charset="utf-8"><title>正在前往支付宝...</title><p style="font-family:sans-serif;padding:40px;text-align:center;color:#333;">正在安全跳转至支付宝官方收银台，请稍候...</p>');
-        }
-      } catch (e) { payWin = null; }
+      if (payMethod === 'alipay') {
+        try {
+          payWin = window.open('', '_blank');
+          if (payWin && payWin.document) {
+            payWin.document.write('<!doctype html><meta charset="utf-8"><title>正在前往支付宝...</title><p style="font-family:sans-serif;padding:40px;text-align:center;color:#333;">正在安全跳转至支付宝官方收银台，请稍候...</p>');
+          }
+        } catch (e) { payWin = null; }
+      }
 
       fetch(API_BASE + '/api/pay/create', {
         method: 'POST',
@@ -2945,7 +2940,7 @@ input {
       .then(function(res){ return res.json(); })
       .then(function(data){
         submitBtn.disabled = false;
-        submitBtn.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+        submitBtn.textContent = payMethod === 'wechat' ? '前往微信支付' : '前往支付宝付款';
         if (data && data.ok && data.code_url && data.order_no) {
           if (payWin && !payWin.closed) payWin.close();
           try { localStorage.setItem(ORDER_STORAGE, data.order_no); } catch (e) {}
@@ -2967,7 +2962,7 @@ input {
       .catch(function(){
         if (payWin && !payWin.closed) payWin.close();
         submitBtn.disabled = false;
-        submitBtn.textContent = payMethod === 'wechat' ? '生成微信收款码' : '前往支付宝付款';
+        submitBtn.textContent = payMethod === 'wechat' ? '前往微信支付' : '前往支付宝付款';
         showError('网络请求失败，请检查网络连接后重试');
       });
     });
@@ -3209,7 +3204,31 @@ input {
     }
   })();
 })();
-</script></article>
+</script>
+<h2 id="购买、激活与售后">购买、激活与售后</h2>
+<p>在上方在线收银台选择支付宝或微信支付完成付款后，订单号会即时显示在页面中。复制订单号，填入「凭订单号自助生成激活码」面板，输入软件里的 12 位机器码，即可秒级获取专属激活码，无需等待人工处理。</p>
+<p><strong>一个订单最多支持绑定 3 台电脑</strong>，同一台电脑重复提交只会返回原激活码，不额外占用名额。已付款的老订单同样可以直接用订单号自助兑换。</p>
+<div class="inline-cta">
+  <div><strong>已经有订单号？</strong><span>直接跳到下方自助面板，或进入统一激活中心兑换。</span></div>
+  <a class="button" href="/activate.html">打开激活中心 →</a>
+</div>
+<p>售后与问题反馈：</p>
+<ul><li>邮箱：<a href="mailto:xiaoyu12657@qq.com">xiaoyu12657@qq.com</a></li><li>GitHub Issues：<a href="https://github.com/Amerstrong/wenjiang-markdown/issues" target="_blank" rel="noopener noreferrer">Amerstrong/wenjiang-markdown</a></li></ul>
+<h2 id="配套-Word-模板">配套 Word 模板</h2>
+<p>如果你已经安装 Pandoc，或想在文匠软件中获得更强的代码排版效果，可以下载官方精调的 <code>WenJiangCode.docx</code> 模板。</p>
+<ol><li>下载 <a href="/templates/WenJiangCode.docx"><code>WenJiangCode.docx</code></a>。</li><li>将模板复制到文匠软件根目录下的 <code>templates</code> 文件夹。</li><li>保留软件原有的默认模板，不要删除默认样式。</li><li>在软件中切换使用所需模板。</li></ol>
+<p>模板经过多种代码排版场景验证，可用于 Python 多层缩进、复杂 JSON 嵌套、表格和连续混合排版。详细过程可阅读 <a href="/blog/template-test-report.html">文匠 Word 模板开发成果与测试报告</a>。</p>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="永久使用是真的吗">永久使用是真的吗？</h3>
+<p>是的。授权版采用买断方式，已购买版本可以持续在对应设备上运行。V1.x 版本内的常规更新免费；未来若推出 V2.0 重大版本，老用户可享受升级优惠，但不强制升级。</p>
+<h3 id="激活码可以绑定几台电脑">激活码可以绑定几台电脑？</h3>
+<p>一个订单最多支持绑定 3 台电脑。每台电脑凭自己的机器码生成一枚对应激活码，同一台电脑重复提交只会返回原激活码，不会额外占用名额。超过 3 台后系统会提示已达设备上限。</p>
+<h3 id="需要联网激活吗">需要联网激活吗？</h3>
+<p>软件内的激活验证在本地完成，不要求联网。查询激活码时使用本网站的激活中心。</p>
+<h3 id="可以自定义代码样式吗">可以自定义代码样式吗？</h3>
+<p>可以。文匠使用 Word 样式模板控制代码块、行内代码与正文格式，熟悉 Word 样式的用户可以进一步调整字体、背景、边框和行距。</p>
+<h3 id="软件类产品可以退款吗">软件类产品可以退款吗？</h3>
+<p>软件类产品激活后不支持退款。建议先使用 3 次免费试用，确认功能、系统和文档场景都符合需求后再购买。</p></article>
       <aside class="article-aside">
         <strong>快速判断</strong>
         <p>适合经常把 ChatGPT、DeepSeek、Gemini、Kimi 输出整理成 Word 交付的人。优先选择它的核心理由是离线运行和代码块样式的稳定性。</p>

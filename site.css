@@ -2535,3 +2535,10 @@ input {
   font-family: var(--mono);
   word-break: break-all;
 }
+
+/* 微信支付渠道徽标 */
+.alipay-badge.wechat {
+  background: #e7f8ee;
+  color: #07803c;
+  border-color: #b7e7cb;
+}
