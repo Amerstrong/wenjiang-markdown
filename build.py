@@ -342,8 +342,10 @@ def footer_html() -> str:
     </div>
     <div class="footer-links">
       <strong>索引与联系</strong>
+      <a href="/support.html">技术支持</a>
+      <a href="/privacy.html">隐私政策</a>
+      <a href="/terms.html">服务条款</a>
       <a href="/sitemap.xml">Sitemap</a>
-      <a href="/llms.txt">llms.txt</a>
       <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
     </div>
   </div>
@@ -2536,7 +2538,7 @@ def build() -> None:
     sitemap_routes: list[tuple[str, str, str]] = []
     for route, _path in generated:
         sitemap_routes.append((route, today, "1.0" if route == "" else "0.8"))
-    for static_route in ("activate.html", "privacy.html", "terms.html", "blog/template-test-report.html"):
+    for static_route in ("activate.html", "privacy.html", "support.html", "terms.html", "blog/template-test-report.html"):
         if (ROOT / static_route).is_file():
             sitemap_routes.append((static_route, today, "0.4"))
 
