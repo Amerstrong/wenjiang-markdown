@@ -3,45 +3,82 @@
 
 User-agent: *
 Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Baiduspider
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Baiduspider-image
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+User-agent: YisouSpider
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Googlebot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Bingbot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Sogou web spider
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: 360Spider
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: GPTBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: DeepSeekBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Bytespider
+Disallow: /admin/
+Disallow: /api/
+Allow: /
+
+User-agent: Kimi-User
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 User-agent: Applebot
+Disallow: /admin/
+Disallow: /api/
 Allow: /
 
 Sitemap: https://wojingfang.cn/sitemap.xml

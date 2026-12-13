@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -2333,11 +2334,21 @@ def sitemap_xml(routes: list[tuple[str, str, str]]) -> str:
     )
 
 
+# robots.txt 需要屏蔽的路径。具名爬虫块必须与 `User-agent: *` 使用同一份清单：
+# 按 robots 协议，具名 UA 块优先于 `*` 块且**整体替换**它，
+# 若具名块只写 `Allow: /`，后台与接口反而会被放开抓取。
+ROBOTS_DISALLOW = [
+    "/admin/",
+    "/api/",
+]
+
+
 def robots_txt() -> str:
     agents = [
         "*",
         "Baiduspider",
         "Baiduspider-image",
+        "YisouSpider",
         "Googlebot",
         "Bingbot",
         "Sogou web spider",
@@ -2346,12 +2357,15 @@ def robots_txt() -> str:
         "OAI-SearchBot",
         "DeepSeekBot",
         "Bytespider",
+        "Kimi-User",
         "ClaudeBot",
         "PerplexityBot",
         "Applebot",
     ]
-    blocks = [f"User-agent: {agent}\nAllow: /" for agent in agents]
-    blocks[0] = "User-agent: *\nDisallow: /admin/\nAllow: /"
+    blocks = []
+    for agent in agents:
+        disallows = "".join(f"Disallow: {path}\n" for path in ROBOTS_DISALLOW)
+        blocks.append(f"User-agent: {agent}\n{disallows}Allow: /")
     return (
         "# AI探索者 · https://wojingfang.cn\n"
         "# 允许搜索引擎与 AI 检索爬虫读取公开内容。\n\n"
@@ -2471,6 +2485,38 @@ def llms_txt(tools: list[Document], posts: list[Document]) -> str:
     )
 
 
+# 境外外部字体 / 公共 CDN：中国大陆访问常被阻断，且 <link rel="stylesheet"> 会阻塞首屏，
+# 是百度和字节抓取端放弃渲染的常见原因。所有公开 HTML / CSS 一律禁止引用。
+FORBIDDEN_EXTERNAL_HOSTS = (
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "cdn.jsdelivr.net",
+    "unpkg.com",
+    "cdnjs.cloudflare.com",
+    "cdn.tailwindcss.com",
+)
+
+# admin/ 已在 robots.txt 中 Disallow，且其 Decap CMS 后台依赖 unpkg，不参与本项校验。
+EXTERNAL_SCAN_SKIP_DIRS = {".git", "node_modules", "admin", "__pycache__", ".venv", ".agents"}
+
+
+def validate_external_dependencies(errors: list[str]) -> None:
+    """扫描仓库内所有公开 HTML / CSS，禁止引用外链字体或公共 CDN。"""
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in EXTERNAL_SCAN_SKIP_DIRS]
+        for filename in filenames:
+            if not filename.lower().endswith((".html", ".css")):
+                continue
+            path = Path(dirpath) / filename
+            rel = path.relative_to(ROOT).as_posix()
+            text = path.read_text(encoding="utf-8", errors="ignore").lower()
+            for host in FORBIDDEN_EXTERNAL_HOSTS:
+                if host in text:
+                    errors.append(
+                        f"{rel}: 引用了境外外部字体/CDN {host}（阻塞首屏，影响国内爬虫抓取）"
+                    )
+
+
 def validate_outputs(
     pages: list[tuple[str, Path]],
     tools: list[Document],
@@ -2508,8 +2554,6 @@ def validate_outputs(
                 json.loads(schema)
             except json.JSONDecodeError as exc:
                 errors.append(f"{path}: JSON-LD 无效: {exc}")
-        if "fonts.googleapis.com" in text or "cdn.jsdelivr.net" in text:
-            errors.append(f"{path}: 生成页面包含外部字体或 CDN 依赖")
 
     for tool in tools:
         path = ROOT / "tools" / f"{tool.slug}.html"
@@ -2541,7 +2585,16 @@ def validate_outputs(
                 errors.append(f"sitemap.xml 缺少 {canonical_for(route)}")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    for token in ("GPTBot", "DeepSeekBot", "Bytespider", f"{SITE_URL}/sitemap.xml"):
+    for token in (
+        "GPTBot",
+        "DeepSeekBot",
+        "Bytespider",
+        "YisouSpider",
+        "Kimi-User",
+        "Disallow: /admin/",
+        "Disallow: /api/",
+        f"{SITE_URL}/sitemap.xml",
+    ):
         if token not in robots:
             errors.append(f"robots.txt 缺少 {token}")
 
@@ -2552,6 +2605,8 @@ def validate_outputs(
     for post in posts:
         if canonical_for(f"posts/{post.slug}.html") not in llms:
             errors.append(f"llms.txt 缺少文章 {post.slug}")
+
+    validate_external_dependencies(errors)
 
     if errors:
         raise RuntimeError("构建验证失败:\n- " + "\n- ".join(errors))
