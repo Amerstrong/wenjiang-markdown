@@ -15,3 +15,7 @@ activation_codes.txt
 *secret*
 *.key
 
+
+# Local development notes
+/*.md
+!README.md
