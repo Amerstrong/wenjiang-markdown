@@ -157,7 +157,7 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 
 <div class="inline-cta">
   <div><strong>已经有订单号？</strong><span>直接跳到下方自助面板，或进入统一激活中心兑换。</span></div>
-  <a class="button" href="/activate.html">打开激活中心 →</a>
+  <a class="button" href="/activate">打开激活中心 →</a>
 </div>
 
 售后与问题反馈：
@@ -174,7 +174,7 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 3. 保留软件原有的默认模板，不要删除默认样式。
 4. 在软件中切换使用所需模板。
 
-模板经过多种代码排版场景验证，可用于 Python 多层缩进、复杂 JSON 嵌套、表格和连续混合排版。详细过程可阅读 [文匠 Word 模板开发成果与测试报告](/blog/template-test-report.html)。
+模板经过多种代码排版场景验证，可用于 Python 多层缩进、复杂 JSON 嵌套、表格和连续混合排版。详细过程可阅读 [文匠 Word 模板开发成果与测试报告](/blog/template-test-report)。
 
 ## 常见问题
 

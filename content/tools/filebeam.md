@@ -92,4 +92,4 @@ features:
 
 - **免费开源下载**：只需要临时传 10MB 以内小文档的用户，也可前往 [GitHub Release →](https://github.com/Amerstrong/FileBeam_Lite/releases/latest) 下载 MIT 开源的 `FileBeam_Lite`（建议核对 `SHA256SUMS.txt`）。
 - **隐私与安全**：所有文件仅在当前局域网设备间直连传输，不经过任何公网服务器或第三方云盘；关闭软件服务即停止访问。
-- **工程实战专栏**：[从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战](/posts/filebeam-python-release-pipeline.html)
+- **工程实战专栏**：[从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战](/posts/filebeam-python-release-pipeline)

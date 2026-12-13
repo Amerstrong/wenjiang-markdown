@@ -294,9 +294,20 @@ def render_markdown(markdown_text: str) -> str:
 
 
 def canonical_for(route: str) -> str:
-    if route == "":
+    """把内部路由转换为规范 URL：公开页统一去掉 .html 后缀。
+
+    - "" / "index.html"        -> https://wojingfang.cn/
+    - "tools/index.html"       -> https://wojingfang.cn/tools/
+    - "tools/filebeam.html"    -> https://wojingfang.cn/tools/filebeam
+    """
+    route = route.lstrip("/")
+    if route in {"", "index.html"}:
         return f"{SITE_URL}/"
-    return f"{SITE_URL}/{route.lstrip('/')}"
+    if route.endswith("/index.html"):
+        route = route[: -len("index.html")]
+    elif route.endswith(".html"):
+        route = route[: -len(".html")]
+    return f"{SITE_URL}/{route}"
 
 
 def absolute_asset(path: str) -> str:
@@ -317,9 +328,9 @@ def brand_mark() -> str:
 def header_html(active: str) -> str:
     links = [
         ("home", "/", "首页"),
-        ("wenjiang", "/tools/wenjiang.html", "文匠 Markdown"),
-        ("filebeam", "/tools/filebeam.html", "FileBeam Pro"),
-        ("activate", "/activate.html", "自助激活"),
+        ("wenjiang", "/tools/wenjiang", "文匠 Markdown"),
+        ("filebeam", "/tools/filebeam", "FileBeam Pro"),
+        ("activate", "/activate", "自助激活"),
         ("posts", "/posts/", "技术博客"),
     ]
     items = "\n".join(
@@ -357,14 +368,14 @@ def footer_html() -> str:
       <strong>探索</strong>
       <a href="/tools/">工具库</a>
       <a href="/posts/">技术专栏</a>
-      <a href="/about.html">关于AI探索者</a>
-      <a href="/buy.html">购买授权</a>
+      <a href="/about">关于AI探索者</a>
+      <a href="/buy">购买授权</a>
     </div>
     <div class="footer-links">
       <strong>索引与联系</strong>
-      <a href="/support.html">技术支持</a>
-      <a href="/privacy.html">隐私政策</a>
-      <a href="/terms.html">服务条款</a>
+      <a href="/support">技术支持</a>
+      <a href="/privacy">隐私政策</a>
+      <a href="/terms">服务条款</a>
       <a href="/sitemap.xml">Sitemap</a>
       <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
     </div>
@@ -488,11 +499,11 @@ def tool_card(tool: Document) -> str:
       {''.join(tag_html(item) for item in tags)}
       {tag_html(text_value(tool.meta, "price_label", "查看详情"), warm=True)}
     </div>
-    <h3><a href="/tools/{tool.slug}.html">{html.escape(text_value(tool.meta, "name", tool.title))}</a></h3>
+    <h3><a href="/tools/{tool.slug}">{html.escape(text_value(tool.meta, "name", tool.title))}</a></h3>
     <p>{html.escape(text_value(tool.meta, "summary"))}</p>
     <div class="tool-meta">
       <span>{html.escape(text_value(tool.meta, "platform", "跨平台"))}</span>
-      <a href="/tools/{tool.slug}.html">查看详情 →</a>
+      <a href="/tools/{tool.slug}">查看详情 →</a>
     </div>
   </div>
 </article>"""
@@ -506,7 +517,7 @@ def post_row(post: Document) -> str:
     category = text_value(post.meta, "category", "技术专栏")
     date = post_date(post)
     return f"""
-<a class="post-row" href="/posts/{post.slug}.html">
+<a class="post-row" href="/posts/{post.slug}">
   <time class="post-row-date" datetime="{html.escape(date)}">{html.escape(date)}</time>
   <span class="post-row-main">
     <strong>{html.escape(post.title)}</strong>
@@ -523,11 +534,11 @@ def post_card(post: Document) -> str:
 <article class="post-card">
   <div class="tag-row">{''.join(tag_html(item) for item in tags if item)}</div>
   <time datetime="{html.escape(post_date(post))}">{html.escape(post_date(post))}</time>
-  <h3><a href="/posts/{post.slug}.html">{html.escape(post.title)}</a></h3>
+  <h3><a href="/posts/{post.slug}">{html.escape(post.title)}</a></h3>
   <p>{html.escape(text_value(post.meta, "summary"))}</p>
   <div class="post-footer">
     <span>{html.escape(text_value(post.meta, "category", "技术专栏"))}</span>
-    <a href="/posts/{post.slug}.html">阅读全文 →</a>
+    <a href="/posts/{post.slug}">阅读全文 →</a>
   </div>
 </article>"""
 
@@ -557,7 +568,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
           <a class="button accent" href="#products">
             探索效率工具 <span aria-hidden="true">→</span>
           </a>
-          <a class="button outline" href="/activate.html">
+          <a class="button outline" href="/activate">
             订单自助激活
           </a>
         </div>
@@ -645,7 +656,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
         </ul>
         <div class="product-foot">
           <span class="product-price">¥19.90 <small>买断</small></span>
-          <a class="button accent small" href="/tools/wenjiang.html">查看详情 →</a>
+          <a class="button accent small" href="/tools/wenjiang">查看详情 →</a>
         </div>
       </article>
       <article class="product-card">
@@ -662,7 +673,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
         </ul>
         <div class="product-foot">
           <span class="product-price">¥19.90 <small>买断</small></span>
-          <a class="button accent small" href="/tools/filebeam.html">查看详情 →</a>
+          <a class="button accent small" href="/tools/filebeam">查看详情 →</a>
         </div>
       </article>
     </div>
@@ -673,7 +684,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
       </div>
       <div class="bundle-side">
         <span class="bundle-price">¥29.80 <small>立省 ¥10</small></span>
-        <a class="button accent small" href="/tools/filebeam.html#checkout">立即购买 →</a>
+        <a class="button accent small" href="/tools/filebeam#checkout">立即购买 →</a>
       </div>
     </div>
   </section>
@@ -681,7 +692,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
   <section class="section" aria-labelledby="flow-title">
     <div class="section-head">
       <div><span class="section-kicker">HOW IT WORKS</span><h2 id="flow-title">付款到激活，三步完成</h2></div>
-      <a class="button outline small" href="/activate.html">前往自助激活</a>
+      <a class="button outline small" href="/activate">前往自助激活</a>
     </div>
     <ol class="flow-steps">
       <li class="flow-step">
@@ -717,7 +728,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
           <h2>一个持续做工具、记过程的 AI 探索者</h2>
           <p>关注本地优先、数据可控和真正能省时间的软件。这里不只展示成品，也记录需求判断、工程取舍、失败路径与可复现的解决方法。</p>
         </div>
-        <a class="button light" href="/about.html">关于AI探索者 →</a>
+        <a class="button light" href="/about">关于AI探索者 →</a>
       </div>
     </div>
   </section>
@@ -734,7 +745,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
             "@type": "Person",
             "name": SITE_AUTHOR,
             "email": CONTACT_EMAIL,
-            "url": f"{SITE_URL}/about.html",
+            "url": f"{SITE_URL}/about",
         },
     }
     return page_html(
@@ -769,7 +780,7 @@ def build_tools_index(tools: list[Document]) -> str:
         "description": "收录FileBeam、文匠 Markdown_Office等本地优先、跨设备与效率类软件。",
         "inLanguage": "zh-CN",
         "hasPart": [
-            {"@type": "SoftwareApplication", "name": text_value(tool.meta, "name", tool.title), "url": f"{SITE_URL}/tools/{tool.slug}.html"}
+            {"@type": "SoftwareApplication", "name": text_value(tool.meta, "name", tool.title), "url": f"{SITE_URL}/tools/{tool.slug}"}
             for tool in tools
         ],
     }
@@ -822,7 +833,7 @@ def tool_schema(tool: Document) -> dict[str, Any]:
         "inLanguage": "zh-CN",
         "isAccessibleForFree": is_free,
         "offers": offers,
-        "author": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about.html"},
+        "author": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about"},
     }
     repo = text_value(tool.meta, "repo_url")
     if repo:
@@ -1094,7 +1105,7 @@ def build_posts_index(posts: list[Document]) -> str:
         "description": "本地AI、跨设备工具、边缘硬件与自动化发布实战文章索引。",
         "inLanguage": "zh-CN",
         "hasPart": [
-            {"@type": "TechArticle", "headline": post.title, "url": f"{SITE_URL}/posts/{post.slug}.html"}
+            {"@type": "TechArticle", "headline": post.title, "url": f"{SITE_URL}/posts/{post.slug}"}
             for post in ordered
         ],
     }
@@ -1119,7 +1130,7 @@ def related_tool_card(tool: Document | None) -> str:
     <h2 id="related-tool-title">{html.escape(text_value(tool.meta, "name", tool.title))}</h2>
     <p>{html.escape(text_value(tool.meta, "summary"))}</p>
   </div>
-  <a class="button light" href="/tools/{tool.slug}.html">查看工具详情 →</a>
+  <a class="button light" href="/tools/{tool.slug}">查看工具详情 →</a>
 </aside>"""
 
 
@@ -1137,8 +1148,8 @@ def article_schema(post: Document) -> dict[str, Any]:
         "url": canonical_for(f"posts/{post.slug}.html"),
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical_for(f"posts/{post.slug}.html")},
         "inLanguage": "zh-CN",
-        "author": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about.html"},
-        "publisher": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about.html"},
+        "author": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about"},
+        "publisher": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about"},
     }
     image = text_value(post.meta, "cover")
     if image:
@@ -1216,7 +1227,7 @@ def build_about() -> str:
         <h2>为什么做这个实验室</h2>
         <p>日常里最值得解决的问题通常并不宏大：AI 生成的 Markdown 一粘到 Word 就乱、手机和电脑之间传几张照片还要登录账号、一个脚本跑通一次却无法稳定交付给别人。</p>
         <p>AI 探索者专注于把这些“小麻烦”拆开，做成可下载、可验证、可长期维护的工具。能够本地完成的事情优先留在本地；必须联网的能力会清楚说明边界。</p>
-        <p>目前已归档 <a href="/tools/filebeam.html">FileBeam</a> 与 <a href="/tools/wenjiang.html">文匠 Markdown_Office</a>，后续会继续覆盖本地大模型、Jetson、树莓派和自动化脚本。</p>
+        <p>目前已归档 <a href="/tools/filebeam">FileBeam</a> 与 <a href="/tools/wenjiang">文匠 Markdown_Office</a>，后续会继续覆盖本地大模型、Jetson、树莓派和自动化脚本。</p>
       </article>
       <aside class="about-panel dark">
         <span class="section-kicker">OPERATING PRINCIPLES</span>
@@ -1251,13 +1262,13 @@ def build_about() -> str:
         "@context": "https://schema.org",
         "@type": "AboutPage",
         "name": "关于AI探索者",
-        "url": f"{SITE_URL}/about.html",
+        "url": f"{SITE_URL}/about",
         "description": "AI探索者专注于本地离线AI、跨设备效率工具、边缘硬件与自动化脚本实战。",
         "mainEntity": {
             "@type": "Person",
             "name": SITE_AUTHOR,
             "email": CONTACT_EMAIL,
-            "url": f"{SITE_URL}/about.html",
+            "url": f"{SITE_URL}/about",
             "knowsAbout": ["本地AI", "离线应用", "FileBeam", "Markdown转Word", "Jetson", "树莓派", "自动化脚本"],
         },
     }
@@ -2278,7 +2289,7 @@ def build_buy() -> str:
     </div>
     <div class="inline-cta">
       <div><strong>已经拿到激活码？</strong><span>打开 FileBeam Pro，点击右上角钥匙/激活按钮完成首次验签。</span></div>
-      <a class="button" href="/tools/filebeam.html">打开 FileBeam 工具页 →</a>
+      <a class="button" href="/tools/filebeam">打开 FileBeam 工具页 →</a>
     </div>
   </section>
 </div>"""
@@ -2286,7 +2297,7 @@ def build_buy() -> str:
         "@context": "https://schema.org",
         "@type": "OfferCatalog",
         "name": "AI探索者软件授权",
-        "url": f"{SITE_URL}/buy.html",
+        "url": f"{SITE_URL}/buy",
         "itemListElement": [
             {
                 "@type": "Offer",
@@ -2332,6 +2343,40 @@ def sitemap_xml(routes: list[tuple[str, str, str]]) -> str:
         + "\n".join(rows)
         + "\n</urlset>\n"
     )
+
+
+def html_path_to_clean(relative: str) -> str:
+    """把仓库内的 HTML 相对路径转换为干净 URL 路径。
+
+    index.html -> /；tools/index.html -> /tools/；about.html -> /about
+    """
+    rel = relative.replace("\\", "/").lstrip("/")
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    if rel.endswith(".html"):
+        return "/" + rel[: -len(".html")]
+    return "/" + rel
+
+
+def redirects_txt() -> str:
+    """生成 Cloudflare _redirects：公开 .html 页面显式 301 到干净 URL。
+
+    平台对 /foo.html 的自动跳转默认是 308，部分国内爬虫对 308 支持较差，
+    这里统一显式声明 301。admin/ 保持原路径（robots.txt 已 Disallow）。
+    """
+    lines = [
+        "# 由 build.py 生成，请勿手改。",
+        "# 公开 .html 页面 → 干净 URL，显式 301（平台默认返回 308）。",
+        "",
+    ]
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith("admin/"):
+            continue
+        lines.append(f"/{rel} {html_path_to_clean(rel)} 301")
+    return "\n".join(lines) + "\n"
 
 
 # robots.txt 需要屏蔽的路径。具名爬虫块必须与 `User-agent: *` 使用同一份清单：
@@ -2384,7 +2429,7 @@ LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
 
 ## 核心产品：FileBeam（局域网极速文件互传工具）
 
-- **产品页面**: [https://wojingfang.cn/tools/filebeam.html](https://wojingfang.cn/tools/filebeam.html)
+- **产品页面**: [https://wojingfang.cn/tools/filebeam](https://wojingfang.cn/tools/filebeam)
 - **最新版本**: v1.1.1（2026-12-06 发布，完整包约 20.71 MB）
 - **运行平台**: Windows 10 / 11（64位）桌面端 + iOS / Android 手机浏览器（手机端免安装 App，扫码或输入 6 位 PIN 码直连）
 - **核心优势**:
@@ -2478,8 +2523,8 @@ def llms_txt(tools: list[Document], posts: list[Document]) -> str:
         + "\n\n## 重要页面\n\n"
         + f"- 工具库索引：{SITE_URL}/tools/\n"
         + f"- 技术专栏索引：{SITE_URL}/posts/\n"
-        + f"- 关于AI探索者：{SITE_URL}/about.html\n"
-        + f"- 授权购买：{SITE_URL}/buy.html\n"
+        + f"- 关于AI探索者：{SITE_URL}/about\n"
+        + f"- 授权购买：{SITE_URL}/buy\n"
         + f"- Sitemap：{SITE_URL}/sitemap.xml\n"
         + f"- 联系方式：{CONTACT_EMAIL}\n"
     )
@@ -2515,6 +2560,41 @@ def validate_external_dependencies(errors: list[str]) -> None:
                     errors.append(
                         f"{rel}: 引用了境外外部字体/CDN {host}（阻塞首屏，影响国内爬虫抓取）"
                     )
+
+
+def validate_public_urls(errors: list[str]) -> None:
+    """校验公开页面、sitemap 与 _redirects 全部使用干净 URL。"""
+    redirects_path = ROOT / "_redirects"
+    if not redirects_path.is_file():
+        errors.append("缺少 _redirects（公开 .html 需要 301 到干净 URL）")
+        redirects = ""
+    else:
+        redirects = redirects_path.read_text(encoding="utf-8")
+        for line in redirects.splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            if len(parts) >= 3 and parts[2] != "301":
+                errors.append(f"_redirects 状态码不是 301: {line}")
+
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith("admin/"):
+            continue
+        expected = f"/{rel} {html_path_to_clean(rel)} 301"
+        if expected not in redirects:
+            errors.append(f"_redirects 缺少规则: {expected}")
+
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for href in re.findall(r'href="([^"]+)"', text):
+            if href.lower().startswith(("http://", "https://")):
+                continue
+            if ".html" in href.lower():
+                errors.append(f"{rel}: 内部链接仍指向 .html: {href}")
+        for canonical in re.findall(r'<link rel="canonical" href="([^"]+)"', text):
+            if canonical.lower().endswith(".html"):
+                errors.append(f"{rel}: canonical 仍以 .html 结尾: {canonical}")
 
 
 def validate_outputs(
@@ -2569,7 +2649,7 @@ def validate_outputs(
             if '"@type":"TechArticle"' not in text and '"@type": "TechArticle"' not in text:
                 errors.append(f"{path}: 缺少 TechArticle JSON-LD")
             related = text_value(post.meta, "related_tool")
-            if related and f'href="/tools/{related}.html"' not in text:
+            if related and f'href="/tools/{related}"' not in text:
                 errors.append(f"{path}: 缺少 related_tool 推荐卡片")
 
     sitemap_path = ROOT / "sitemap.xml"
@@ -2583,6 +2663,9 @@ def validate_outputs(
         for route, _path in pages:
             if canonical_for(route) not in locations:
                 errors.append(f"sitemap.xml 缺少 {canonical_for(route)}")
+        for loc in sorted(locations):
+            if loc and loc.lower().endswith(".html"):
+                errors.append(f"sitemap.xml 含 .html 条目: {loc}")
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     for token in (
@@ -2607,6 +2690,7 @@ def validate_outputs(
             errors.append(f"llms.txt 缺少文章 {post.slug}")
 
     validate_external_dependencies(errors)
+    validate_public_urls(errors)
 
     if errors:
         raise RuntimeError("构建验证失败:\n- " + "\n- ".join(errors))
@@ -2699,6 +2783,7 @@ def build() -> None:
 
     (ROOT / "sitemap.xml").write_text(sitemap_xml(sitemap_routes), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots_txt(), encoding="utf-8")
+    (ROOT / "_redirects").write_text(redirects_txt(), encoding="utf-8")
     (ROOT / "llms.txt").write_text(llms_txt(tools, posts), encoding="utf-8")
     (ROOT / "site.webmanifest").write_text(
         json.dumps(
@@ -2740,7 +2825,7 @@ def build() -> None:
     print(f"Built {len(generated)} HTML pages from {len(tools)} tools and {len(posts)} posts.")
     for route, _path in generated:
         print(f"  - {canonical_for(route)}")
-    print(f"Generated sitemap.xml ({len(sitemap_routes)} URLs), robots.txt and llms.txt.")
+    print(f"Generated sitemap.xml ({len(sitemap_routes)} URLs), robots.txt, _redirects and llms.txt.")
     print("Validation passed.")
 
 

@@ -8,7 +8,7 @@
   <meta name="keywords" content="Python打包,PyInstaller,GitHub Release,FileBeam,自动化测试,软件发布">
   <meta name="author" content="AI探索者">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://wojingfang.cn/posts/filebeam-python-release-pipeline.html">
+  <link rel="canonical" href="https://wojingfang.cn/posts/filebeam-python-release-pipeline">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png">
@@ -19,13 +19,13 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Python 工具如何打包、测试并发布 GitHub Release｜FileBeam 实战">
   <meta property="og:description" content="以 FileBeam Lite 为例，介绍 Python Web 工具使用 PyInstaller 打包 Windows EXE、执行 HTTP 冒烟测试、生成 SHA256，并通过 GitHub API 发布 Release 的完整流程。">
-  <meta property="og:url" content="https://wojingfang.cn/posts/filebeam-python-release-pipeline.html">
+  <meta property="og:url" content="https://wojingfang.cn/posts/filebeam-python-release-pipeline">
   <meta property="og:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Python 工具如何打包、测试并发布 GitHub Release｜FileBeam 实战">
   <meta name="twitter:description" content="以 FileBeam Lite 为例，介绍 Python Web 工具使用 PyInstaller 打包 Windows EXE、执行 HTTP 冒烟测试、生成 SHA256，并通过 GitHub API 发布 Release 的完整流程。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战","description":"以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。","datePublished":"2026-11-21","dateModified":"2026-11-21","articleSection":"工程自动化","keywords":["Python","PyInstaller","GitHub","软件发布"],"url":"https://wojingfang.cn/posts/filebeam-python-release-pipeline.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/filebeam-python-release-pipeline.html"},"inLanguage":"zh-CN","author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"},"publisher":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about.html"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战","description":"以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。","datePublished":"2026-11-21","dateModified":"2026-11-21","articleSection":"工程自动化","keywords":["Python","PyInstaller","GitHub","软件发布"],"url":"https://wojingfang.cn/posts/filebeam-python-release-pipeline","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/filebeam-python-release-pipeline"},"inLanguage":"zh-CN","author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about"},"publisher":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about"}}</script>
   <script src="/assets/qr.js" defer></script>
   <style>
 *,
@@ -3801,9 +3801,9 @@ pre {
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
-<a href="/tools/wenjiang.html">文匠 Markdown</a>
-<a href="/tools/filebeam.html">FileBeam Pro</a>
-<a href="/activate.html">自助激活</a>
+<a href="/tools/wenjiang">文匠 Markdown</a>
+<a href="/tools/filebeam">FileBeam Pro</a>
+<a href="/activate">自助激活</a>
 <a href="/posts/" aria-current="page">技术博客</a>
     </nav>
   </div>
@@ -3922,7 +3922,7 @@ RELEASE_NOTES.md</code></pre>
     <h2 id="related-tool-title">FileBeam</h2>
     <p>FileBeam 是华为鸿蒙 / Android / iOS 手机与 Windows 电脑之间的局域网极速互传工具。免费开箱即用，输入激活码即可原地解锁 Pro 专业版。</p>
   </div>
-  <a class="button light" href="/tools/filebeam.html">查看工具详情 →</a>
+  <a class="button light" href="/tools/filebeam">查看工具详情 →</a>
 </aside>
 </div>
 </main>
@@ -3944,14 +3944,14 @@ RELEASE_NOTES.md</code></pre>
       <strong>探索</strong>
       <a href="/tools/">工具库</a>
       <a href="/posts/">技术专栏</a>
-      <a href="/about.html">关于AI探索者</a>
-      <a href="/buy.html">购买授权</a>
+      <a href="/about">关于AI探索者</a>
+      <a href="/buy">购买授权</a>
     </div>
     <div class="footer-links">
       <strong>索引与联系</strong>
-      <a href="/support.html">技术支持</a>
-      <a href="/privacy.html">隐私政策</a>
-      <a href="/terms.html">服务条款</a>
+      <a href="/support">技术支持</a>
+      <a href="/privacy">隐私政策</a>
+      <a href="/terms">服务条款</a>
       <a href="/sitemap.xml">Sitemap</a>
       <a href="mailto:xiaoyu12657@qq.com">xiaoyu12657@qq.com</a>
     </div>

@@ -4,7 +4,7 @@
 
 ## 核心产品：FileBeam（局域网极速文件互传工具）
 
-- **产品页面**: [https://wojingfang.cn/tools/filebeam.html](https://wojingfang.cn/tools/filebeam.html)
+- **产品页面**: [https://wojingfang.cn/tools/filebeam](https://wojingfang.cn/tools/filebeam)
 - **最新版本**: v1.1.1（2026-12-06 发布，完整包约 20.71 MB）
 - **运行平台**: Windows 10 / 11（64位）桌面端 + iOS / Android 手机浏览器（手机端免安装 App，扫码或输入 6 位 PIN 码直连）
 - **核心优势**:
@@ -70,10 +70,18 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 
 ## 全部工具
 
-- **FileBeam** — https://wojingfang.cn/tools/filebeam.html（下载：https://wwamg.lanzn.com/iJQBU4iq1x8b）
-- **文匠 Markdown_Office** — https://wojingfang.cn/tools/wenjiang.html（下载：https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip）
+- **FileBeam** — https://wojingfang.cn/tools/filebeam（下载：https://wwamg.lanzn.com/iJQBU4iq1x8b）
+- **文匠 Markdown_Office** — https://wojingfang.cn/tools/wenjiang（下载：https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip）
 
 ## 技术专栏
+
+### 电脑上装了 Clash 和 Docker，为什么扫码连不上手机？局域网互传的网卡选路实战
+
+- 发布日期：2026-12-13
+- 栏目：工程实战
+- 标签：Python, 局域网, 网络排错, FileBeam
+- 摘要：多网卡环境下扫码连不上手机，根因往往不是防火墙，而是程序选错了本机 IP。本文拆解一套网卡打分选路策略：降权虚拟网卡、给物理网卡加分、把手机热点网段提到最高优先级，并保留手动指定 IP 的兜底入口。
+- 直达链接：https://wojingfang.cn/posts/lan-file-transfer-network-selection
 
 ### GitHub 忘记密码且触发 2FA 拦截怎么办？账号找回实战与避坑指南
 
@@ -81,7 +89,7 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 - 栏目：技术随笔
 - 标签：GitHub, 2FA, 账号找回, 密码恢复, 避坑指南
 - 摘要：GitHub 忘记密码且触发 2FA 拦截怎么办？复盘账号找回实战与避坑指南。
-- 直达链接：https://wojingfang.cn/posts/github-2fa-account-recovery-guide.html
+- 直达链接：https://wojingfang.cn/posts/github-2fa-account-recovery-guide
 
 ### 静态网站 + GitHub CMS 发布文章避坑指南：5 个导致前台不显示的原因
 
@@ -89,7 +97,7 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 - 栏目：技术随笔
 - 标签：Cloudflare Pages 构建失败, GitHub Actions 报错, Frontmatter 解析失败, 静态网站 CMS 避坑, Editorial Workflow
 - 摘要：网站后台发布文章同步到github构建时出错无法显示在网站前台如何处理
-- 直达链接：https://wojingfang.cn/posts/static-site-github-cms-publishing-pitfalls.html
+- 直达链接：https://wojingfang.cn/posts/static-site-github-cms-publishing-pitfalls
 
 ### 从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战
 
@@ -97,13 +105,13 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 - 栏目：工程自动化
 - 标签：Python, PyInstaller, GitHub, 软件发布
 - 摘要：以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。
-- 直达链接：https://wojingfang.cn/posts/filebeam-python-release-pipeline.html
+- 直达链接：https://wojingfang.cn/posts/filebeam-python-release-pipeline
 
 ## 重要页面
 
 - 工具库索引：https://wojingfang.cn/tools/
 - 技术专栏索引：https://wojingfang.cn/posts/
-- 关于AI探索者：https://wojingfang.cn/about.html
-- 授权购买：https://wojingfang.cn/buy.html
+- 关于AI探索者：https://wojingfang.cn/about
+- 授权购买：https://wojingfang.cn/buy
 - Sitemap：https://wojingfang.cn/sitemap.xml
 - 联系方式：xiaoyu12657@qq.com

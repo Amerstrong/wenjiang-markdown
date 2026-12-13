@@ -1,0 +1,25 @@
+# 由 build.py 生成，请勿手改。
+# 公开 .html 页面 → 干净 URL，显式 301（平台默认返回 308）。
+
+/about.html /about 301
+/activate.html /activate 301
+/blog/gpt-to-word-code-formatting.html /blog/gpt-to-word-code-formatting 301
+/blog/index.html /blog/ 301
+/blog/spam-blocker.html /blog/spam-blocker 301
+/blog/template-test-report.html /blog/template-test-report 301
+/buy.html /buy 301
+/index.html / 301
+/juejin/index.html /juejin/ 301
+/posts/filebeam-python-release-pipeline.html /posts/filebeam-python-release-pipeline 301
+/posts/github-2fa-account-recovery-guide.html /posts/github-2fa-account-recovery-guide 301
+/posts/index.html /posts/ 301
+/posts/lan-file-transfer-network-selection.html /posts/lan-file-transfer-network-selection 301
+/posts/static-site-github-cms-publishing-pitfalls.html /posts/static-site-github-cms-publishing-pitfalls 301
+/privacy.html /privacy 301
+/seller.html /seller 301
+/support.html /support 301
+/terms.html /terms 301
+/tools/filebeam.html /tools/filebeam 301
+/tools/index.html /tools/ 301
+/tools/wenjiang.html /tools/wenjiang 301
+/xianyu.html /xianyu 301

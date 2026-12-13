@@ -13,13 +13,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/tools/filebeam.html</loc>
+    <loc>https://wojingfang.cn/tools/filebeam</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/tools/wenjiang.html</loc>
+    <loc>https://wojingfang.cn/tools/wenjiang</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -31,61 +31,67 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/posts/filebeam-python-release-pipeline.html</loc>
+    <loc>https://wojingfang.cn/posts/filebeam-python-release-pipeline</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/posts/github-2fa-account-recovery-guide.html</loc>
+    <loc>https://wojingfang.cn/posts/github-2fa-account-recovery-guide</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/posts/static-site-github-cms-publishing-pitfalls.html</loc>
+    <loc>https://wojingfang.cn/posts/lan-file-transfer-network-selection</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/about.html</loc>
+    <loc>https://wojingfang.cn/posts/static-site-github-cms-publishing-pitfalls</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/buy.html</loc>
+    <loc>https://wojingfang.cn/about</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/activate.html</loc>
+    <loc>https://wojingfang.cn/buy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wojingfang.cn/activate</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/privacy.html</loc>
+    <loc>https://wojingfang.cn/privacy</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/support.html</loc>
+    <loc>https://wojingfang.cn/support</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/terms.html</loc>
+    <loc>https://wojingfang.cn/terms</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://wojingfang.cn/blog/template-test-report.html</loc>
+    <loc>https://wojingfang.cn/blog/template-test-report</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
