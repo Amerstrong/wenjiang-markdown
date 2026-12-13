@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>局域网互传选错网卡怎么办？多网卡环境下的 IP 选路实战</title>
-  <meta name="description" content="电脑装了 Clash、Docker、WSL 后扫码连不上手机？本文用 FileBeam 的真实选路代码，讲清虚拟网卡降权、物理网卡加分、手机热点优先的网卡打分策略，以及手动指定 IP 的兜底方法。">
-  <meta name="keywords" content="局域网传文件,网卡选择,虚拟网卡,手机热点,Clash,Docker,断点续传,FileBeam">
+  <title>传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战｜AI探索者</title>
+  <meta name="description" content="手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。">
+  <meta name="keywords" content="断点续传实现 分片上传 大文件传输中断恢复 局域网互传 手机锁屏上传中断 FileBeam">
   <meta name="author" content="AI探索者">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <link rel="canonical" href="https://wojingfang.cn/posts/lan-file-transfer-network-selection">
+  <link rel="canonical" href="https://wojingfang.cn/posts/lan-file-transfer-chunked-resume">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png">
@@ -17,15 +17,15 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="AI探索者">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="局域网互传选错网卡怎么办？多网卡环境下的 IP 选路实战">
-  <meta property="og:description" content="电脑装了 Clash、Docker、WSL 后扫码连不上手机？本文用 FileBeam 的真实选路代码，讲清虚拟网卡降权、物理网卡加分、手机热点优先的网卡打分策略，以及手动指定 IP 的兜底方法。">
-  <meta property="og:url" content="https://wojingfang.cn/posts/lan-file-transfer-network-selection">
+  <meta property="og:title" content="传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战｜AI探索者">
+  <meta property="og:description" content="手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。">
+  <meta property="og:url" content="https://wojingfang.cn/posts/lan-file-transfer-chunked-resume">
   <meta property="og:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="局域网互传选错网卡怎么办？多网卡环境下的 IP 选路实战">
-  <meta name="twitter:description" content="电脑装了 Clash、Docker、WSL 后扫码连不上手机？本文用 FileBeam 的真实选路代码，讲清虚拟网卡降权、物理网卡加分、手机热点优先的网卡打分策略，以及手动指定 IP 的兜底方法。">
+  <meta name="twitter:title" content="传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战｜AI探索者">
+  <meta name="twitter:description" content="手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"电脑上装了 Clash 和 Docker，为什么扫码连不上手机？局域网互传的网卡选路实战","description":"多网卡环境下扫码连不上手机，根因往往不是防火墙，而是程序选错了本机 IP。本文拆解一套网卡打分选路策略：降权虚拟网卡、给物理网卡加分、把手机热点网段提到最高优先级，并保留手动指定 IP 的兜底入口。","datePublished":"2026-12-13","dateModified":"2026-12-13","articleSection":"工程实战","keywords":["Python","局域网","网络排错","FileBeam"],"url":"https://wojingfang.cn/posts/lan-file-transfer-network-selection","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/lan-file-transfer-network-selection"},"inLanguage":"zh-CN","author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about"},"publisher":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战","description":"手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。","datePublished":"2026-12-13","dateModified":"2026-12-13","articleSection":"跨设备效率","keywords":["断点续传 分片上传 局域网传输 大文件传输 FileBeam"],"url":"https://wojingfang.cn/posts/lan-file-transfer-chunked-resume","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/lan-file-transfer-chunked-resume"},"inLanguage":"zh-CN","author":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about"},"publisher":{"@type":"Person","name":"AI探索者","url":"https://wojingfang.cn/about"}}</script>
   <script src="/assets/qr.js" defer></script>
   <style>
 *,
@@ -3813,69 +3813,107 @@ pre {
 
 <div class="page-shell">
   <nav aria-label="面包屑">
-    <ol class="breadcrumbs"><li><a href="/">首页</a></li><li><a href="/posts/">技术专栏</a></li><li>工程实战</li></ol>
+    <ol class="breadcrumbs"><li><a href="/">首页</a></li><li><a href="/posts/">技术专栏</a></li><li>跨设备效率</li></ol>
   </nav>
   <header class="article-header">
-    <div class="tag-row"><span class="tag">工程实战</span><span class="tag">Python</span><span class="tag">局域网</span><span class="tag">网络排错</span><span class="tag">FileBeam</span></div>
-    <h1>电脑上装了 Clash 和 Docker，为什么扫码连不上手机？局域网互传的网卡选路实战</h1>
-    <p class="dek">多网卡环境下扫码连不上手机，根因往往不是防火墙，而是程序选错了本机 IP。本文拆解一套网卡打分选路策略：降权虚拟网卡、给物理网卡加分、把手机热点网段提到最高优先级，并保留手动指定 IP 的兜底入口。</p>
+    <div class="tag-row"><span class="tag">跨设备效率</span><span class="tag">断点续传 分片上传 局域网传输 大文件传输 FileBeam</span></div>
+    <h1>传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战</h1>
+    <p class="dek">手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。</p>
     <div class="article-meta">
       <time datetime="2026-12-13">2026-12-13</time>
-      <span>约 7 分钟阅读</span>
+      <span>约 6 分钟阅读</span>
       <span>AI探索者</span>
     </div>
   </header>
   <div class="article-layout">
     <article class="content-card article-content">
-      <div class="answer-box"><strong>核心结论：</strong>多网卡环境下扫码连不上手机，根因往往不是防火墙，而是程序选错了本机 IP。本文拆解一套网卡打分选路策略：降权虚拟网卡、给物理网卡加分、把手机热点网段提到最高优先级，并保留手动指定 IP 的兜底入口。</div>
-      <h2 id="一句话结论">一句话结论</h2>
-<p><strong>多网卡环境下"扫码连不上"，先别查防火墙——大概率是程序把二维码里的 IP 选成了虚拟网卡地址。</strong> 解决办法是给所有网卡打分：虚拟网卡降权、物理网卡加分、手机热点网段提到最高优先级，再留一个手动指定 IP 的兜底参数。</p>
-<p>这套逻辑来自 FileBeam（官网 <code>wojingfang.cn</code>）的实际实现——一个 Windows 与手机之间免装 App 的局域网互传工具。下面把选路代码和背后的判断拆开讲。</p>
-<h2 id="为什么"自动获取本机-IP"会在多网卡上翻车">为什么"自动获取本机 IP"会在多网卡上翻车</h2>
-<p>最简单写法是建一个 UDP socket 连 <code>8.8.8.8</code>，用 <code>getsockname()</code> 拿本机出口 IP。这在只有一张网卡的机器上没问题，但现在的开发机往往同时有：</p>
-<ul><li>物理网卡：Wi-Fi、以太网</li><li>虚拟网卡：Docker、WSL、VMware、VirtualBox</li><li>代理/VPN 网卡：Clash、Sing-Box、WireGuard、Tailscale、ZeroTier、OpenVPN</li><li>手机热点网段：iPhone 的 <code>172.20.10.x</code>、Android 的 <code>192.168.43.x</code>、Windows 热点 <code>192.168.137.x</code></li></ul>
-<p>这些网卡都会返回一个合法的 IPv4 地址。程序如果取了第一个或按默认路由取，<strong>二维码里的 IP 就可能落在手机根本够不着的网段</strong>——手机扫了码，浏览器转一圈打不开，用户第一反应是"防火墙挡了"或"软件坏了"。</p>
-<p>更麻烦的是热点场景：<code>172.</code> 开头的地址按常规规则像虚拟网段，但你把电脑连到手机热点时，它恰恰是<strong>唯一能用</strong>的那个地址。一刀切地排除 <code>172.*</code>，正好把最私密的使用场景挡在门外。</p>
-<h2 id="打分选路给每张网卡一个分数">打分选路：给每张网卡一个分数</h2>
-<p>FileBeam 的做法是把所有候选 IP 收集起来打分，取分数最低的。核心规则如下：</p>
-<p><strong>第一层，按网卡名字识别类型</strong></p>
-<pre><code>VIRTUAL_KEYWORDS = (&quot;vethernet&quot;, &quot;wsl&quot;, &quot;docker&quot;, &quot;loopback&quot;, &quot;virtual&quot;,
-  &quot;vmware&quot;, &quot;vbox&quot;, &quot;tun&quot;, &quot;tap&quot;, &quot;wintun&quot;, &quot;singbox&quot;, &quot;clash&quot;, &quot;meta&quot;,
-  &quot;wireguard&quot;, &quot;tailscale&quot;, &quot;zerotier&quot;, &quot;openvpn&quot;, &quot;vpn&quot;, &quot;ppp&quot;, &quot;wan&quot;, &quot;teredo&quot;)
-
-PHYSICAL_KEYWORDS = (&quot;wlan&quot;, &quot;wi-fi&quot;, &quot;wifi&quot;, &quot;ethernet&quot;, &quot;以太网&quot;, &quot;无线&quot;, &quot;lan&quot;)</code></pre>
-<p>名字里带虚拟关键词的判为虚拟网卡，带 <code>wlan</code>/<code>以太网</code> 且不含虚拟关键词的判为物理网卡。</p>
-<p><strong>第二层，按 IP 网段识别类型</strong></p>
-<p>虚拟网段前缀：<code>172.</code>、<code>169.</code>、<code>100.</code>、<code>198.18.</code>、<code>198.19.</code>。</p>
-<p>热点网段单独白名单：<code>172.20.10.</code>、<code>192.168.43.</code>、<code>192.168.137.</code>——它们看起来符合虚拟网段规则，但要特殊照顾。</p>
-<p><strong>第三层，打分并排序</strong></p>
-<div class="table-scroll"><table><thead><tr><th>候选类型</th><th>分数</th><th>意图</th></tr></thead><tbody><tr><td>手机热点网段</td><td>-1</td><td>最高优先级，虽然 IP 像虚拟网段</td></tr><tr><td>物理网卡 + <code>192.168.*</code></td><td>0</td><td>最常见的家用/办公局域网</td></tr><tr><td>物理网卡 + <code>10.*</code></td><td>5</td><td>企业内网</td></tr><tr><td>未识别类型 + <code>192.168.*</code></td><td>10</td><td>可能是物理网卡，但名字没匹配上</td></tr><tr><td>未识别类型 + <code>10.*</code></td><td>15</td><td>同上</td></tr><tr><td>其他网段</td><td>30</td><td>兜底</td></tr><tr><td>虚拟网卡 / 虚拟网段</td><td>50</td><td>排到最后，除非没别的选</td></tr></tbody></table></div>
-<p>排序后取 <code>candidates[0][1]</code>。这样开着 Clash 时，虚拟网卡拿到 50 分沉底，真正的 Wi-Fi 地址稳定胜出；而连手机热点时，<code>172.20.10.x</code> 拿到 -1 分置顶。</p>
-<h2 id="兜底UDP-探测与手动指定">兜底：UDP 探测与手动指定</h2>
-<p>打分列表为空时，退回 UDP 探测：</p>
-<pre><code class="language-python">with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
-    s.connect((&quot;8.8.8.8&quot;, 80))
-    return s.getsockname()[0]</code></pre>
-<p>注意 <code>connect()</code> 只是确定路由，<strong>不会真的发包</strong>，所以不依赖外网连通性。</p>
-<p>即便如此，自动选路仍可能判断错——比如机器上有多个物理网段、或网卡命名不规范。所以命令行保留手动参数：</p>
-<pre><code>FileBeam_Pro.exe --ip 172.20.10.2</code></pre>
-<p>这一条对技术支持场景很实用：用户说"扫码打不开"，让他手动指定热点 IP，十有八九当场解决。</p>
-<h2 id="两个配套的可靠性细节">两个配套的可靠性细节</h2>
-<p>选路只是第一关，传大文件还有两个容易被忽略的坑：</p>
-<p><strong>分片 + 断点续传。</strong> 传输按 512KB 分片（<code>CHUNK_SIZE = 512 * 1024</code>），服务端维护 <code>received_chunks</code> 缓存。中途断网或锁屏，重连后先比对已收到的分片编号，只补传缺失部分，而不是从头再来。日志里能看到 <code>Resumed session: xxx (n/total chunks cached)</code>。</p>
-<p><strong>ZIP64 打包。</strong> 批量接收打包时用 <code>zipfile.ZipFile(..., allowZip64=True)</code>，避开 4GB 上限导致的打包失败。</p>
-<p>这些细节单独看都不复杂，但组合起来才决定"点了一键全部接收之后，到底能不能真的收到完整文件"。</p>
-<h2 id="小结">小结</h2>
-<p>多网卡选路的核心不是找一个"看起来对"的 IP，而是<strong>明确知道哪些地址该被排除、哪些场景该被特殊照顾</strong>：</p>
-<ol><li>虚拟网卡和虚拟网段降权，避免扫码指向够不着的网段；</li><li>手机热点网段单列白名单，支持断外网的私密直传；</li><li>排序取最优 + UDP 探测兜底 + 手动 <code>--ip</code> 参数，三层保险；</li><li>分片续传和 ZIP64 解决"传一半断掉"和"大包打不开"的后续问题。</li></ol>
-<hr>
-<p><strong>相关工具</strong>：FileBeam 是这套选路逻辑的实际使用方——Windows 与手机局域网互传，手机免装 App，文件不经过第三方云服务器。官网 <code>wojingfang.cn</code>，产品页 <code>https://wojingfang.cn/tools/filebeam</code>。</p>
+      <div class="answer-box"><strong>核心结论：</strong>手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。</div>
+      <p>传一个大视频，进度条走到 80%，接个电话回来发现断了，重传又从 0% 开始——这是局域网互传里最让人窝火的场景。</p>
+<p>根因不在"网速慢"，而在<strong>传输被当成了一次性的整体操作</strong>：连接一断，整个请求作废，服务端已经收到的字节也跟着丢弃。要解决这个问题，得把一次传输拆成可独立确认的小单元，并让服务端记住"收到哪了"。</p>
+<p>FileBeam 的实现是：512KB 分片 + 服务端会话表 + 随机偏移写入。下面按三个问题拆开讲。</p>
+<h2 id="为什么是-512KB而不是越大越好或越小越好">为什么是 512KB，而不是越大越好或越小越好？</h2>
+<p>分片 size 是个权衡。太大的分片（比如 8MB）在第一片传完后要等很久才有下一次进度反馈，断线一次损失巨大；太小的分片（比如 4KB）又把请求数和元数据开销堆上去，速度反而被拖慢。</p>
+<p>FileBeam 取的是 512KB 这个中间值：</p>
+<p>分片大小</p>
+<p>断线损失</p>
+<p>请求开销</p>
+<p>进度反馈粒度</p>
+<p>4KB</p>
+<p>极小</p>
+<p>极高，吞吐被请求数吃掉</p>
+<p>过密，无意义</p>
+<p><strong>512KB</strong></p>
+<p><strong>半兆字节</strong></p>
+<p><strong>可控</strong></p>
+<p><strong>足够细腻</strong></p>
+<p>8MB</p>
+<p>一次丢 8MB</p>
+<p>低</p>
+<p>卡顿明显</p>
+<p>一个 500MB 的视频 ≈ 1000 个分片。即使断在第 999 片，重传成本也只有半兆，而不是 500MB。</p>
+<h2 id="服务端怎么记住"传到哪了"">服务端怎么记住"传到哪了"？</h2>
+<p>关键在于上传前先建立会话，而不是直接开始传数据。</p>
+<p>FileBeam 的流程是：</p>
+<ol><li><strong>初始化会话</strong></li></ol>
+<p>：客户端先发起一个 init 请求，带上文件名、文件大小、分片大小、总分片数。服务端生成一个</p>
+<p><code>session_id</code></p>
+<p>，在磁盘上开一个临时文件，并用一张会话表记录：</p>
+<p><code>session_id → {临时文件路径, 已收到分片号的集合, 开始时间, 最后活跃时间}</code></p>
+<p>。</p>
+<ol><li><strong>逐片上传</strong></li></ol>
+<p>：每个分片带着</p>
+<p><code>session_id</code></p>
+<p>和</p>
+<p><code>chunk_index</code></p>
+<p>上传。服务端用</p>
+<p><code>chunk_index × chunk_size</code></p>
+<p>算出偏移量，直接在临时文件的那个位置写入——这一步是</p>
+<p><strong>随机写入</strong></p>
+<p>，不是顺序追加，所以分片即使乱序到达、重复到达也不会写错位置。</p>
+<ol><li><strong>去重确认</strong></li></ol>
+<p>：每收到一片，把</p>
+<p><code>chunk_index</code></p>
+<p>加进"已收到集合"。重复传同一片，集合大小不变，进度不会回退。</p>
+<ol><li><strong>完成收尾</strong></li></ol>
+<p>：当"已收到数 = 总分片数"时，把临时文件重命名为最终文件名。如果目标文件已存在，自动加时间戳后缀，避免覆盖旧文件。</p>
+<p>这里最优雅的一点是<strong>会话可恢复</strong>：如果客户端带着一个已存在的 <code>session_id</code> 重新初始化，服务端不会新建会话，而是返回"已收到哪些分片号"和 <code>resumed: true</code>。客户端据此跳过已传部分，从断点继续。</p>
+<p>换句话说，断线恢复不是"猜进度"，而是<strong>服务端有一个精确的、按片号记录的账本</strong>。</p>
+<h2 id="手机锁屏、切后台、网络抖动分别怎么兜">手机锁屏、切后台、网络抖动，分别怎么兜？</h2>
+<p>会话恢复解决"重连后从哪继续"，但还要解决"别让它断"。</p>
+<p><strong>屏幕常亮锁</strong>：传输期间通过浏览器 Screen Wake Lock API 请求 <code>screen</code> 锁，防止手机息屏休眠把上传线程挂起。这也是为什么传输时手机屏幕会一直亮着——不是 bug，是保活。</p>
+<p><strong>失败重试with指数退避</strong>：连接失败时不立刻狂重试，而是按 400ms → 800ms → 1200ms → 1600ms 递增间隔重试，避免网络抖动时把请求堆成雪崩。</p>
+<p><strong>进度节流</strong>：服务端的进度推送做了时间节流——距上次推送不足 0.2 秒就不发，避免上千个分片把前端进度条刷爆。速度和剩余时间由"已收字节 ÷ 已用时间"实时算出。</p>
+<p>这三层加起来，覆盖了移动场景最常见的三种中断：</p>
+<p>中断类型</p>
+<p>兜底机制</p>
+<p>用户体验</p>
+<p>按了锁屏键</p>
+<p>屏幕常亮锁</p>
+<p>屏幕保持亮，传输不挂起</p>
+<p>切后台导致连接断</p>
+<p>session_id 会话恢复</p>
+<p>切回来接着传，不重头</p>
+<p>网络瞬时抖动</p>
+<p>指数退避重试</p>
+<p>自动重连，无需手动点</p>
+<h2 id="大文件还要跨过两道坎">大文件还要跨过两道坎</h2>
+<p>分片和续传解决"传得完"，但还有两个工程细节决定了"能用"和"好用"。</p>
+<p><strong>一是浏览器对批量下载的拦截</strong>。接收端点"全部接收"时，如果逐个触发浏览器下载，数量为几十个文件就可能被浏览器拦下来，只收到一部分。FileBeam 的处理是让用户在开始时用目录选择器授权一个目标文件夹，避开逐一下载的弹窗拦截；单个超大文件（约 800MB 以上）则交给浏览器原生下载器处理，不走内存拼接，避免把页面撑爆。</p>
+<p><strong>二是 ZIP 打包的 4GB 边界</strong>。标准 ZIP 格式对单包大小和文件数有上限，大文件夹打包时容易报"文件太大"。启用 ZIP64 后这个限制被放开，几百 GB 的文件夹也能打成一个包。</p>
+<p>这两点和分片续传是同一件事的不同侧面：<strong>大文件传输的难点从来不在"把字节发出去"，而在"异常情况下不丢状态"</strong>。</p>
+<h2 id="常见问题">常见问题</h2>
+<p><strong>Q：分片传输会让速度变慢吗？</strong> A：不会。分片只增加少量元数据开销，同一时刻仍可连续发送，实际速度取决于路由器和网线/无线链路，不取决于分片机制。</p>
+<p><strong>Q：中途关掉软件，已传的部分还在吗？</strong> A：在服务端临时文件里按片保留。重新连接并带上原 <code>session_id</code> 初始化，服务端会返回已收到的片号集合，客户端跳过这些片继续传。</p>
+<p><strong>Q：手机热点也能用吗？</strong> A：可以。FileBeam 会识别手机热点网段（如 <code>172.20.10.x</code>）并优先选路，适用出差、宿舍、无外网环境。</p>
+<p><strong>Q：免费版能传大文件吗？</strong> A：免费版单文件上限 20MB，不限时长；超过 20MB 的大视频、大文件夹需要 Pro 终身版（19.9 元买断，无订阅）。两个版本用同一个安装包，软件内输入激活码即可解锁。</p>
+<p><strong>Q：数据会经过第三方服务器吗？</strong> A：不会。传输只在同一个局域网的两台设备间直连完成，不上传云端。</p>
+<p><em>本文技术细节来自 FileBeam v1.1.1 实际实现（server.py / app.js），已按工程事实核对。FileBeam 官网：wojingfang.cn/tools/filebeam</em></p>
     </article>
     <aside class="article-aside">
       <strong>文章信息</strong>
-      <p>工程实战 · 2026-12-13</p>
+      <p>跨设备效率 · 2026-12-13</p>
       <strong style="margin-top:18px">适合谁读</strong>
-      <p>自己写过局域网工具、被多网卡环境坑过的开发者，以及开着代理/VPN 仍想用手机传文件的用户。</p>
+      <p>做局域网文件传输、移动端上传或大文件场景，关心中断恢复与传输可靠性的开发者。</p>
       <strong style="margin-top:18px">快速导航</strong>
       <ul><li><a href="#main">回到文章开头</a></li><li><a href="/posts/">更多技术文章</a></li><li><a href="/tools/">浏览工具库</a></li></ul>
     </aside>

@@ -1,17 +1,12 @@
 ---
 title: 传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战
-slug: lan-file-transfer-resume-upload
+slug: lan-file-transfer-chunked-resume
 date: 2026-12-13
 updated: 2026-12-13
 category: 跨设备效率
 tags:
   - 断点续传 分片上传 局域网传输 大文件传输 FileBeam
-summary: >-
-  手机传大文件到一半锁屏、切后台、网络抖动后如何接着传？拆解 512KB 分片、session_id
-  会话恢复、屏幕常亮锁与指数退避重试的实现，让传输中断不再从头再来。
-
-
-  用痛点问句开头（跟正文首段、seo_title 呼应），中间塞了具体技术参数，结尾给结果——既适合后台列表展示，也便于被搜索引擎和 AI 抽成摘要。
+summary: 手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。
 related_tool: filebeam
 audience: 做局域网文件传输、移动端上传或大文件场景，关心中断恢复与传输可靠性的开发者。
 keywords:

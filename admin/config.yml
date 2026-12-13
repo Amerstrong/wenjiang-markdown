@@ -19,8 +19,9 @@ collections:
     label_singular: "文章"
     folder: "content/posts"
     create: true
-    slug: "{{slug}}"
-    preview_path: "posts/{{slug}}.html"
+    # 文件名与 URL 都取自下面的 slug 字段，避免中文标题直接变成文件名
+    slug: "{{fields.slug}}"
+    preview_path: "posts/{{slug}}"
     fields:
       - label: "标题"
         name: "title"
@@ -29,7 +30,9 @@ collections:
       - label: "Slug"
         name: "slug"
         widget: "string"
-        hint: "英文短链接，例如 filebeam-python-release-pipeline"
+        required: true
+        pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "只能使用小写英文、数字和短横线，例如 filebeam-python-release-pipeline"]
+        hint: "英文短链接，同时作为文件名与前台 URL：/posts/<slug>"
       - label: "发布日期"
         name: "date"
         widget: "datetime"

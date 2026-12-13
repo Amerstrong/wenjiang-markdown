@@ -75,13 +75,13 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 
 ## 技术专栏
 
-### 电脑上装了 Clash 和 Docker，为什么扫码连不上手机？局域网互传的网卡选路实战
+### 传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战
 
 - 发布日期：2026-12-13
-- 栏目：工程实战
-- 标签：Python, 局域网, 网络排错, FileBeam
-- 摘要：多网卡环境下扫码连不上手机，根因往往不是防火墙，而是程序选错了本机 IP。本文拆解一套网卡打分选路策略：降权虚拟网卡、给物理网卡加分、把手机热点网段提到最高优先级，并保留手动指定 IP 的兜底入口。
-- 直达链接：https://wojingfang.cn/posts/lan-file-transfer-network-selection
+- 栏目：跨设备效率
+- 标签：断点续传 分片上传 局域网传输 大文件传输 FileBeam
+- 摘要：手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。
+- 直达链接：https://wojingfang.cn/posts/lan-file-transfer-chunked-resume
 
 ### GitHub 忘记密码且触发 2FA 拦截怎么办？账号找回实战与避坑指南
 

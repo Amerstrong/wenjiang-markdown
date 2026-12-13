@@ -81,6 +81,42 @@ def parse_scalar(raw: str) -> Any:
     return value
 
 
+BLOCK_SCALAR_MARKERS = {">", ">-", ">+", "|", "|-", "|+"}
+
+
+def _dedent_block(lines: list[str]) -> list[str]:
+    indents = [len(line) - len(line.lstrip(" ")) for line in lines if line.strip()]
+    indent = min(indents) if indents else 0
+    return [line[indent:] if line.strip() else "" for line in lines]
+
+
+def _join_block_scalar(lines: list[str], marker: str) -> str:
+    """还原 YAML 块标量：> 折叠为空格，| 保留换行。
+
+    Decap CMS 会把长摘要写成 `summary: >-` 加缩进多行，
+    这里按 YAML 语义拼回一个字符串。
+    """
+    style = marker[0]
+    chomp = marker[1:2]
+    cleaned = _dedent_block(lines)
+    if style == "|":
+        text = "\n".join(cleaned)
+    else:
+        parts: list[str] = []
+        for line in cleaned:
+            if not line.strip():
+                parts.append("\n")
+            elif parts and parts[-1] != "\n":
+                parts[-1] = f"{parts[-1]} {line.strip()}"
+            else:
+                parts.append(line.strip())
+        text = "".join(parts)
+    text = text.rstrip("\n")
+    if chomp == "+":
+        text += "\n"
+    return text
+
+
 def parse_frontmatter(text: str, source: Path) -> Document:
     normalized = text.replace("\r\n", "\n").replace("\r", "\n")
     if not normalized.startswith("---\n"):
@@ -92,21 +128,45 @@ def parse_frontmatter(text: str, source: Path) -> Document:
 
     result: dict[str, Any] = {}
     active_key = ""
-    for raw_line in metadata.splitlines():
-        line = raw_line.rstrip()
+    lines = metadata.splitlines()
+    index = 0
+    while index < len(lines):
+        line = lines[index].rstrip()
+        index += 1
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if line.startswith(("  - ", "- ")) and active_key:
+
+        item = re.match(r"^\s*-\s+(.*)$", line)
+        if item and active_key:
             if not isinstance(result.get(active_key), list):
                 result[active_key] = []
-            result[active_key].append(parse_scalar(line.lstrip()[1:].strip()))
+            result[active_key].append(parse_scalar(item.group(1).strip()))
             continue
+
         if ":" not in line:
+            # YAML 允许长标量续行：接到上一个非空标量后面
+            if active_key and isinstance(result.get(active_key), str) and result[active_key]:
+                result[active_key] = f"{result[active_key]} {line.strip()}"
+                continue
             raise ValueError(f"{source}: 无法解析 Frontmatter 行: {line}")
+
         key, raw_value = line.split(":", 1)
-        active_key = key.strip()
+        key = key.strip()
         value = raw_value.strip()
-        result[active_key] = [] if not value else parse_scalar(value)
+        active_key = key
+
+        if value in BLOCK_SCALAR_MARKERS:
+            block: list[str] = []
+            while index < len(lines):
+                candidate = lines[index]
+                if candidate.strip() and not candidate[:1].isspace():
+                    break
+                block.append(candidate)
+                index += 1
+            result[key] = _join_block_scalar(block, value)
+            continue
+
+        result[key] = [] if not value else parse_scalar(value)
 
     return Document(source=source, meta=result, body=body.strip())
 
