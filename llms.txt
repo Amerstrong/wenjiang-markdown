@@ -121,6 +121,14 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 - 摘要：以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。
 - 直达链接：https://wojingfang.cn/posts/filebeam-python-release-pipeline
 
+### 文匠 Word 模板开发成果与测试报告
+
+- 发布日期：2026-05-31
+- 栏目：工具测评
+- 标签：Word模板, 测试报告, Markdown转Word, Pandoc, 代码块排版, 文匠
+- 摘要：文匠 Word 模板的自动化验证报告：26 项检查中 24 项通过、2 项警告、0 失败，通过率 92.3%。覆盖 Python 多层缩进、JSON 嵌套、HTML/XML 转义等 7 大场景与 6 个边界用例，Pandoc 转换耗时 0.24 秒。
+- 直达链接：https://wojingfang.cn/posts/template-test-report
+
 ## 重要页面
 
 - 工具库索引：https://wojingfang.cn/tools/

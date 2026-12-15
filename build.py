@@ -2617,7 +2617,6 @@ STATIC_PAGE_UPDATED = {
     "privacy.html": "2026-12-13",
     "support.html": "2026-12-13",
     "terms.html": "2026-12-13",
-    "blog/template-test-report.html": "2026-12-13",
 }
 # 兜底日期：只在新页面忘记登记时使用，不依赖文件系统时间。
 SITEMAP_FALLBACK_UPDATED = "2026-12-13"
@@ -2686,8 +2685,9 @@ def redirects_txt() -> str:
         if rel.startswith("admin/"):
             continue
         lines.append(f"/{rel} {html_path_to_clean(rel)} 301")
+    # 历史地址：模板报告已并入技术专栏，旧路径永久跳转
+    lines.append("/blog/template-test-report /posts/template-test-report 301")
     return "\n".join(lines) + "\n"
-
 
 # robots.txt 需要屏蔽的路径。具名爬虫块必须与 `User-agent: *` 使用同一份清单：
 # 按 robots 协议，具名 UA 块优先于 `*` 块且**整体替换**它，
