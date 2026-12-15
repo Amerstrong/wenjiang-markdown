@@ -2685,8 +2685,11 @@ def redirects_txt() -> str:
         if rel.startswith("admin/"):
             continue
         lines.append(f"/{rel} {html_path_to_clean(rel)} 301")
-    # 历史地址：模板报告已并入技术专栏，旧路径永久跳转
+    # 历史地址：原 /blog/ 下的文章已并入技术专栏，旧路径永久跳转
+    lines.append("/blog/ /posts/ 301")
     lines.append("/blog/template-test-report /posts/template-test-report 301")
+    lines.append("/blog/gpt-to-word-code-formatting /posts/gpt-to-word-code-formatting 301")
+    lines.append("/blog/spam-blocker /posts/spam-blocker 301")
     return "\n".join(lines) + "\n"
 
 # robots.txt 需要屏蔽的路径。具名爬虫块必须与 `User-agent: *` 使用同一份清单：
