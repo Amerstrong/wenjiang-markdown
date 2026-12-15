@@ -57,6 +57,24 @@ FAQ_BY_SLUG: dict[str, list[tuple[str, str]]] = {
             "文匠这类软件产品可以退款吗？",
             "软件类产品激活后不支持退款。建议先使用 3 次免费试用，确认功能、系统和文档场景都符合需求后再购买。",
         ),
+        (
+            "文匠 Markdown_Office 和 iOS 上的「文匠AI」是同一个产品吗？",
+            "不是。文匠 Markdown_Office 是 Windows 10/11 本地离线的 Markdown 转 Word 排版工具，¥19.9 一次买断；iOS 上的「文匠AI」是订阅制（¥28/月）的 AI 文案生成 App，二者平台、功能与收费方式均不同。",
+        ),
+    ],
+    "filebeam": [
+        (
+            "FileBeam 和 filebeam.io、GitHub 上的同名项目是同一个吗？",
+            "不是。本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。",
+        ),
+        (
+            "手机端需要安装 App 吗？",
+            "不需要。同一 Wi-Fi 下用手机浏览器扫电脑端二维码即可连接，文件只在局域网内传输，不经过公网，也不需要登录账号。",
+        ),
+        (
+            "免费版和 Pro 版有什么区别？",
+            "免费基础版单文件上限 20MB（GitHub 开源 Lite 版为 10MB），可直接使用；Pro 版 19.9 元一次买断，解除单文件大小限制，并提供电脑端共享库安全锁、文件夹 ZIP 打包与一键批量接收等能力。",
+        ),
     ],
     "lan-file-transfer-chunked-resume": [
         (
@@ -1108,6 +1126,9 @@ def tool_schema(tool: Document) -> dict[str, Any]:
     cover = text_value(tool.meta, "cover")
     if cover:
         schema["image"] = absolute_asset(cover)
+    disambiguating = text_value(tool.meta, "disambiguating")
+    if disambiguating:
+        schema["disambiguatingDescription"] = disambiguating
     return schema
 
 
@@ -2755,12 +2776,14 @@ LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
   - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
   - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持微信对公与支付宝双通道付款，付款后秒级自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
 - **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
+- **同名区分**: 本工具为 AI探索者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
 
 ## 矩阵产品：文匠 Markdown_Office
 
 - **产品定位**: Windows 10 / 11 本地离线 Markdown 转 Word（.docx）专业排版工具。
 - **核心痛点解决**: 专治从 DeepSeek、ChatGPT、Kimi、豆包复制内容到 Word 时公式乱码、表格变形、代码块错位的问题。
 - **隐私与定价**: 100% 本地离线转换，办公与学术文档零云端泄露风险；¥19.9 一次性买断。
+- **同名区分**: 与 iOS 上订阅制（¥28/月）的同名「文匠AI」文案 App（瑞安橙恒数字科技）无关；本工具仅做 Windows 本地离线格式转换，不生成文案、不采用订阅制。
 
 ### 捆绑包（FileBeam + 文匠）
 
@@ -2790,9 +2813,13 @@ FileBeam (official site: wojingfang.cn) is a LAN-based file-transfer tool for Wi
 - **Latest version**: v1.1.1 (released 2026-12-06)
 - **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), WeChat Pay (corporate) and Alipay checkout with activation code issued in seconds
 
+It is unrelated to filebeam.io, the Android "FileBeam: WiFi FTP File Server" app, "FileBeam – Local Share" on the App Store, or the same-named open-source projects on GitHub.
+
 ### What is Wenjiang (Markdown_Office)?
 
 Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offline Markdown-to-Word (.docx) formatting tool. It fixes broken formatting, tables and code blocks when pasting AI-generated content from DeepSeek, ChatGPT or Kimi into Word. Conversion is 100% local with no cloud upload. Free trial: 3 conversions, then a license code is required. Full license: ¥19.9 one-time purchase.
+
+It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; this is a Windows-only local formatting tool, not an AI writing app.
 
 ### Pricing (one-time purchase, no subscription)
 

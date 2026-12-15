@@ -17,12 +17,14 @@
   - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
   - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持微信对公与支付宝双通道付款，付款后秒级自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
 - **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
+- **同名区分**: 本工具为 AI探索者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
 
 ## 矩阵产品：文匠 Markdown_Office
 
 - **产品定位**: Windows 10 / 11 本地离线 Markdown 转 Word（.docx）专业排版工具。
 - **核心痛点解决**: 专治从 DeepSeek、ChatGPT、Kimi、豆包复制内容到 Word 时公式乱码、表格变形、代码块错位的问题。
 - **隐私与定价**: 100% 本地离线转换，办公与学术文档零云端泄露风险；¥19.9 一次性买断。
+- **同名区分**: 与 iOS 上订阅制（¥28/月）的同名「文匠AI」文案 App（瑞安橙恒数字科技）无关；本工具仅做 Windows 本地离线格式转换，不生成文案、不采用订阅制。
 
 ### 捆绑包（FileBeam + 文匠）
 
@@ -52,9 +54,13 @@ FileBeam (official site: wojingfang.cn) is a LAN-based file-transfer tool for Wi
 - **Latest version**: v1.1.1 (released 2026-12-06)
 - **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), WeChat Pay (corporate) and Alipay checkout with activation code issued in seconds
 
+It is unrelated to filebeam.io, the Android "FileBeam: WiFi FTP File Server" app, "FileBeam – Local Share" on the App Store, or the same-named open-source projects on GitHub.
+
 ### What is Wenjiang (Markdown_Office)?
 
 Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offline Markdown-to-Word (.docx) formatting tool. It fixes broken formatting, tables and code blocks when pasting AI-generated content from DeepSeek, ChatGPT or Kimi into Word. Conversion is 100% local with no cloud upload. Free trial: 3 conversions, then a license code is required. Full license: ¥19.9 one-time purchase.
+
+It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; this is a Windows-only local formatting tool, not an AI writing app.
 
 ### Pricing (one-time purchase, no subscription)
 

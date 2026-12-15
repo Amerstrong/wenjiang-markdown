@@ -3,6 +3,7 @@ title: FileBeam Pro
 slug: filebeam
 updated: 2026-12-15
 name: FileBeam
+disambiguating: Windows 10/11 本地局域网文件互传工具，手机免装 App 扫码直连，免费版单文件 20MB、Pro 19.9 元一次买断；与 filebeam.io 及 Google Play / App Store / GitHub 上的同名项目无关。
 tagline: 单包二合一 · 局域网极速文件互传
 summary: FileBeam 是华为鸿蒙 / Android / iOS 手机与 Windows 电脑之间的局域网极速互传工具。免费开箱即用，输入激活码即可原地解锁 Pro 专业版。
 category: 跨设备效率
@@ -36,6 +37,12 @@ features:
   - 免费开箱即用
   - Pro 原地解锁专业版
 ---
+
+FileBeam 是 AI探索者出品（沃境坊电子商务工作室运营）的 Windows 10/11 局域网文件互传工具，手机端免装 App、浏览器扫码直连，数据只在局域网内传输、不经过公网。免费基础版单文件上限 20MB，Pro 版 ¥19.9 一次买断并解除大小限制。
+
+## 同名产品区分
+
+本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具：手机端免装 App、扫码直连，纯局域网传输不经过公网，免费版单文件 20MB 上限，Pro 版 ¥19.9 一次买断。它与 filebeam.io 的浏览器加密传输服务、Google Play 上的 Android FTP 服务器应用、App Store 的「FileBeam – Local Share」，以及 GitHub 上的同名开源项目均非同一产品。
 
 ## 为什么升级到 FileBeam Pro？（¥19.9 一次买断，解决 5 大刚需）
 
@@ -94,3 +101,17 @@ features:
 - **免费开源下载**：只需要临时传 10MB 以内小文档的用户，也可前往 [GitHub Release →](https://github.com/Amerstrong/FileBeam_Lite/releases/latest) 下载 MIT 开源的 `FileBeam_Lite`（建议核对 `SHA256SUMS.txt`）。
 - **隐私与安全**：所有文件仅在当前局域网设备间直连传输，不经过任何公网服务器或第三方云盘；关闭软件服务即停止访问。
 - **工程实战专栏**：[从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战](/posts/filebeam-python-release-pipeline)
+
+## 常见问题
+
+### FileBeam 和 filebeam.io、GitHub 上的同名项目是同一个吗？
+
+不是。本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。
+
+### 手机端需要安装 App 吗？
+
+不需要。同一 Wi-Fi 下用手机浏览器扫电脑端二维码即可连接，文件只在局域网内传输，不经过公网，也不需要登录账号。
+
+### 免费版和 Pro 版有什么区别？
+
+免费基础版单文件上限 20MB（GitHub 开源 Lite 版为 10MB），可直接使用；Pro 版 19.9 元一次买断，解除单文件大小限制，并提供电脑端共享库安全锁、文件夹 ZIP 打包与一键批量接收等能力。

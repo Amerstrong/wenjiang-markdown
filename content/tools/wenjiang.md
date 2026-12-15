@@ -3,6 +3,7 @@ title: 文匠 Markdown_Office
 slug: wenjiang
 updated: 2026-12-15
 name: 文匠 Markdown_Office
+disambiguating: Windows 10/11 本地离线 Markdown 转 Word 工具，19.9 元一次买断；与 iOS 平台订阅制的同名「文匠AI」文案 App 无关。
 tagline: GPT / DeepSeek 内容转 Word 专业排版工具
 summary: 文匠是一款本地离线运行的 Markdown 转 Word 工具，重点解决 AI 输出内容粘贴到 Word 后标题、表格、代码块和列表格式混乱的问题。
 category: 文档效率
@@ -40,6 +41,8 @@ features:
   - Windows 绿色免安装
 ---
 
+文匠 Markdown_Office 是 AI探索者出品（沃境坊电子商务工作室运营）的 Windows 10/11 本地离线排版工具，用于把 ChatGPT、DeepSeek 等模型生成的 Markdown 中的标题、表格、列表与代码块，转换为带 Word 原生样式的 .docx 文档。转换在本地完成，不上传文档内容，¥19.9 一次买断，提供 3 次免费试用。
+
 ## 一句话认识文匠
 
 **文匠 Markdown_Office** 是一款本地单机运行的 Markdown → Word 格式转换工具。它专门解决 ChatGPT、DeepSeek、Gemini、Kimi 等大语言模型输出内容粘贴至 Word 时出现的标题层级缺失、表格错乱、代码块退化和列表层级混乱问题。
@@ -52,6 +55,10 @@ features:
   <div class="feature-item"><strong>🎨 稳定排版</strong><span>针对标题、表格、代码块和列表配置专用 Word 样式。</span></div>
   <div class="feature-item"><strong>💡 绿色免安装</strong><span>解压即可使用，适合 Windows 10 / 11 日常办公环境。</span></div>
 </div>
+
+## 同名产品区分
+
+文匠 Markdown_Office 是 Windows 10/11 上本地离线运行的 Markdown 转 Word 工具，¥19.9 一次买断；与 iOS 平台上订阅制的同名「文匠AI」文案 App 并非同一产品。后者是按主题生成文案的移动应用，本工具只做本地格式转换，不生成内容、不需要联网、不采用订阅制。
 
 ## 它解决的真实问题
 
@@ -198,4 +205,8 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 ### 软件类产品可以退款吗？
 
 软件类产品激活后不支持退款。建议先使用 3 次免费试用，确认功能、系统和文档场景都符合需求后再购买。
+
+### 文匠 Markdown_Office 和 iOS 上的「文匠AI」是同一个产品吗？
+
+不是。文匠 Markdown_Office 是 Windows 10/11 本地离线的 Markdown 转 Word 排版工具，¥19.9 一次买断；iOS 上的「文匠AI」是订阅制（¥28/月）的 AI 文案生成 App，二者平台、功能与收费方式均不同。
 
