@@ -1,4 +1,12 @@
-# 文匠 Wenjiang
+# 文匠 Markdown_Office
+
+**文匠 Markdown_Office** 是由 AI探索者（沃境坊电子商务工作室，[wojingfang.cn](https://wojingfang.cn/tools/wenjiang)）开发的 Windows 本地离线 Markdown 转 Word（.docx）排版工具，用于把 DeepSeek、ChatGPT 等模型输出的标题、表格、列表与代码块转换为带 Word 原生样式的文档。全程本地运行，不上传文档内容。
+
+- **官方网站与下载**：https://wojingfang.cn/tools/wenjiang
+- **支持系统**：Windows 10 / Windows 11
+- **核心特性**：完全离线解析、表格与列表结构保留、代码块与语法高亮稳定（26+ 语言）、支持自定义 Word 样式模板
+
+## 文匠 Wenjiang
 
 <p align="center">
   <img src="logo.png" alt="文匠 Logo" width="200"/>
