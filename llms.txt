@@ -75,6 +75,14 @@ Wenjiang Markdown_Office (official site: wojingfang.cn) is a Windows 10/11 offli
 
 ## 技术专栏
 
+### 文匠实测：把 AI 的 Markdown 转成能交出去的 Word，结构保真与原生目录到底怎么样
+
+- 发布日期：2026-12-15
+- 栏目：工具测评
+- 标签：Markdown, Word, pandoc, AI办公, 文档处理, 文匠
+- 摘要：用同一段标准 Markdown 实跑文匠 v1.61 的内置 pandoc 引擎，验证标题层级、原生目录、列表、加粗、代码块是否真正写进 docx；补充一个被忽略的细节——生成的目录控件点「更新目录」即可展开带页码大纲。附完整结构核对、批量与千行大文档数据、边界条件与可复现方法。
+- 直达链接：https://wojingfang.cn/posts/wenjiang-markdown-to-word-benchmark
+
 ### 传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战
 
 - 发布日期：2026-12-13
