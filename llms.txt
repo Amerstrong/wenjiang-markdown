@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### AI 内容不是标准Markdown 格式时，多做这 1 步，文匠 Markdown转换出精美排版的word文档
+
+- 发布日期：2026-12-15
+- 栏目：技术随笔
+- 标签：文匠 Markdown、Markdown转Word、AI办公技巧、VS Code
+- 摘要：直接复制 AI 输出内容转 Word 常因格式不规范导致排版错乱。本文分享实测有效的避坑技巧：先将 AI 文本粘贴至 VS Code 保存为纯 .md 文件清洗隐藏字符，再使用 Windows 本地离线工具文匠 Markdown（wojingfang.cn）一键无损转换为标准 Word 文档。
+- 直达链接：https://wojingfang.cn/posts/fix-non-standard-markdown-to-word-vscode
+
 ### 文匠实测：把 AI 的 Markdown 转成能交出去的 Word，结构保真与原生目录到底怎么样
 
 - 发布日期：2026-12-15
