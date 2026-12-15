@@ -18,7 +18,7 @@ repo_url: https://github.com/Amerstrong/FileBeam_Lite
 featured: true
 pain: 手机与电脑传文件要登录账号、装 App 或上传公网云盘；大文件与批量素材更麻烦。
 quick_take: 同一 Wi-Fi 下手机扫码即连，无需装 App；大文件、文件夹打包与共享库安全锁为 Pro 能力。
-seo_title: FileBeam Pro｜局域网极速文件互传（单包二合一，¥19.9 终身）
+seo_title: FileBeam Pro｜局域网文件互传，免费版 20MB，¥19.9 终身｜AI探索者
 seo_description: FileBeam 支持鸿蒙/Android/iOS 手机与 Windows 电脑局域网极速互传，免费开箱即用，输入激活码原地解锁 Pro 专业版（大文件、ZIP 打包、共享库安全锁、断点续传）。
 keywords:
   - FileBeam

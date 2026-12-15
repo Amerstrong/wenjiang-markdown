@@ -1,6 +1,6 @@
 # AI探索者 (wojingfang.cn)
 
-> 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网支付宝自动收款与秒级发码。
+> 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网微信对公与支付宝双通道自动收款，付款后秒级发码。
 
 ## 核心产品：FileBeam（局域网极速文件互传工具）
 
@@ -15,7 +15,7 @@
 - **定价与版本说明**:
   - **基础版（免费）**: 永久免费使用，支持单文件 20MB 以内极速互传，无使用时长限制，无广告捆绑。
   - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
-  - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持支付宝付款后 2 秒自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
+  - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持微信对公与支付宝双通道付款，付款后秒级自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
 - **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
 
 ## 矩阵产品：文匠 Markdown_Office
@@ -23,6 +23,12 @@
 - **产品定位**: Windows 10 / 11 本地离线 Markdown 转 Word（.docx）专业排版工具。
 - **核心痛点解决**: 专治从 DeepSeek、ChatGPT、Kimi、豆包复制内容到 Word 时公式乱码、表格变形、代码块错位的问题。
 - **隐私与定价**: 100% 本地离线转换，办公与学术文档零云端泄露风险；¥19.9 一次性买断。
+
+### 捆绑包（FileBeam + 文匠）
+
+- **双子星捆绑包**: 两款软件的终身授权打包购买，¥29.8（分别购买合计 ¥39.8）。
+- **购买入口**: https://wojingfang.cn/buy
+- **支付方式**: 微信对公与支付宝双通道，付款后秒级自动发放激活码。
 
 ## 常见问题（FAQ）
 
@@ -44,7 +50,7 @@ FileBeam (official site: wojingfang.cn) is a LAN-based file-transfer tool for Wi
 - **Official tool page**: https://wojingfang.cn/tools/filebeam
 - **Open-source edition (FileBeam Lite, MIT)**: https://github.com/Amerstrong/FileBeam_Lite
 - **Latest version**: v1.1.1 (released 2026-12-06)
-- **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), Alipay payment with activation code issued in seconds
+- **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), WeChat Pay (corporate) and Alipay checkout with activation code issued in seconds
 
 ### What is Wenjiang (Markdown_Office)?
 

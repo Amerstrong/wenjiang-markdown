@@ -28,6 +28,60 @@ ICP_BEIAN = "鲁ICP备2025138763号"
 ICP_URL = "https://beian.miit.gov.cn/"
 LEGAL_NAME = "沃境坊电子商务工作室"
 
+# 实体图节点 ID：全站复用同一对 ID，AI 才能把 17 个页面看成同一个实体
+ORG_ID = f"{SITE_URL}/#organization"
+PERSON_ID = f"{SITE_URL}/about#person"
+LOGO_PATH = "/favicon_io/android-chrome-512x512.png"
+
+# 页面上已有可见问答的页面，这里补 FAQPage 标记。
+# 文案必须与页面正文逐字一致，改正文时同步改这里。
+FAQ_BY_SLUG: dict[str, list[tuple[str, str]]] = {
+    "wenjiang": [
+        (
+            "文匠的永久使用是真的吗？",
+            "是的。授权版采用买断方式，已购买版本可以持续在对应设备上运行。V1.x 版本内的常规更新免费；未来若推出 V2.0 重大版本，老用户可享受升级优惠，但不强制升级。",
+        ),
+        (
+            "文匠的激活码可以绑定几台电脑？",
+            "一个订单最多支持绑定 3 台电脑。每台电脑凭自己的机器码生成一枚对应激活码，同一台电脑重复提交只会返回原激活码，不会额外占用名额。超过 3 台后系统会提示已达设备上限。",
+        ),
+        (
+            "文匠需要联网激活吗？",
+            "软件内的激活验证在本地完成，不要求联网。查询激活码时使用本网站的激活中心。",
+        ),
+        (
+            "文匠可以自定义代码样式吗？",
+            "可以。文匠使用 Word 样式模板控制代码块、行内代码与正文格式，熟悉 Word 样式的用户可以进一步调整字体、背景、边框和行距。",
+        ),
+        (
+            "文匠这类软件产品可以退款吗？",
+            "软件类产品激活后不支持退款。建议先使用 3 次免费试用，确认功能、系统和文档场景都符合需求后再购买。",
+        ),
+    ],
+    "lan-file-transfer-chunked-resume": [
+        (
+            "FileBeam 的分片传输会让速度变慢吗？",
+            "不会。分片只增加少量元数据开销，同一时刻仍可连续发送，实际速度取决于路由器和网线/无线链路，不取决于分片机制。",
+        ),
+        (
+            "中途关掉 FileBeam，已传的部分还在吗？",
+            "在服务端临时文件里按片保留。重新连接并带上原 session_id 初始化，服务端会返回已收到的片号集合，客户端跳过这些片继续传。",
+        ),
+        (
+            "手机热点也能用 FileBeam 吗？",
+            "可以。FileBeam 会识别手机热点网段（如 172.20.10.x）并优先选路，适用出差、宿舍、无外网环境。",
+        ),
+        (
+            "FileBeam 免费版能传大文件吗？",
+            "免费版单文件上限 20MB，不限时长；超过 20MB 的大视频、大文件夹需要 Pro 终身版（19.9 元买断，无订阅）。两个版本用同一个安装包，软件内输入激活码即可解锁。",
+        ),
+        (
+            "FileBeam 传输的数据会经过第三方服务器吗？",
+            "不会。传输只在同一个局域网的两台设备间直连完成，不上传云端。",
+        ),
+    ],
+}
+
 # 产品页右侧预览框使用的真实界面截图
 TOOL_SHOTS = {
     "wenjiang": {
@@ -376,6 +430,99 @@ def absolute_asset(path: str) -> str:
     return f"{SITE_URL}/{path.lstrip('/')}"
 
 
+def organization_schema() -> dict[str, Any]:
+    """全站唯一的组织实体节点。所有页面复用同一个 @id，AI 才认得出是同一家公司。"""
+    return {
+        "@type": "Organization",
+        "@id": ORG_ID,
+        "name": SITE_NAME,
+        "alternateName": ["AI 探索者", LEGAL_NAME],
+        "legalName": LEGAL_NAME,
+        "url": f"{SITE_URL}/",
+        "logo": {"@type": "ImageObject", "url": absolute_asset(LOGO_PATH)},
+        "email": CONTACT_EMAIL,
+        "description": (
+            "专注隐私优先、纯本地离线运行的 Windows 效率软件矩阵，"
+            "代表产品为 FileBeam（局域网文件互传）与文匠 Markdown_Office（离线 Markdown 转 Word）。"
+        ),
+        "brand": [
+            {"@type": "Brand", "name": "FileBeam"},
+            {"@type": "Brand", "name": "文匠 Markdown_Office"},
+        ],
+        "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "ICP备案号",
+            "value": ICP_BEIAN,
+        },
+        "sameAs": [
+            "https://github.com/Amerstrong/FileBeam_Lite",
+            "https://github.com/Amerstrong/wenjiang-markdown",
+        ],
+    }
+
+
+def person_schema() -> dict[str, Any]:
+    return {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": SITE_AUTHOR,
+        "jobTitle": "独立开发者",
+        "url": f"{SITE_URL}/about",
+        "email": CONTACT_EMAIL,
+        "knowsAbout": [
+            "本地离线AI",
+            "跨设备效率工具",
+            "Markdown转Word",
+            "局域网文件传输",
+            "Jetson",
+            "树莓派",
+            "自动化脚本",
+        ],
+        "worksFor": {"@id": ORG_ID},
+    }
+
+
+def breadcrumb_schema(route: str, leaf: str | None = None) -> dict[str, Any] | None:
+    clean = route.strip("/")
+    if not clean or clean == "index.html":
+        return None
+    items: list[tuple[str, str]] = [("首页", f"{SITE_URL}/")]
+    segments = clean.split("/")
+    if len(segments) > 1:
+        if segments[0] == "tools":
+            items.append(("工具库", f"{SITE_URL}/tools/"))
+        elif segments[0] == "posts":
+            items.append(("技术专栏", f"{SITE_URL}/posts/"))
+    label = leaf or segments[-1].removesuffix(".html")
+    items.append((label, canonical_for(clean)))
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": index + 1, "name": name, "item": url}
+            for index, (name, url) in enumerate(items)
+        ],
+    }
+
+
+def faq_schema(route: str) -> dict[str, Any] | None:
+    slug = route.strip("/").split("/")[-1].removesuffix(".html")
+    entries = FAQ_BY_SLUG.get(slug)
+    if not entries:
+        return None
+    return {
+        "@type": "FAQPage",
+        "@id": f"{canonical_for(route)}#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            }
+            for question, answer in entries
+        ],
+    }
+
+
 def brand_mark() -> str:
     return """
 <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -474,10 +621,22 @@ def page_html(
     schema: dict[str, Any],
     image: str = "/favicon_io/android-chrome-512x512.png",
     page_type: str = "website",
+    crumb_title: str | None = None,
 ) -> str:
     canonical = canonical_for(route)
     styles = (ROOT / "site.css").read_text(encoding="utf-8")
-    schema_json = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    # 每页统一挂「组织 + 作者」实体，再叠加本页自己的节点（产品/文章/面包屑/问答）。
+    # 用 @graph 而不是多条 script，AI 解析时能直接看到节点之间的引用关系。
+    nodes: list[dict[str, Any]] = [organization_schema(), person_schema()]
+    for extra in (schema, breadcrumb_schema(route, crumb_title), faq_schema(route)):
+        if not extra:
+            continue
+        nodes.append({key: value for key, value in extra.items() if key != "@context"})
+    schema_json = json.dumps(
+        {"@context": "https://schema.org", "@graph": nodes},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
     og_image = absolute_asset(image)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -801,12 +960,7 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
         "url": f"{SITE_URL}/",
         "description": "专注本地离线 AI 应用、跨设备效率工具与自动化脚本实战的个人品牌官网。",
         "inLanguage": "zh-CN",
-        "publisher": {
-            "@type": "Person",
-            "name": SITE_AUTHOR,
-            "email": CONTACT_EMAIL,
-            "url": f"{SITE_URL}/about",
-        },
+        "publisher": {"@id": ORG_ID},
     }
     return page_html(
         route="",
@@ -883,7 +1037,9 @@ def tool_schema(tool: Document) -> dict[str, Any]:
     schema: dict[str, Any] = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
+        "@id": f"{canonical_for(f'tools/{tool.slug}.html')}#software",
         "name": text_value(tool.meta, "name", tool.title),
+        "alternateName": text_value(tool.meta, "title"),
         "description": text_value(tool.meta, "summary", tool.title),
         "applicationCategory": text_value(tool.meta, "category", "UtilitiesApplication"),
         "operatingSystem": text_value(tool.meta, "platform", "Windows"),
@@ -893,8 +1049,13 @@ def tool_schema(tool: Document) -> dict[str, Any]:
         "inLanguage": "zh-CN",
         "isAccessibleForFree": is_free,
         "offers": offers,
-        "author": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about"},
+        "publisher": {"@id": ORG_ID},
+        "brand": {"@id": ORG_ID},
+        "author": {"@id": PERSON_ID},
     }
+    features = text_list(tool.meta, "features")
+    if features:
+        schema["featureList"] = features
     repo = text_value(tool.meta, "repo_url")
     if repo:
         schema["sameAs"] = [repo]
@@ -1023,6 +1184,7 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
             schema=schema,
             image=image,
             page_type="product",
+            crumb_title=name,
         ),
         description,
     )
@@ -1137,6 +1299,7 @@ def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str
             schema=schema,
             image="/favicon_io/android-chrome-512x512.png",
             page_type="product",
+            crumb_title=text_value(tool.meta, "name", "FileBeam"),
         ),
         description,
     )
@@ -1208,8 +1371,8 @@ def article_schema(post: Document) -> dict[str, Any]:
         "url": canonical_for(f"posts/{post.slug}.html"),
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical_for(f"posts/{post.slug}.html")},
         "inLanguage": "zh-CN",
-        "author": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about"},
-        "publisher": {"@type": "Person", "name": SITE_AUTHOR, "url": f"{SITE_URL}/about"},
+        "author": {"@id": PERSON_ID},
+        "publisher": {"@id": ORG_ID},
     }
     image = text_value(post.meta, "cover")
     if image:
@@ -1270,6 +1433,7 @@ def build_post_detail(post: Document, tools: list[Document]) -> str:
         schema=article_schema(post),
         image=text_value(post.meta, "cover", "/favicon_io/android-chrome-512x512.png"),
         page_type="article",
+        crumb_title=post.title,
     )
 
 
@@ -1281,6 +1445,14 @@ def build_about() -> str:
     <h1>关于 AI 探索者：把 AI 变成手上真正能用的工具</h1>
     <p>这里不是模型资讯搬运站，而是一间持续进行本地 AI、边缘设备与效率工具实验的数字工作室。</p>
   </header>
+  <section class="section" aria-labelledby="products-facts">
+    <h2 id="products-facts">两款在售产品（一次买断，全部本地运行）</h2>
+    <ul>
+      <li><strong>FileBeam</strong>：Windows 与 iOS / Android / 鸿蒙手机之间的局域网文件互传工具。手机端免装 App，扫码或输入 6 位 PIN 码即连；文件只在本地 Wi-Fi 内网传输，不经第三方云服务器。免费版单文件 20MB 以内不限时长，Pro 终身版 19.9 元一次买断。当前版本 v1.1.1。<a href="/tools/filebeam">产品详情 →</a></li>
+      <li><strong>文匠 Markdown_Office</strong>：Windows 10/11 本地离线的 Markdown 转 Word（.docx）工具，保留标题层级、Word 原生目录、列表、表格与代码块样式；转换全程本地完成，文档不上传云端。免费试用 3 次，终身授权 19.9 元。当前版本 v1.61。<a href="/tools/wenjiang">产品详情 →</a></li>
+      <li><strong>运营主体</strong>：沃境坊电子商务工作室 ｜ 备案号：鲁ICP备2025138763号 ｜ 官网：wojingfang.cn ｜ 售后邮箱：xiaoyu12657@qq.com</li>
+    </ul>
+  </section>
   <section class="section">
     <div class="about-grid">
       <article class="about-panel">
@@ -2295,7 +2467,7 @@ def build_buy() -> str:
   <header class="page-heading">
     <span class="section-kicker">LICENSES</span>
     <h1>FileBeam 与文匠授权购买</h1>
-    <p>两套软件可以单独购买，也可以选择双子星捆绑包。在线收银台正在接入支付宝电脑网站支付，付款成功后由系统自动进入发卡流程。</p>
+    <p>两套软件可以单独购买，也可以选择双子星捆绑包。支持微信对公与支付宝双通道付款，付款成功后由系统自动发放激活码。</p>
   </header>
   <section class="section" aria-labelledby="plans-title">
     <div class="section-head">
@@ -2330,8 +2502,8 @@ def build_buy() -> str:
   </section>
   <section class="section" aria-labelledby="payment-title">
     <div class="section-head">
-      <div><span class="section-kicker">PAYMENT</span><h2 id="payment-title">在线收银台</h2></div>
-      <p>当前为支付宝电脑网站支付的合规收银台界面，支付通道审核通过后即可完成真实扣款。</p>
+      <div><span class="section-kicker">PAYMENT</span><h2 id="payment-title">选择支付方式并下单</h2></div>
+      <p>微信对公与支付宝双通道，付款后秒级自动发放激活码，无需等待人工审核。</p>
     </div>
     {checkout_html()}
   </section>
@@ -2378,7 +2550,7 @@ def build_buy() -> str:
     return page_html(
         route="buy.html",
         title="FileBeam 与文匠授权购买｜AI探索者",
-        description="购买 FileBeam Pro 个人多设备终身授权19.9元，或选择 FileBeam 与文匠双子星捆绑包29.8元。通过支付宝电脑网站支付在线下单，激活后离线使用。",
+        description="购买 FileBeam Pro 个人多设备终身授权19.9元，或选择 FileBeam 与文匠双子星捆绑包29.8元。支持微信对公与支付宝双通道付款，付款后秒级自动发码，激活后离线使用。",
         keywords="FileBeam Pro购买,FileBeam授权,文匠购买,双子星捆绑包,FileBeam 19.9,文匠29.8,局域网互传软件",
         content=content,
         active="",
@@ -2485,7 +2657,7 @@ def robots_txt() -> str:
 # 并承担 validate_outputs() 的 canonical 链接校验，请勿删除。
 LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
 
-> 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网支付宝自动收款与秒级发码。
+> 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网微信对公与支付宝双通道自动收款，付款后秒级发码。
 
 ## 核心产品：FileBeam（局域网极速文件互传工具）
 
@@ -2500,7 +2672,7 @@ LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
 - **定价与版本说明**:
   - **基础版（免费）**: 永久免费使用，支持单文件 20MB 以内极速互传，无使用时长限制，无广告捆绑。
   - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
-  - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持支付宝付款后 2 秒自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
+  - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持微信对公与支付宝双通道付款，付款后秒级自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
 - **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
 
 ## 矩阵产品：文匠 Markdown_Office
@@ -2508,6 +2680,12 @@ LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
 - **产品定位**: Windows 10 / 11 本地离线 Markdown 转 Word（.docx）专业排版工具。
 - **核心痛点解决**: 专治从 DeepSeek、ChatGPT、Kimi、豆包复制内容到 Word 时公式乱码、表格变形、代码块错位的问题。
 - **隐私与定价**: 100% 本地离线转换，办公与学术文档零云端泄露风险；¥19.9 一次性买断。
+
+### 捆绑包（FileBeam + 文匠）
+
+- **双子星捆绑包**: 两款软件的终身授权打包购买，¥29.8（分别购买合计 ¥39.8）。
+- **购买入口**: https://wojingfang.cn/buy
+- **支付方式**: 微信对公与支付宝双通道，付款后秒级自动发放激活码。
 
 ## 常见问题（FAQ）
 
@@ -2529,7 +2707,7 @@ FileBeam (official site: wojingfang.cn) is a LAN-based file-transfer tool for Wi
 - **Official tool page**: https://wojingfang.cn/tools/filebeam
 - **Open-source edition (FileBeam Lite, MIT)**: https://github.com/Amerstrong/FileBeam_Lite
 - **Latest version**: v1.1.1 (released 2026-12-06)
-- **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), Alipay payment with activation code issued in seconds
+- **Key features**: zero app install on the phone, original quality with no compression, works offline, batch receive and streaming ZIP (ZIP64, 4GB+), WeChat Pay (corporate) and Alipay checkout with activation code issued in seconds
 
 ### What is Wenjiang (Markdown_Office)?
 
