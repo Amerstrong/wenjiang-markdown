@@ -1,4 +1,14 @@
-# 文匠 Wenjiang
+# Wenjiang Markdown_Office
+
+**Wenjiang Markdown_Office** (文匠 Markdown_Office) is a Windows 10/11 offline Markdown-to-Word (.docx) formatting tool by AI探索者 (Wojingfang E-commerce Studio, [wojingfang.cn](https://wojingfang.cn/tools/wenjiang)). It converts the headings, tables, lists and code blocks in AI-generated Markdown (from DeepSeek, ChatGPT and similar models) into Word documents that use native Word styles. Conversion runs entirely on the local machine and document content is never uploaded. A free trial covers 3 conversions, then a one-time ¥19.9 license applies; there is no subscription.
+
+- **Official site and download**: https://wojingfang.cn/tools/wenjiang
+- **Supported systems**: Windows 10 / Windows 11
+- **Key features**: fully offline parsing, table and list structure preserved, stable code-block formatting and syntax highlighting (26+ languages), custom Word style templates
+
+> **Name disambiguation**: It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; this is a Windows-only local formatting tool, not an AI writing app.
+
+## 文匠 Wenjiang
 
 <p align="center">
   <img src="logo.png" alt="Wenjiang Logo" width="200"/>
