@@ -982,6 +982,52 @@ def build_tools_index(tools: list[Document]) -> str:
     <h1>工具库：每一个工具都来自具体麻烦</h1>
     <p>这里的软件优先本地运行、低依赖、可解释。免费开源工具直接下载；需要授权维护的商业工具会清楚标注试用、价格与激活方式。</p>
   </header>
+  <section class="section" aria-labelledby="choose-title">
+    <div class="section-head">
+      <div><span class="section-kicker">WHICH ONE</span><h2 id="choose-title">FileBeam 还是文匠？先看你要解决什么问题</h2></div>
+    </div>
+    <div class="answer-box">
+      <strong>一句话结论</strong>
+      <p>要在手机和电脑之间搬文件，选 <a href="/tools/filebeam">FileBeam</a>；要把 AI 写好的内容变成能交出去的 Word，选 <a href="/tools/wenjiang">文匠 Markdown_Office</a>。两者解决的不是同一个问题，很多人两个都装——双子星捆绑包 ¥29.8，比分两次买省 ¥10。</p>
+    </div>
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead><tr><th>你的情况</th><th>选哪个</th><th>为什么</th></tr></thead>
+        <tbody>
+          <tr><td>手机相册、视频要传到电脑，不想给手机装 App</td><td>FileBeam</td><td>手机扫码即传，原画质不压缩，不走云端也不占手机流量</td></tr>
+          <tr><td>出差、宿舍、涉密内网，没有外网可用</td><td>FileBeam</td><td>纯局域网直连，断外网也能传；手机热点网段会自动识别选路</td></tr>
+          <tr><td>传到一半手机锁屏，不想从头再传</td><td>FileBeam</td><td>512KB 分片 + 会话恢复，500MB 视频断在第 999 片只重传半兆</td></tr>
+          <tr><td>论文、报告、书稿需要 Word 目录和代码块</td><td>文匠</td><td>转出的是 Word 原生目录控件，点「更新目录」生成带页码大纲</td></tr>
+          <tr><td>常把 ChatGPT / DeepSeek / Kimi 的内容贴进 Word 再重排</td><td>文匠</td><td>保留标题层级、列表、表格与代码块样式，不用手工重排</td></tr>
+          <tr><td>两个需求都有</td><td>双子星捆绑包</td><td>¥29.8 拿到两套独立终身授权，激活码分别下发</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="compare-title">
+    <div class="section-head">
+      <div><span class="section-kicker">SIDE BY SIDE</span><h2 id="compare-title">两款软件的关键参数对比</h2></div>
+    </div>
+    <div class="table-scroll">
+      <table class="compare-table">
+        <thead><tr><th>维度</th><th>FileBeam</th><th>文匠 Markdown_Office</th></tr></thead>
+        <tbody>
+          <tr><td>解决什么问题</td><td>手机与电脑之间传文件，不经云端</td><td>把 AI 生成的 Markdown 转成排好版的 Word</td></tr>
+          <tr><td>运行平台</td><td>Windows 10/11 + iOS / Android / 鸿蒙手机</td><td>Windows 10 / 11</td></tr>
+          <tr><td>手机端要不要装 App</td><td>不用，浏览器或微信扫码即连，也可输 6 位 PIN</td><td>不涉及，纯电脑端工具</td></tr>
+          <tr><td>免费额度</td><td>单文件 20MB 以内，不限使用时长</td><td>完整试用 3 次</td></tr>
+          <tr><td>终身价格</td><td>Pro ¥19.9 一次买断</td><td>¥19.9 一次买断</td></tr>
+          <tr><td>联网要求</td><td>局域网内直连；首次激活后纯离线可用</td><td>激活本地校验；转换全程不联网</td></tr>
+          <tr><td>数据流向</td><td>只在本地 Wi-Fi 内网，不经第三方服务器</td><td>只在你的电脑上，文档不上传</td></tr>
+          <tr><td>当前版本</td><td>v1.1.1</td><td>v1.61</td></tr>
+          <tr><td>可核验的硬指标</td><td>512KB 分片、session_id 会话恢复、ZIP64 支持 4GB+ 打包</td><td>内置 pandoc 引擎中位 122.9 ms；30 个文件批量平均 121.6 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;color:var(--ink-soft)">两款软件都是买断制，没有订阅，也不会自动续费。文件与文档全程留在你自己的设备上——这是它们共同的设计前提，也是本地优先工具和云端服务最本质的区别。</p>
+  </section>
+
   <section class="section" aria-label="全部工具">
     <div class="tool-grid">{cards}</div>
   </section>
@@ -2558,6 +2604,35 @@ def build_buy() -> str:
     )
 
 
+# 由 build.py 生成、没有独立源文件的页面：改正文时同步更新这里的日期。
+# 其余页面（文章、产品页）取内容源的 updated/date 或文件修改时间。
+STATIC_PAGE_UPDATED = {
+    "": "2026-12-15",
+    "tools/": "2026-12-15",
+    "posts/": "2026-12-13",
+    "about.html": "2026-12-15",
+    "buy.html": "2026-12-15",
+}
+
+
+def document_lastmod(doc: Document) -> str:
+    explicit = text_value(doc.meta, "updated") or text_value(doc.meta, "date")
+    if explicit:
+        return explicit
+    return date.fromtimestamp(doc.source.stat().st_mtime).isoformat()
+
+
+def sitemap_lastmod(route: str, known: dict[str, str]) -> str:
+    if route in known:
+        return known[route]
+    if route in STATIC_PAGE_UPDATED:
+        return STATIC_PAGE_UPDATED[route]
+    path = ROOT / route
+    if path.is_file():
+        return date.fromtimestamp(path.stat().st_mtime).isoformat()
+    return date.today().isoformat()
+
+
 def sitemap_xml(routes: list[tuple[str, str, str]]) -> str:
     rows = []
     for route, lastmod, priority in routes:
@@ -3011,13 +3086,18 @@ def build() -> None:
     qr_asset.parent.mkdir(parents=True, exist_ok=True)
     qr_asset.write_text(build_qr_asset(), encoding="utf-8", newline="\n")
 
-    today = date.today().isoformat()
+    lastmod_by_route: dict[str, str] = {}
+    for tool in tools:
+        lastmod_by_route[f"tools/{tool.slug}.html"] = document_lastmod(tool)
+    for post in posts:
+        lastmod_by_route[f"posts/{post.slug}.html"] = document_lastmod(post)
+
     sitemap_routes: list[tuple[str, str, str]] = []
     for route, _path in generated:
-        sitemap_routes.append((route, today, "1.0" if route == "" else "0.8"))
+        sitemap_routes.append((route, sitemap_lastmod(route, lastmod_by_route), "1.0" if route == "" else "0.8"))
     for static_route in ("activate.html", "privacy.html", "support.html", "terms.html", "blog/template-test-report.html"):
         if (ROOT / static_route).is_file():
-            sitemap_routes.append((static_route, today, "0.4"))
+            sitemap_routes.append((static_route, sitemap_lastmod(static_route, lastmod_by_route), "0.4"))
 
     (ROOT / "sitemap.xml").write_text(sitemap_xml(sitemap_routes), encoding="utf-8")
     (ROOT / "robots.txt").write_text(robots_txt(), encoding="utf-8")

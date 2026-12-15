@@ -1288,6 +1288,31 @@ input {
   background: var(--paper-soft);
 }
 
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  font-size: 0.9rem;
+  margin: 18px 0 6px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table th {
+  background: var(--paper-soft);
+  white-space: nowrap;
+}
+
+.compare-table td:first-child {
+  color: var(--ink-soft);
+}
+
 .article-aside {
   position: sticky;
   top: 96px;
