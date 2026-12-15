@@ -1,6 +1,7 @@
 ---
 title: FileBeam Pro
 slug: filebeam
+updated: 2026-12-15
 name: FileBeam
 tagline: 单包二合一 · 局域网极速文件互传
 summary: FileBeam 是华为鸿蒙 / Android / iOS 手机与 Windows 电脑之间的局域网极速互传工具。免费开箱即用，输入激活码即可原地解锁 Pro 专业版。

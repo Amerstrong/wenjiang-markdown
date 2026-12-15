@@ -1,6 +1,7 @@
 ---
 title: 文匠 Markdown_Office
 slug: wenjiang
+updated: 2026-12-15
 name: 文匠 Markdown_Office
 tagline: GPT / DeepSeek 内容转 Word 专业排版工具
 summary: 文匠是一款本地离线运行的 Markdown 转 Word 工具，重点解决 AI 输出内容粘贴到 Word 后标题、表格、代码块和列表格式混乱的问题。

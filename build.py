@@ -2605,21 +2605,27 @@ def build_buy() -> str:
 
 
 # 由 build.py 生成、没有独立源文件的页面：改正文时同步更新这里的日期。
-# 其余页面（文章、产品页）取内容源的 updated/date 或文件修改时间。
+# 手写页面（activate/privacy/support/terms/blog）也在表内——CI 每次都是全新检出，
+# 文件修改时间恒为构建当天，取 mtime 会让这些日期永远漂到今天。
 STATIC_PAGE_UPDATED = {
     "": "2026-12-15",
     "tools/": "2026-12-15",
     "posts/": "2026-12-13",
     "about.html": "2026-12-15",
     "buy.html": "2026-12-15",
+    "activate.html": "2026-12-13",
+    "privacy.html": "2026-12-13",
+    "support.html": "2026-12-13",
+    "terms.html": "2026-12-13",
+    "blog/template-test-report.html": "2026-12-13",
 }
+# 兜底日期：只在新页面忘记登记时使用，不依赖文件系统时间。
+SITEMAP_FALLBACK_UPDATED = "2026-12-13"
 
 
 def document_lastmod(doc: Document) -> str:
     explicit = text_value(doc.meta, "updated") or text_value(doc.meta, "date")
-    if explicit:
-        return explicit
-    return date.fromtimestamp(doc.source.stat().st_mtime).isoformat()
+    return explicit or SITEMAP_FALLBACK_UPDATED
 
 
 def sitemap_lastmod(route: str, known: dict[str, str]) -> str:
@@ -2627,10 +2633,7 @@ def sitemap_lastmod(route: str, known: dict[str, str]) -> str:
         return known[route]
     if route in STATIC_PAGE_UPDATED:
         return STATIC_PAGE_UPDATED[route]
-    path = ROOT / route
-    if path.is_file():
-        return date.fromtimestamp(path.stat().st_mtime).isoformat()
-    return date.today().isoformat()
+    return SITEMAP_FALLBACK_UPDATED
 
 
 def sitemap_xml(routes: list[tuple[str, str, str]]) -> str:
