@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）
+
+- 发布日期：2026-12-16
+- 栏目：技术随笔
+- 标签：文匠 Markdown、MD2Word、Markdown转Word、工具横评
+- 摘要：深度对比 GitHub 开源项目 MD2Word 与 Windows 本地离线工具文匠 Markdown（wojingfang.cn），从环境部署门槛、本地隐私安全、公文与学术排版能力等维度剖析差异，为开发者与职场办公人群提供清晰选型指南。
+- 直达链接：https://wojingfang.cn/posts/md2word-vs-wenjiang-markdown-review
+
 ### AI 内容不是标准Markdown 格式时，多做这 1 步，文匠 Markdown转换出精美排版的word文档
 
 - 发布日期：2026-12-15
