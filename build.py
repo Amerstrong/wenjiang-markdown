@@ -278,36 +278,153 @@ def heading_id(value: str) -> str:
     return value or "section"
 
 
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)$")
+HEADING_TAGS = {1: "h2", 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6"}
+INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.S)
+BACKSLASH_ESCAPE_RE = re.compile(
+    r"\\([!\"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~])"
+)
+IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)")
+LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+EMPHASIS_RULES = (
+    (r"\*\*\*(?=\S)(.+?)(?<=\S)\*\*\*", r"<strong><em>\1</em></strong>"),
+    (r"(?<![A-Za-z0-9_])___(?=\S)(.+?)(?<=\S)___(?![A-Za-z0-9_])", r"<strong><em>\1</em></strong>"),
+    (r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<strong>\1</strong>"),
+    (r"(?<![A-Za-z0-9_])__(?=\S)(.+?)(?<=\S)__(?![A-Za-z0-9_])", r"<strong>\1</strong>"),
+    (r"(?<!\*)\*(?=\S)([^*]+?)(?<=\S)\*(?!\*)", r"<em>\1</em>"),
+    (r"(?<![A-Za-z0-9_])_(?=\S)(.+?)(?<=\S)_(?![A-Za-z0-9_])", r"<em>\1</em>"),
+)
+
+
+def match_heading(line: str) -> tuple[int, str] | None:
+    match = HEADING_RE.match(line.strip())
+    if not match:
+        return None
+    title = re.sub(r"\s+#+\s*$", "", match.group(2)).strip()
+    if not title:
+        return None
+    return len(match.group(1)), title
+
+
+def apply_emphasis(text: str) -> str:
+    for pattern, replacement in EMPHASIS_RULES:
+        text = re.sub(pattern, replacement, text, flags=re.S)
+    return text
+
+
 def inline_markdown(value: str) -> str:
-    rendered = html.escape(value, quote=False)
+    tokens: list[str] = []
+
+    def stash(rendered_html: str) -> str:
+        tokens.append(rendered_html)
+        return f"\x00{len(tokens) - 1}\x00"
+
+    def restore(text: str) -> str:
+        # 链接标签等 token 内部可能还嵌着行内代码 token，需要逐层还原
+        for _ in range(len(tokens) + 1):
+            updated = re.sub(
+                r"\x00(\d+)\x00",
+                lambda match: tokens[int(match.group(1))],
+                text,
+            )
+            if updated == text:
+                break
+            text = updated
+        return text
+
+    def attr(item: str) -> str:
+        # 文本已经过 html.escape，这里只需补上属性值里的引号转义，避免 & 被二次转义
+        return item.replace('"', "&quot;")
+
+    def code_span(match: re.Match[str]) -> str:
+        content = match.group(2).replace("\n", " ")
+        if len(content) >= 2 and content.startswith(" ") and content.endswith(" ") and content.strip():
+            content = content[1:-1]
+        return stash(f"<code>{html.escape(content, quote=False)}</code>")
 
     def image(match: re.Match[str]) -> str:
         alt = match.group(1)
         src = match.group(2)
         title = match.group(3) or alt
-        return (
-            f'<img src="{html.escape(src, quote=True)}" '
-            f'alt="{html.escape(alt, quote=True)}" title="{html.escape(title, quote=True)}" loading="lazy">'
+        return stash(
+            f'<img src="{attr(src)}" alt="{attr(alt)}" title="{attr(title)}" loading="lazy">'
         )
 
     def link(match: re.Match[str]) -> str:
-        label = match.group(1)
+        label = apply_emphasis(match.group(1))
         url = match.group(2)
         external = url.startswith(("http://", "https://"))
         extra = ' target="_blank" rel="noopener noreferrer"' if external else ""
-        return f'<a href="{html.escape(url, quote=True)}"{extra}>{label}</a>'
+        return stash(f'<a href="{attr(url)}"{extra}>{label}</a>')
 
-    rendered = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"([^\"]*)\")?\)", image, rendered)
-    rendered = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, rendered)
-    rendered = re.sub(r"`([^`]+)`", r"<code>\1</code>", rendered)
-    rendered = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", rendered)
-    rendered = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<em>\1</em>", rendered)
-    return rendered
+    # 先抽出行内代码和反斜杠转义，避免里面的 * _ 被后续强调规则误处理
+    rendered = INLINE_CODE_RE.sub(code_span, value)
+    rendered = BACKSLASH_ESCAPE_RE.sub(
+        lambda match: stash(html.escape(match.group(1), quote=False)), rendered
+    )
+    rendered = html.escape(rendered, quote=False)
+
+    rendered = IMAGE_RE.sub(image, rendered)
+    rendered = LINK_RE.sub(link, rendered)
+    rendered = apply_emphasis(rendered)
+    return restore(rendered)
+
+
+def split_table_row(line: str) -> list[str]:
+    text = line.strip()
+    if text.startswith("|"):
+        text = text[1:]
+    if text.endswith("|") and not text.endswith("\\|"):
+        text = text[:-1]
+
+    cells: list[str] = []
+    buffer: list[str] = []
+    index = 0
+    code_ticks = 0
+    while index < len(text):
+        char = text[index]
+        if char == "\\" and index + 1 < len(text) and text[index + 1] == "|" and not code_ticks:
+            buffer.append("|")
+            index += 2
+            continue
+        if char == "`":
+            end = index
+            while end < len(text) and text[end] == "`":
+                end += 1
+            run = end - index
+            if not code_ticks:
+                code_ticks = run
+            elif run == code_ticks:
+                code_ticks = 0
+            buffer.append(text[index:end])
+            index = end
+            continue
+        if char == "|" and not code_ticks:
+            cells.append("".join(buffer).strip())
+            buffer = []
+            index += 1
+            continue
+        buffer.append(char)
+        index += 1
+    cells.append("".join(buffer).strip())
+    return cells
 
 
 def is_table_separator(line: str) -> bool:
-    cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-    return bool(cells) and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
+    text = line.strip()
+    if "|" not in text or "-" not in text:
+        return False
+    cells = split_table_row(text)
+    return bool(cells) and all(re.fullmatch(r":?-+:?", cell) for cell in cells)
+
+
+def is_table_start(lines: list[str], index: int) -> bool:
+    if index + 1 >= len(lines):
+        return False
+    header = lines[index].strip()
+    if "|" not in header or header.startswith(">") or match_heading(header):
+        return False
+    return is_table_separator(lines[index + 1])
 
 
 def render_markdown(markdown_text: str) -> str:
@@ -343,19 +460,11 @@ def render_markdown(markdown_text: str) -> str:
             result.append("\n".join(html_lines))
             continue
 
-        if stripped.startswith("### "):
-            title = stripped[4:].strip()
-            result.append(f'<h3 id="{heading_id(title)}">{inline_markdown(title)}</h3>')
-            index += 1
-            continue
-        if stripped.startswith("## "):
-            title = stripped[3:].strip()
-            result.append(f'<h2 id="{heading_id(title)}">{inline_markdown(title)}</h2>')
-            index += 1
-            continue
-        if stripped.startswith("# "):
-            title = stripped[2:].strip()
-            result.append(f'<h2 id="{heading_id(title)}">{inline_markdown(title)}</h2>')
+        heading = match_heading(stripped)
+        if heading:
+            level, title = heading
+            tag = HEADING_TAGS[level]
+            result.append(f'<{tag} id="{heading_id(title)}">{inline_markdown(title)}</{tag}>')
             index += 1
             continue
 
@@ -364,12 +473,18 @@ def render_markdown(markdown_text: str) -> str:
             index += 1
             continue
 
-        if stripped.startswith("|") and index + 1 < len(lines) and is_table_separator(lines[index + 1]):
-            headers = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if is_table_start(lines, index):
+            headers = split_table_row(stripped)
+            column_count = len(headers)
             index += 2
             rows: list[list[str]] = []
-            while index < len(lines) and lines[index].strip().startswith("|"):
-                rows.append([cell.strip() for cell in lines[index].strip().strip("|").split("|")])
+            while index < len(lines):
+                row_line = lines[index].strip()
+                if not row_line or "|" not in row_line or match_heading(row_line):
+                    break
+                cells = split_table_row(row_line)
+                cells = cells[:column_count] + [""] * max(0, column_count - len(cells))
+                rows.append(cells)
                 index += 1
             table = ['<div class="table-scroll"><table>', "<thead><tr>"]
             table.extend(f"<th>{inline_markdown(cell)}</th>" for cell in headers)
@@ -413,7 +528,9 @@ def render_markdown(markdown_text: str) -> str:
             if not candidate:
                 break
             if (
-                candidate.startswith(("#", "```", ">", "|", "<"))
+                match_heading(candidate)
+                or candidate.startswith(("```", ">", "<"))
+                or is_table_start(lines, index)
                 or re.match(r"^[-*+]\s+", candidate)
                 or re.match(r"^\d+[.)]\s+", candidate)
             ):
