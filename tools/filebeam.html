@@ -4363,7 +4363,18 @@ pre {
 <h3 id="手机端需要安装-App-吗">手机端需要安装 App 吗？</h3>
 <p>不需要。同一 Wi-Fi 下用手机浏览器扫电脑端二维码即可连接，文件只在局域网内传输，不经过公网，也不需要登录账号。</p>
 <h3 id="免费版和-Pro-版有什么区别">免费版和 Pro 版有什么区别？</h3>
-<p>免费基础版单文件上限 20MB（GitHub 开源 Lite 版为 10MB），可直接使用；Pro 版 19.9 元一次买断，解除单文件大小限制，并提供电脑端共享库安全锁、文件夹 ZIP 打包与一键批量接收等能力。</p></div>
+<p>免费基础版单文件上限 20MB（GitHub 开源 Lite 版为 10MB），可直接使用；Pro 版 19.9 元一次买断，解除单文件大小限制，并提供电脑端共享库安全锁、文件夹 ZIP 打包与一键批量接收等能力。</p>
+<h3 id="常见问题手机扫码后网页一直转圈-提示“连接超时”怎么办">常见问题：手机扫码后网页一直转圈 / 提示“连接超时”怎么办？</h3>
+<p>如果在同一 Wi-Fi 环境下，使用手机（iPhone 或安卓）扫码无法打开 FileBeam 传输页面，请按以下顺序快速排查：</p>
+<h4 id="1-检查电脑网络属性是否为「专用网络」（最常见原因）">1. 检查电脑网络属性是否为「专用网络」（最常见原因）</h4>
+<p>Windows 系统在重启、切换热点或重连 Wi-Fi 后，有时会自动将当前家庭/办公网络识别为 <strong>「公用网络」</strong>。在此模式下，Windows 防火墙会默认拦截所有局域网设备对电脑的访问请求，导致手机端连接超时。</p>
+<ul><li><strong>解决步骤（Windows 10 / 11）：</strong></li></ul>
+<ol><li>打开电脑 <strong>设置</strong> → <strong>网络和 Internet</strong> → 点击当前连接网络下方的 <strong>属性</strong>。</li><li>找到 <strong>网络配置文件类型</strong>。</li><li>如果当前选中了 <strong>公用（Public）</strong>，请将其切换为 <strong>专用（Private）</strong>。</li><li>切换完成后，无需重启软件，直接用手机重新扫码即可正常访问。</li></ol>
+<blockquote><p><strong>小技巧：</strong> 如果手头有另一台手机，也可以顺手扫一下同一个二维码。如果多台手机均提示超时，基本可以 100% 确定是电脑端网络配置或防火墙拦截，无需在手机端反复折腾设置。</p></blockquote>
+<h4 id="2-确认手机与电脑处于同一局域网网段">2. 确认手机与电脑处于同一局域网网段</h4>
+<ul><li>在电脑按 <code>Win + R</code> 输入 <code>cmd</code>，执行 <code>ipconfig</code> 查看 <strong>IPv4 地址</strong>（例如 <code>192.168.1.102</code>）。</li><li>检查手机当前 Wi-Fi 的 IP 地址，确保两者<strong>前三段完全一致</strong>（例如同为 <code>192.168.1.x</code>）。</li><li>确认手机未误连到“访客 Wi-Fi”或路由器的隔离频段。</li></ul>
+<h4 id="3-排查手机端本地网络权限与代理干扰">3. 排查手机端本地网络权限与代理干扰</h4>
+<ul><li><strong>iOS (iPhone)：</strong> 若使用第三方浏览器（如 Firefox、Edge 等），请在系统弹窗询问时点击 <strong>“允许访问本地网络”</strong>；或前往 <strong>设置 → 隐私与安全性 → 本地网络</strong> 确认已开启授权。</li><li><strong>代理/VPN 工具：</strong> 若手机当前开启了全局代理或 VPN，请先临时断开连接后再扫码测试局域网访问。</li></ul></div>
   </section>
 
 <section class="section" aria-labelledby="related-posts-title">
