@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 为文匠 Markdown_Office设计了一款仿 AI 深色模板
+
+- 发布日期：2026-12-20
+- 栏目：跨设备效率
+- 标签：文匠 Markdown_Office、Markdown转Word、深色模式Word模板、AI办公技巧
+- 摘要："分享如何为 Windows 本地离线 Markdown 转 Word 工具「文匠 Markdown_Office」打造仿 AI 聊天界面的深色护眼 Word 模板（#1E1F20 深炭灰底 + #E3E3E3 柔白字），并附上 v1.61 版两种模板替换方法与 Pandoc 背景色丢弃的临时解决方案。"
+- 直达链接：https://wojingfang.cn/posts/dark-mode-ai-style-word-template-wenjiang
+
 ### 2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）
 
 - 发布日期：2026-12-16
