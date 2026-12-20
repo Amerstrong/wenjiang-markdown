@@ -103,14 +103,6 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 - 摘要：文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。
 - 直达链接：https://wojingfang.cn/posts/wenjiang-v1-62-final-release
 
-### 文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器
-
-- 发布日期：2026-12-20
-- 栏目：版本更新
-- 标签：文匠 Markdown_Office, Markdown 转 Word, 深色护眼模板, 非标准文本分段, AI 排版转 Word, 本地离线工具
-- 摘要：文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与当前可用状态，其中版本接口为客户端就绪、服务端待上线。
-- 直达链接：https://wojingfang.cn/posts/wenjiang-v1-62-release-notes
-
 ### 2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）
 
 - 发布日期：2026-12-16
