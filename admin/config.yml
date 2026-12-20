@@ -81,7 +81,5 @@ collections:
       - label: "正文"
         name: "body"
         widget: "markdown"
-        # 仅保留 Markdown 原文编辑模式：Decap CMS 的富文本模式会把 ####、__加粗__、
-        # 表格等原始 Markdown 标记序列化成纯文本或转义字符，导致前台渲染异常
-        modes: [raw]
+        modes: [rich_text, raw]
         hint: "支持 # 到 ###### 多级标题、**加粗** / __加粗__、表格与代码块"
