@@ -4562,6 +4562,16 @@ pre {
   </div>
 </article>
 <article class="post-card">
+  <div class="tag-row"><span class="tag">版本更新</span><span class="tag">文匠 Markdown_Office</span><span class="tag">Nuitka 打包</span></div>
+  <time datetime="2026-12-21">2026-12-21</time>
+  <h3><a href="/posts/wenjiang-v1-62-build-fix">文匠 v1.62 打包修复实录：No module named &#x27;docx&#x27; 与白底模板失效的根因与修复</a></h3>
+  <p>文匠 v1.62 打包后暴露的两个问题：转换报 No module named &#x27;docx&#x27; 导致深色模板后处理中断；界面选「标准办公（白底）」仍输出深色背景。本文给出根因排查、具体修复（dev 环境补装 python-docx 1.2.0 与 lxml 6.2.1、导入提到模块顶部、get_template_path 区分内置模板与 config.txt）、重新打包耗时与线上分发收尾，并附参数速查表。</p>
+  <div class="post-footer">
+    <span>版本更新</span>
+    <a href="/posts/wenjiang-v1-62-build-fix">阅读全文 →</a>
+  </div>
+</article>
+<article class="post-card">
   <div class="tag-row"><span class="tag">版本更新</span><span class="tag">文匠 Markdown_Office</span><span class="tag">Markdown 转 Word</span></div>
   <time datetime="2026-12-20">2026-12-20</time>
   <h3><a href="/posts/wenjiang-v1-62-final-release">文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器</a></h3>
