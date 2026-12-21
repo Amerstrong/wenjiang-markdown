@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 文匠 v1.62 打包修复实录：No module named 'docx' 与白底模板失效的根因与修复
+
+- 发布日期：2026-12-21
+- 栏目：版本更新
+- 标签：文匠 Markdown_Office, Nuitka 打包, python-docx, 深色模板, Markdown 转 Word, 本地离线工具
+- 摘要：文匠 v1.62 打包后暴露的两个问题：转换报 No module named 'docx' 导致深色模板后处理中断；界面选「标准办公（白底）」仍输出深色背景。本文给出根因排查、具体修复（dev 环境补装 python-docx 1.2.0 与 lxml 6.2.1、导入提到模块顶部、get_template_path 区分内置模板与 config.txt）、重新打包耗时与线上分发收尾，并附参数速查表。
+- 直达链接：https://wojingfang.cn/posts/wenjiang-v1-62-build-fix
+
 ### 为文匠 Markdown_Office设计了一款仿 AI 深色模板
 
 - 发布日期：2026-12-20

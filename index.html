@@ -4007,7 +4007,15 @@ pre {
       <div><span class="section-kicker">FIELD NOTES</span><h2 id="posts-title">技术专栏 · 实战踩坑记录</h2></div>
       <a class="button outline small" href="/posts/">查看全部文章</a>
     </div>
-    <div class="post-list"><a class="post-row" href="/posts/dark-mode-ai-style-word-template-wenjiang">
+    <div class="post-list"><a class="post-row" href="/posts/wenjiang-v1-62-build-fix">
+  <time class="post-row-date" datetime="2026-12-21">2026-12-21</time>
+  <span class="post-row-main">
+    <strong>文匠 v1.62 打包修复实录：No module named &#x27;docx&#x27; 与白底模板失效的根因与修复</strong>
+    <em>文匠 v1.62 打包后暴露的两个问题：转换报 No module named &#x27;docx&#x27; 导致深色模板后处理中断；界面选「标准办公（白底）」仍输出深色背景。本文给出根因排查、具体修复（dev 环境补装 python-docx 1.2.0 与 lxml 6.2.1、导入提到模块顶部、get_template_path 区分内置模板与 config.txt）、重新打包耗时与线上分发收尾，并附参数速查表。</em>
+  </span>
+  <span class="post-row-tag">版本更新</span>
+  <span class="post-row-arrow" aria-hidden="true">→</span>
+</a><a class="post-row" href="/posts/dark-mode-ai-style-word-template-wenjiang">
   <time class="post-row-date" datetime="2026-12-20">2026-12-20</time>
   <span class="post-row-main">
     <strong>为文匠 Markdown_Office设计了一款仿 AI 深色模板</strong>
@@ -4022,14 +4030,6 @@ pre {
     <em>文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。</em>
   </span>
   <span class="post-row-tag">版本更新</span>
-  <span class="post-row-arrow" aria-hidden="true">→</span>
-</a><a class="post-row" href="/posts/md2word-vs-wenjiang-markdown-review">
-  <time class="post-row-date" datetime="2026-12-16">2026-12-16</time>
-  <span class="post-row-main">
-    <strong>2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）</strong>
-    <em>深度对比 GitHub 开源项目 MD2Word 与 Windows 本地离线工具文匠 Markdown（wojingfang.cn），从环境部署门槛、本地隐私安全、公文与学术排版能力等维度剖析差异，为开发者与职场办公人群提供清晰选型指南。</em>
-  </span>
-  <span class="post-row-tag">技术随笔</span>
   <span class="post-row-arrow" aria-hidden="true">→</span>
 </a></div>
   </section>
