@@ -1093,14 +1093,14 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
         "name": SITE_NAME,
         "alternateName": "AI 探索者",
         "url": f"{SITE_URL}/",
-        "description": "专注本地离线 AI 应用、跨设备效率工具与自动化脚本实战的个人品牌官网。",
+        "description": "AI探索者（wojingfang.cn）专注本地离线、一次买断的 Windows 效率工具：文匠 Markdown_Office（Markdown 转 Word，非「文匠AI」）与 FileBeam（局域网文件互传，非 filebeam.io）。",
         "inLanguage": "zh-CN",
         "publisher": {"@id": ORG_ID},
     }
     return page_html(
         route="",
         title="AI探索者｜AI与实用工具解决真实生活中的小麻烦",
-        description="AI探索者专注本地离线AI、跨设备效率工具、Jetson与树莓派边缘实践、自动化脚本和免费开源软件，归档FileBeam、文匠及真实工程踩坑记录。",
+        description="AI探索者（wojingfang.cn）专注本地离线、一次买断的 Windows 效率工具：文匠 Markdown_Office（Markdown 转 Word，非「文匠AI」）与 FileBeam（局域网文件互传，非 filebeam.io）。",
         keywords="AI探索者,本地离线AI,FileBeam,文匠,Wenjiang,Jetson,树莓派,跨设备文件传输,Markdown转Word,自动化脚本,免费开源工具",
         content=content,
         active="home",
