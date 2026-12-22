@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃
+
+- 发布日期：2026-12-22
+- 栏目：技术随笔
+- 标签：专业测评，文匠 Markdown 转 Word，效率工具
+- 摘要：实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃。把 ChatGPT / DeepSeek / Claude 的回答粘进 Word，格式全乱、手动重排半小时——怎样解决这个痛点
+- 直达链接：https://wojingfang.cn/posts/markdown-word-1-5
+
 ### 实测反转：Markdown 转 Word 技能 vs 本地桌面工具，谁才是日常 AI 排版的真最优解？
 
 - 发布日期：2026-12-22
