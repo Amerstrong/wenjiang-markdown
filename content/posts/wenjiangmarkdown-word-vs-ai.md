@@ -4,6 +4,8 @@ slug: wenjiangmarkdown-word-vs-ai
 date: '2026-12-22'
 updated: '2026-12-22'
 status: published
+tags:
+- 效率工具
 category: 专业测评
 related_tool: wenjiang
 audience: 网站维护，网站开发，程序员
