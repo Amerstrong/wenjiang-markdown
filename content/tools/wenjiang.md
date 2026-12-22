@@ -115,9 +115,7 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 
 备用下载节点：
 
-- [百度网盘](https://pan.baidu.com/s/1Z3_p_ovXKT8gTfJTN2XMkA?pwd=3bwp)，提取码 `3bwp`
-- [夸克网盘](https://pan.quark.cn/s/1ce1ff8207ec)，提取码 `WHdt`
-- [蓝奏云](https://wwamg.lanzn.com/iilrb3pnoo1g)
+- [蓝奏云 (v1.62)](https://wwamg.lanzn.com/iOY9B4kep5rg)，密码 `2bw3`
 - [查看全部 GitHub Release](https://github.com/Amerstrong/wenjiang-markdown/releases)
 
 使用步骤：
