@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 实测反转：Markdown 转 Word 技能 vs 本地桌面工具，谁才是日常 AI 排版的真最优解？
+
+- 发布日期：2026-12-22
+- 栏目：专业测评
+- 标签：效率工具
+- 摘要：一、 测试说明与结论前置在日常使用 AI（ChatGPT、DeepSeek、Gemini 等）输出长文后，将 Markdown 稳妥地转为 Word 文档是高频刚需。近期我们对两款代表性工具进行了本机实测（Windows
+- 直达链接：https://wojingfang.cn/posts/wenjiangmarkdown-word-vs-ai
+
 ### 文匠 v1.62 打包修复实录：No module named 'docx' 与白底模板失效的根因与修复
 
 - 发布日期：2026-12-21
