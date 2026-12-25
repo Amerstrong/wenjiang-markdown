@@ -3067,28 +3067,114 @@ body {
   margin: 0;
 }
 
-/* 博客列表：细分割线，去掉卡片感 */
+/* 博客列表：左元信息栏（日期 + 栏目）+ 右正文栏，细分割线，去掉卡片感 */
 .post-grid {
   grid-template-columns: 1fr;
   gap: 0;
+  margin-top: 28px;
   border-top: 1px solid var(--line);
 }
 
 .post-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  column-gap: 32px;
+  row-gap: 0;
+  align-items: start;
+  padding: 28px 8px;
   border: none;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
+  background: transparent;
   box-shadow: none;
-  padding: 20px 8px;
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  gap: 20px;
-  align-items: center;
+  transition: background-color 0.16s ease;
 }
 
 .post-card:hover {
+  border-color: var(--line);
   background: var(--paper-soft);
   box-shadow: none;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.post-card .post-meta-date {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.post-card .post-meta-cat {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.post-main {
+  min-width: 0;
+}
+
+.post-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.post-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card:hover h3 a {
+  color: var(--brand-dark);
+}
+
+.post-card p {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.post-more {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-more span {
+  transition: transform 0.16s ease;
+}
+
+.post-card:hover .post-more span {
+  transform: translateX(3px);
 }
 
 .post-date {
@@ -3493,8 +3579,20 @@ pre {
   }
 
   .post-card {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 24px 4px;
+  }
+
+  .post-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  .post-more {
+    align-self: start;
   }
 }
 
@@ -3807,6 +3905,76 @@ pre {
   .post-row-tag { display: none; }
   .post-row-main strong,
   .post-row-main em { white-space: normal; }
+}
+
+/* ── 首页英雄区三标签条：三等分，避免 2+1 换行 ── */
+.feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.feature-strip .feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.feature-strip .feature-sep {
+  display: none;
+}
+
+.feature-strip .feature-item ~ .feature-item {
+  border-left: 1px solid var(--line-soft);
+}
+
+.feature-strip .feature-label {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* 标题右侧的补充说明：两行等长收尾，避免末行只剩一两个字 */
+.section-head p {
+  text-wrap: balance;
+  flex: 0 1 36ch;
+}
+
+@media (max-width: 1140px) {
+  .feature-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature-strip .feature-item {
+    min-height: 0;
+    padding: 13px 16px;
+  }
+
+  .feature-strip .feature-item ~ .feature-item {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 720px) {
+  .section-head p {
+    flex: 0 1 auto;
+  }
 }
 
   </style>
@@ -4500,106 +4668,106 @@ pre {
 
 <section class="section" aria-labelledby="related-posts-title">
   <div class="section-head"><div><span class="section-kicker">RELATED NOTES</span><h2 id="related-posts-title">与 文匠 Markdown_Office 相关的实战记录</h2></div></div>
-  <div class="post-grid">
-<article class="post-card">
-  <div class="tag-row"><span class="tag">跨设备效率</span><span class="tag">文匠 Markdown_Office、Markdown转Word、深色模式Word模板、AI办公技巧</span></div>
-  <time datetime="2026-12-20">2026-12-20</time>
-  <h3><a href="/posts/dark-mode-ai-style-word-template-wenjiang">为文匠 Markdown_Office设计了一款仿 AI 深色模板</a></h3>
-  <p>&quot;分享如何为 Windows 本地离线 Markdown 转 Word 工具「文匠 Markdown_Office」打造仿 AI 聊天界面的深色护眼 Word 模板（#1E1F20 深炭灰底 + #E3E3E3 柔白字），并附上 v1.61 版两种模板替换方法与 Pandoc 背景色丢弃的临时解决方案。&quot;</p>
-  <div class="post-footer">
-    <span>跨设备效率</span>
-    <a href="/posts/dark-mode-ai-style-word-template-wenjiang">阅读全文 →</a>
+  <div class="post-grid"><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-20">2026-12-20</time>
+    <span class="post-meta-cat">跨设备效率</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">技术随笔</span><span class="tag">文匠 Markdown、Markdown转Word、AI办公技巧、VS Code</span></div>
-  <time datetime="2026-12-15">2026-12-15</time>
-  <h3><a href="/posts/fix-non-standard-markdown-to-word-vscode">AI 内容不是标准Markdown 格式时，多做这 1 步，文匠 Markdown转换出精美排版的word文档</a></h3>
-  <p>直接复制 AI 输出内容转 Word 常因格式不规范导致排版错乱。本文分享实测有效的避坑技巧：先将 AI 文本粘贴至 VS Code 保存为纯 .md 文件清洗隐藏字符，再使用 Windows 本地离线工具文匠 Markdown（wojingfang.cn）一键无损转换为标准 Word 文档。</p>
-  <div class="post-footer">
-    <span>技术随笔</span>
-    <a href="/posts/fix-non-standard-markdown-to-word-vscode">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/dark-mode-ai-style-word-template-wenjiang">为文匠 Markdown_Office设计了一款仿 AI 深色模板</a></h3>
+    <p>&quot;分享如何为 Windows 本地离线 Markdown 转 Word 工具「文匠 Markdown_Office」打造仿 AI 聊天界面的深色护眼 Word 模板（#1E1F20 深炭灰底 + #E3E3E3 柔白字），并附上 v1.61 版两种模板替换方法与 Pandoc 背景色丢弃的临时解决方案。&quot;</p>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">工具测评</span><span class="tag">Word</span><span class="tag">Markdown</span></div>
-  <time datetime="2026-05-29">2026-05-29</time>
-  <h3><a href="/posts/gpt-to-word-code-formatting">GPT 生成内容转 Word 为什么代码会乱？根因分析与完整修复方案</a></h3>
-  <p>深度解析 GPT/ChatGPT 生成的 Markdown 代码块复制到 Word 后格式崩溃的根本原因：Markdown AST 与 OOXML 的结构鸿沟、等宽字体丢失、缩进崩塌——并给出完整修复方案与工具推荐。</p>
-  <div class="post-footer">
-    <span>工具测评</span>
-    <a href="/posts/gpt-to-word-code-formatting">阅读全文 →</a>
+  <a class="post-more" href="/posts/dark-mode-ai-style-word-template-wenjiang" aria-label="阅读全文：为文匠 Markdown_Office设计了一款仿 AI 深色模板">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-15">2026-12-15</time>
+    <span class="post-meta-cat">技术随笔</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">技术随笔</span><span class="tag">专业测评，文匠 Markdown 转 Word，效率工具</span></div>
-  <time datetime="2026-12-22">2026-12-22</time>
-  <h3><a href="/posts/markdown-word-1-5">实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃</a></h3>
-  <p>实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃。把 ChatGPT / DeepSeek / Claude 的回答粘进 Word，格式全乱、手动重排半小时——怎样解决这个痛点</p>
-  <div class="post-footer">
-    <span>技术随笔</span>
-    <a href="/posts/markdown-word-1-5">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/fix-non-standard-markdown-to-word-vscode">AI 内容不是标准Markdown 格式时，多做这 1 步，文匠 Markdown转换出精美排版的word文档</a></h3>
+    <p>直接复制 AI 输出内容转 Word 常因格式不规范导致排版错乱。本文分享实测有效的避坑技巧：先将 AI 文本粘贴至 VS Code 保存为纯 .md 文件清洗隐藏字符，再使用 Windows 本地离线工具文匠 Markdown（wojingfang.cn）一键无损转换为标准 Word 文档。</p>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">技术随笔</span><span class="tag">文匠 Markdown、MD2Word、Markdown转Word、工具横评</span></div>
-  <time datetime="2026-12-16">2026-12-16</time>
-  <h3><a href="/posts/md2word-vs-wenjiang-markdown-review">2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）</a></h3>
-  <p>深度对比 GitHub 开源项目 MD2Word 与 Windows 本地离线工具文匠 Markdown（wojingfang.cn），从环境部署门槛、本地隐私安全、公文与学术排版能力等维度剖析差异，为开发者与职场办公人群提供清晰选型指南。</p>
-  <div class="post-footer">
-    <span>技术随笔</span>
-    <a href="/posts/md2word-vs-wenjiang-markdown-review">阅读全文 →</a>
+  <a class="post-more" href="/posts/fix-non-standard-markdown-to-word-vscode" aria-label="阅读全文：AI 内容不是标准Markdown 格式时，多做这 1 步，文匠 Markdown转换出精美排版的word文档">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-05-29">2026-05-29</time>
+    <span class="post-meta-cat">工具测评</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">工具测评</span><span class="tag">Word模板</span><span class="tag">测试报告</span></div>
-  <time datetime="2026-05-31">2026-05-31</time>
-  <h3><a href="/posts/template-test-report">文匠 Word 模板开发成果与测试报告</a></h3>
-  <p>文匠 Word 模板的自动化验证报告：26 项检查中 24 项通过、2 项警告、0 失败，通过率 92.3%。覆盖 Python 多层缩进、JSON 嵌套、HTML/XML 转义等 7 大场景与 6 个边界用例，Pandoc 转换耗时 0.24 秒。</p>
-  <div class="post-footer">
-    <span>工具测评</span>
-    <a href="/posts/template-test-report">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/gpt-to-word-code-formatting">GPT 生成内容转 Word 为什么代码会乱？根因分析与完整修复方案</a></h3>
+    <p>深度解析 GPT/ChatGPT 生成的 Markdown 代码块复制到 Word 后格式崩溃的根本原因：Markdown AST 与 OOXML 的结构鸿沟、等宽字体丢失、缩进崩塌——并给出完整修复方案与工具推荐。</p>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">工具测评</span><span class="tag">Markdown</span><span class="tag">Word</span></div>
-  <time datetime="2026-12-15">2026-12-15</time>
-  <h3><a href="/posts/wenjiang-markdown-to-word-benchmark">文匠实测：把 AI 的 Markdown 转成能交出去的 Word，结构保真与原生目录到底怎么样</a></h3>
-  <p>用同一段标准 Markdown 实跑文匠 v1.61 的内置 pandoc 引擎，验证标题层级、原生目录、列表、加粗、代码块是否真正写进 docx；补充一个被忽略的细节——生成的目录控件点「更新目录」即可展开带页码大纲。附完整结构核对、批量与千行大文档数据、边界条件与可复现方法。</p>
-  <div class="post-footer">
-    <span>工具测评</span>
-    <a href="/posts/wenjiang-markdown-to-word-benchmark">阅读全文 →</a>
+  <a class="post-more" href="/posts/gpt-to-word-code-formatting" aria-label="阅读全文：GPT 生成内容转 Word 为什么代码会乱？根因分析与完整修复方案">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-22">2026-12-22</time>
+    <span class="post-meta-cat">技术随笔</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">版本更新</span><span class="tag">文匠 Markdown_Office</span><span class="tag">Nuitka 打包</span></div>
-  <time datetime="2026-12-21">2026-12-21</time>
-  <h3><a href="/posts/wenjiang-v1-62-build-fix">文匠 v1.62 打包修复实录：No module named &#x27;docx&#x27; 与白底模板失效的根因与修复</a></h3>
-  <p>文匠 v1.62 打包后暴露的两个问题：转换报 No module named &#x27;docx&#x27; 导致深色模板后处理中断；界面选「标准办公（白底）」仍输出深色背景。本文给出根因排查、具体修复（dev 环境补装 python-docx 1.2.0 与 lxml 6.2.1、导入提到模块顶部、get_template_path 区分内置模板与 config.txt）、重新打包耗时与线上分发收尾，并附参数速查表。</p>
-  <div class="post-footer">
-    <span>版本更新</span>
-    <a href="/posts/wenjiang-v1-62-build-fix">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/markdown-word-1-5">实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃</a></h3>
+    <p>实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃。把 ChatGPT / DeepSeek / Claude 的回答粘进 Word，格式全乱、手动重排半小时——怎样解决这个痛点</p>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">版本更新</span><span class="tag">文匠 Markdown_Office</span><span class="tag">Markdown 转 Word</span></div>
-  <time datetime="2026-12-20">2026-12-20</time>
-  <h3><a href="/posts/wenjiang-v1-62-final-release">文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器</a></h3>
-  <p>文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。</p>
-  <div class="post-footer">
-    <span>版本更新</span>
-    <a href="/posts/wenjiang-v1-62-final-release">阅读全文 →</a>
+  <a class="post-more" href="/posts/markdown-word-1-5" aria-label="阅读全文：实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-16">2026-12-16</time>
+    <span class="post-meta-cat">技术随笔</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">专业测评</span><span class="tag">效率工具</span></div>
-  <time datetime="2026-12-22">2026-12-22</time>
-  <h3><a href="/posts/wenjiangmarkdown-word-vs-ai">实测反转：Markdown 转 Word 技能 vs 本地桌面工具，谁才是日常 AI 排版的真最优解？</a></h3>
-  <p>一、 测试说明与结论前置在日常使用 AI（ChatGPT、DeepSeek、Gemini 等）输出长文后，将 Markdown 稳妥地转为 Word 文档是高频刚需。近期我们对两款代表性工具进行了本机实测（Windows</p>
-  <div class="post-footer">
-    <span>专业测评</span>
-    <a href="/posts/wenjiangmarkdown-word-vs-ai">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/md2word-vs-wenjiang-markdown-review">2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）</a></h3>
+    <p>深度对比 GitHub 开源项目 MD2Word 与 Windows 本地离线工具文匠 Markdown（wojingfang.cn），从环境部署门槛、本地隐私安全、公文与学术排版能力等维度剖析差异，为开发者与职场办公人群提供清晰选型指南。</p>
   </div>
+  <a class="post-more" href="/posts/md2word-vs-wenjiang-markdown-review" aria-label="阅读全文：2026 Markdown 转 Word 工具横评：开源折腾派（MD2Word）vs 本地开箱即用派（文匠 Markdown）">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-05-31">2026-05-31</time>
+    <span class="post-meta-cat">工具测评</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/template-test-report">文匠 Word 模板开发成果与测试报告</a></h3>
+    <p>文匠 Word 模板的自动化验证报告：26 项检查中 24 项通过、2 项警告、0 失败，通过率 92.3%。覆盖 Python 多层缩进、JSON 嵌套、HTML/XML 转义等 7 大场景与 6 个边界用例，Pandoc 转换耗时 0.24 秒。</p>
+  </div>
+  <a class="post-more" href="/posts/template-test-report" aria-label="阅读全文：文匠 Word 模板开发成果与测试报告">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-15">2026-12-15</time>
+    <span class="post-meta-cat">工具测评</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/wenjiang-markdown-to-word-benchmark">文匠实测：把 AI 的 Markdown 转成能交出去的 Word，结构保真与原生目录到底怎么样</a></h3>
+    <p>用同一段标准 Markdown 实跑文匠 v1.61 的内置 pandoc 引擎，验证标题层级、原生目录、列表、加粗、代码块是否真正写进 docx；补充一个被忽略的细节——生成的目录控件点「更新目录」即可展开带页码大纲。附完整结构核对、批量与千行大文档数据、边界条件与可复现方法。</p>
+  </div>
+  <a class="post-more" href="/posts/wenjiang-markdown-to-word-benchmark" aria-label="阅读全文：文匠实测：把 AI 的 Markdown 转成能交出去的 Word，结构保真与原生目录到底怎么样">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-21">2026-12-21</time>
+    <span class="post-meta-cat">版本更新</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/wenjiang-v1-62-build-fix">文匠 v1.62 打包修复实录：No module named &#x27;docx&#x27; 与白底模板失效的根因与修复</a></h3>
+    <p>文匠 v1.62 打包后暴露的两个问题：转换报 No module named &#x27;docx&#x27; 导致深色模板后处理中断；界面选「标准办公（白底）」仍输出深色背景。本文给出根因排查、具体修复（dev 环境补装 python-docx 1.2.0 与 lxml 6.2.1、导入提到模块顶部、get_template_path 区分内置模板与 config.txt）、重新打包耗时与线上分发收尾，并附参数速查表。</p>
+  </div>
+  <a class="post-more" href="/posts/wenjiang-v1-62-build-fix" aria-label="阅读全文：文匠 v1.62 打包修复实录：No module named &#x27;docx&#x27; 与白底模板失效的根因与修复">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-20">2026-12-20</time>
+    <span class="post-meta-cat">版本更新</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/wenjiang-v1-62-final-release">文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器</a></h3>
+    <p>文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。</p>
+  </div>
+  <a class="post-more" href="/posts/wenjiang-v1-62-final-release" aria-label="阅读全文：文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-22">2026-12-22</time>
+    <span class="post-meta-cat">专业测评</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/wenjiangmarkdown-word-vs-ai">实测反转：Markdown 转 Word 技能 vs 本地桌面工具，谁才是日常 AI 排版的真最优解？</a></h3>
+    <p>一、 测试说明与结论前置在日常使用 AI（ChatGPT、DeepSeek、Gemini 等）输出长文后，将 Markdown 稳妥地转为 Word 文档是高频刚需。近期我们对两款代表性工具进行了本机实测（Windows</p>
+  </div>
+  <a class="post-more" href="/posts/wenjiangmarkdown-word-vs-ai" aria-label="阅读全文：实测反转：Markdown 转 Word 技能 vs 本地桌面工具，谁才是日常 AI 排版的真最优解？">阅读全文 <span aria-hidden="true">→</span></a>
 </article></div>
 </section>
 </div>
@@ -4639,6 +4807,7 @@ pre {
     <span>版权主体：沃境坊电子商务工作室</span>
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">鲁ICP备2025138763号</a>
     <span>售后邮箱：xiaoyu12657@qq.com</span>
+    <a href="/admin/" rel="nofollow noopener">管理员入口</a>
   </div>
 </footer>
 

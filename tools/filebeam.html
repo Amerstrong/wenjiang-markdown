@@ -3067,28 +3067,114 @@ body {
   margin: 0;
 }
 
-/* 博客列表：细分割线，去掉卡片感 */
+/* 博客列表：左元信息栏（日期 + 栏目）+ 右正文栏，细分割线，去掉卡片感 */
 .post-grid {
   grid-template-columns: 1fr;
   gap: 0;
+  margin-top: 28px;
   border-top: 1px solid var(--line);
 }
 
 .post-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  column-gap: 32px;
+  row-gap: 0;
+  align-items: start;
+  padding: 28px 8px;
   border: none;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
+  background: transparent;
   box-shadow: none;
-  padding: 20px 8px;
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  gap: 20px;
-  align-items: center;
+  transition: background-color 0.16s ease;
 }
 
 .post-card:hover {
+  border-color: var(--line);
   background: var(--paper-soft);
   box-shadow: none;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.post-card .post-meta-date {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.post-card .post-meta-cat {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.post-main {
+  min-width: 0;
+}
+
+.post-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.post-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card:hover h3 a {
+  color: var(--brand-dark);
+}
+
+.post-card p {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.post-more {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-more span {
+  transition: transform 0.16s ease;
+}
+
+.post-card:hover .post-more span {
+  transform: translateX(3px);
 }
 
 .post-date {
@@ -3493,8 +3579,20 @@ pre {
   }
 
   .post-card {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 24px 4px;
+  }
+
+  .post-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  .post-more {
+    align-self: start;
   }
 }
 
@@ -3807,6 +3905,76 @@ pre {
   .post-row-tag { display: none; }
   .post-row-main strong,
   .post-row-main em { white-space: normal; }
+}
+
+/* ── 首页英雄区三标签条：三等分，避免 2+1 换行 ── */
+.feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.feature-strip .feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.feature-strip .feature-sep {
+  display: none;
+}
+
+.feature-strip .feature-item ~ .feature-item {
+  border-left: 1px solid var(--line-soft);
+}
+
+.feature-strip .feature-label {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* 标题右侧的补充说明：两行等长收尾，避免末行只剩一两个字 */
+.section-head p {
+  text-wrap: balance;
+  flex: 0 1 36ch;
+}
+
+@media (max-width: 1140px) {
+  .feature-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature-strip .feature-item {
+    min-height: 0;
+    padding: 13px 16px;
+  }
+
+  .feature-strip .feature-item ~ .feature-item {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 720px) {
+  .section-head p {
+    flex: 0 1 auto;
+  }
 }
 
   </style>
@@ -4379,46 +4547,46 @@ pre {
 
 <section class="section" aria-labelledby="related-posts-title">
   <div class="section-head"><div><span class="section-kicker">RELATED NOTES</span><h2 id="related-posts-title">与 FileBeam 相关的实战记录</h2></div></div>
-  <div class="post-grid">
-<article class="post-card">
-  <div class="tag-row"><span class="tag">工程自动化</span><span class="tag">Python</span><span class="tag">PyInstaller</span></div>
-  <time datetime="2026-11-21">2026-11-21</time>
-  <h3><a href="/posts/filebeam-python-release-pipeline">从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战</a></h3>
-  <p>以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。</p>
-  <div class="post-footer">
-    <span>工程自动化</span>
-    <a href="/posts/filebeam-python-release-pipeline">阅读全文 →</a>
+  <div class="post-grid"><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-11-21">2026-11-21</time>
+    <span class="post-meta-cat">工程自动化</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">技术随笔</span><span class="tag">GitHub</span><span class="tag">2FA</span></div>
-  <time datetime="2026-11-28">2026-11-28</time>
-  <h3><a href="/posts/github-2fa-account-recovery-guide">GitHub 忘记密码且触发 2FA 拦截怎么办？账号找回实战与避坑指南</a></h3>
-  <p>GitHub 忘记密码且触发 2FA 拦截怎么办？复盘账号找回实战与避坑指南。</p>
-  <div class="post-footer">
-    <span>技术随笔</span>
-    <a href="/posts/github-2fa-account-recovery-guide">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/filebeam-python-release-pipeline">从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战</a></h3>
+    <p>以 FileBeam Lite 为例，完整拆解 Python Web 工具如何从读取 README、识别工程、打包 EXE、执行启动与上传测试，到生成校验文件并发布 GitHub Release。</p>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">跨设备效率</span><span class="tag">断点续传 分片上传 局域网传输 大文件传输 FileBeam</span></div>
-  <time datetime="2026-12-13">2026-12-13</time>
-  <h3><a href="/posts/lan-file-transfer-chunked-resume">传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战</a></h3>
-  <p>手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。</p>
-  <div class="post-footer">
-    <span>跨设备效率</span>
-    <a href="/posts/lan-file-transfer-chunked-resume">阅读全文 →</a>
+  <a class="post-more" href="/posts/filebeam-python-release-pipeline" aria-label="阅读全文：从 FileBeam Lite 到可复现发布：Python 工具打包、测试与 GitHub Release 实战">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-11-28">2026-11-28</time>
+    <span class="post-meta-cat">技术随笔</span>
   </div>
-</article>
-<article class="post-card">
-  <div class="tag-row"><span class="tag">技术随笔</span><span class="tag">Cloudflare Pages 构建失败</span><span class="tag">GitHub Actions 报错</span></div>
-  <time datetime="2026-11-28">2026-11-28</time>
-  <h3><a href="/posts/static-site-github-cms-publishing-pitfalls">静态网站 + GitHub CMS 发布文章避坑指南：5 个导致前台不显示的原因</a></h3>
-  <p>网站后台发布文章同步到github构建时出错无法显示在网站前台如何处理</p>
-  <div class="post-footer">
-    <span>技术随笔</span>
-    <a href="/posts/static-site-github-cms-publishing-pitfalls">阅读全文 →</a>
+  <div class="post-main">
+    <h3><a href="/posts/github-2fa-account-recovery-guide">GitHub 忘记密码且触发 2FA 拦截怎么办？账号找回实战与避坑指南</a></h3>
+    <p>GitHub 忘记密码且触发 2FA 拦截怎么办？复盘账号找回实战与避坑指南。</p>
   </div>
+  <a class="post-more" href="/posts/github-2fa-account-recovery-guide" aria-label="阅读全文：GitHub 忘记密码且触发 2FA 拦截怎么办？账号找回实战与避坑指南">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-12-13">2026-12-13</time>
+    <span class="post-meta-cat">跨设备效率</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/lan-file-transfer-chunked-resume">传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战</a></h3>
+    <p>手机传大文件到一半锁屏、切后台或网络抖动，如何接着传？拆解 512KB 分片、session_id 会话恢复、屏幕常亮锁与指数退避重试的实现，让传输不再从头再来。</p>
+  </div>
+  <a class="post-more" href="/posts/lan-file-transfer-chunked-resume" aria-label="阅读全文：传到一半锁屏就前功尽弃？局域网大文件传输的分片续传实战">阅读全文 <span aria-hidden="true">→</span></a>
+</article><article class="post-card">
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="2026-11-28">2026-11-28</time>
+    <span class="post-meta-cat">技术随笔</span>
+  </div>
+  <div class="post-main">
+    <h3><a href="/posts/static-site-github-cms-publishing-pitfalls">静态网站 + GitHub CMS 发布文章避坑指南：5 个导致前台不显示的原因</a></h3>
+    <p>网站后台发布文章同步到github构建时出错无法显示在网站前台如何处理</p>
+  </div>
+  <a class="post-more" href="/posts/static-site-github-cms-publishing-pitfalls" aria-label="阅读全文：静态网站 + GitHub CMS 发布文章避坑指南：5 个导致前台不显示的原因">阅读全文 <span aria-hidden="true">→</span></a>
 </article></div>
 </section>
 </div>
@@ -4458,6 +4626,7 @@ pre {
     <span>版权主体：沃境坊电子商务工作室</span>
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">鲁ICP备2025138763号</a>
     <span>售后邮箱：xiaoyu12657@qq.com</span>
+    <a href="/admin/" rel="nofollow noopener">管理员入口</a>
   </div>
 </footer>
 

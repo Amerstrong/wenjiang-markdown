@@ -727,6 +727,7 @@ def footer_html() -> str:
     <span>版权主体：{LEGAL_NAME}</span>
     <a href="{ICP_URL}" target="_blank" rel="nofollow noopener">{ICP_BEIAN}</a>
     <span>售后邮箱：{CONTACT_EMAIL}</span>
+    <a href="/admin/" rel="nofollow noopener">管理员入口</a>
   </div>
 </footer>
 """
@@ -883,18 +884,22 @@ def post_row(post: Document) -> str:
 
 
 def post_card(post: Document) -> str:
-    tags = [text_value(post.meta, "category", "技术"), *text_list(post.meta, "tags")[:2]]
+    """列表卡片：左元信息栏（日期 + 栏目）+ 右正文栏（标题 + 摘要），最右为阅读入口。"""
+    category = text_value(post.meta, "category", "技术专栏")
+    date = post_date(post)
+    slug = post.slug
     return f"""
 <article class="post-card">
-  <div class="tag-row">{''.join(tag_html(item) for item in tags if item)}</div>
-  <time datetime="{html.escape(post_date(post))}">{html.escape(post_date(post))}</time>
-  <h3><a href="/posts/{post.slug}">{html.escape(post.title)}</a></h3>
-  <p>{html.escape(text_value(post.meta, "summary"))}</p>
-  <div class="post-footer">
-    <span>{html.escape(text_value(post.meta, "category", "技术专栏"))}</span>
-    <a href="/posts/{post.slug}">阅读全文 →</a>
+  <div class="post-meta">
+    <time class="post-meta-date" datetime="{html.escape(date)}">{html.escape(date)}</time>
+    <span class="post-meta-cat">{html.escape(category)}</span>
   </div>
-</article>"""
+  <div class="post-main">
+    <h3><a href="/posts/{slug}">{html.escape(post.title)}</a></h3>
+    <p>{html.escape(text_value(post.meta, "summary"))}</p>
+  </div>
+  <a class="post-more" href="/posts/{slug}" aria-label="阅读全文：{html.escape(post.title)}">阅读全文 <span aria-hidden="true">→</span></a>
+</article>""".strip()
 
 
 def build_home(tools: list[Document], posts: list[Document]) -> str:
@@ -1498,7 +1503,6 @@ def build_posts_index(posts: list[Document]) -> str:
     <span class="section-kicker">FIELD NOTES</span>
     <h1>技术专栏：把踩过的坑写成下一次的捷径</h1>
     <p>记录本地 AI、跨设备工具、边缘硬件、软件打包与发布的真实工程过程。文章优先给出可复现步骤、取舍原因和失败边界。</p>
-    <a class="button outline small" href="/admin/" rel="nofollow">管理员发布入口 →</a>
   </header>
   <section class="section" aria-label="全部技术文章">
     <div class="post-grid">{cards}</div>

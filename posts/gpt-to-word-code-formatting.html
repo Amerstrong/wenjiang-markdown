@@ -3067,28 +3067,114 @@ body {
   margin: 0;
 }
 
-/* 博客列表：细分割线，去掉卡片感 */
+/* 博客列表：左元信息栏（日期 + 栏目）+ 右正文栏，细分割线，去掉卡片感 */
 .post-grid {
   grid-template-columns: 1fr;
   gap: 0;
+  margin-top: 28px;
   border-top: 1px solid var(--line);
 }
 
 .post-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) auto;
+  column-gap: 32px;
+  row-gap: 0;
+  align-items: start;
+  padding: 28px 8px;
   border: none;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
+  background: transparent;
   box-shadow: none;
-  padding: 20px 8px;
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  gap: 20px;
-  align-items: center;
+  transition: background-color 0.16s ease;
 }
 
 .post-card:hover {
+  border-color: var(--line);
   background: var(--paper-soft);
   box-shadow: none;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.post-card .post-meta-date {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.post-card .post-meta-cat {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.post-main {
+  min-width: 0;
+}
+
+.post-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.post-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card:hover h3 a {
+  color: var(--brand-dark);
+}
+
+.post-card p {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.post-more {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--brand);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-more span {
+  transition: transform 0.16s ease;
+}
+
+.post-card:hover .post-more span {
+  transform: translateX(3px);
 }
 
 .post-date {
@@ -3493,8 +3579,20 @@ pre {
   }
 
   .post-card {
-    grid-template-columns: 1fr;
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 24px 4px;
+  }
+
+  .post-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding-top: 0;
+  }
+
+  .post-more {
+    align-self: start;
   }
 }
 
@@ -3809,6 +3907,76 @@ pre {
   .post-row-main em { white-space: normal; }
 }
 
+/* ── 首页英雄区三标签条：三等分，避免 2+1 换行 ── */
+.feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.feature-strip .feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.feature-strip .feature-sep {
+  display: none;
+}
+
+.feature-strip .feature-item ~ .feature-item {
+  border-left: 1px solid var(--line-soft);
+}
+
+.feature-strip .feature-label {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* 标题右侧的补充说明：两行等长收尾，避免末行只剩一两个字 */
+.section-head p {
+  text-wrap: balance;
+  flex: 0 1 36ch;
+}
+
+@media (max-width: 1140px) {
+  .feature-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature-strip .feature-item {
+    min-height: 0;
+    padding: 13px 16px;
+  }
+
+  .feature-strip .feature-item ~ .feature-item {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 720px) {
+  .section-head p {
+    flex: 0 1 auto;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -3973,6 +4141,7 @@ print(&quot;hello&quot;)   # IndentationError</code></pre>
     <span>版权主体：沃境坊电子商务工作室</span>
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">鲁ICP备2025138763号</a>
     <span>售后邮箱：xiaoyu12657@qq.com</span>
+    <a href="/admin/" rel="nofollow noopener">管理员入口</a>
   </div>
 </footer>
 
