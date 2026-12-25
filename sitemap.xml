@@ -61,6 +61,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://wojingfang.cn/posts/indie-dev-ai-agent-cost-guide-2026</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://wojingfang.cn/posts/lan-file-transfer-chunked-resume</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
