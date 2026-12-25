@@ -92,7 +92,7 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 - 发布日期：2026-12-25
 - 栏目：技术随笔
 - 标签：个人开发者, 独立网站
-- 摘要：针对个人独立站和轻量工具，拆解 2027 年主流大模型 API 价格、Cloudflare 边缘部署成本与 8 条降本工程清单。教你用 0 元验证需求，每月 ¥50–200 支撑稳定生产。
+- 摘要：针对个人独立站和轻量工具，拆解 2026 年主流大模型 API 价格、Cloudflare 边缘部署成本与 8 条降本工程清单。教你用 0 元验证需求，每月 ¥50–200 支撑稳定生产。
 - 直达链接：https://wojingfang.cn/posts/indie-dev-ai-agent-cost-guide-2026
 
 ### 实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃
