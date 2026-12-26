@@ -95,6 +95,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 - 摘要：苹果手机无法通过蓝牙直接传照片给华为或安卓手机？实测利用 FileBeam 局域网中转方案，无需在手机端安装任何 App，iPhone 扫码上传后，华为/安卓浏览器扫码即可原图无损下载，电脑端零二次操作，且支持一键关闭共享开关保护隐私。
 - 直达链接：https://wojingfang.cn/posts/iphone-to-huawei-android-transfer-filebeam
 
+### 实测：两款 WorkBuddy Markdown 转 Word 技能，一份打不开、一份正常
+
+- 发布日期：2026-12-26
+- 栏目：工具测评
+- 标签：Markdown, Word, buddy, skill, 测评, skil测评
+- 摘要：技能市场里同时摆着两款 Markdown 转 Word 技能「Markdown 转 Word · 零依赖离线版」（ID skill2122207133978927104，v1.0.1）：交付结果word打不开。「文匠 Markdown 转 Word（1秒深色免Java）」v1.0.2：免装 Java/JDK，- 文匠产物 测评样本_文匠深色版.docx（14,436 B）→ 正常打开
+- 直达链接：https://wojingfang.cn/posts/mdwordvswenjaingmarkdown
+
 ### 个人开发者独立小网站接入 AI 智能体：预估2027 年方案与降本指南
 
 - 发布日期：2026-12-25
