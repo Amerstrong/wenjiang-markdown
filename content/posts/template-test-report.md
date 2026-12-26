@@ -1,6 +1,6 @@
 ---
 title: 文匠 Word 模板开发成果与测试报告
-seo_title: 文匠模板极限测试：26 项检查 24 通过｜AI探索者
+seo_title: 文匠模板极限测试：26 项检查 24 通过｜AI实践者
 slug: template-test-report
 date: 2026-05-31
 updated: 2026-12-15
@@ -143,4 +143,4 @@ python test_template.py
 templates/office_basic.docx
 ```
 
-报告由AI探索者测试编制 · 2026-05-31
+报告由AI实践者测试编制 · 2026-05-31

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AI Explorer Laboratory static site using only the Python stdlib."""
+"""Build the AI Practitioner Laboratory static site using only the Python stdlib."""
 
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ CONTENT_DIR = ROOT / "content"
 TOOLS_DIR = CONTENT_DIR / "tools"
 POSTS_DIR = CONTENT_DIR / "posts"
 SITE_URL = "https://wojingfang.cn"
-SITE_NAME = "AI探索者"
-SITE_AUTHOR = "AI探索者"
+SITE_NAME = "AI实践者"
+SITE_AUTHOR = "AI实践者"
 CONTACT_EMAIL = "xiaoyu12657@qq.com"
 ICP_BEIAN = "鲁ICP备2025138763号"
 ICP_URL = "https://beian.miit.gov.cn/"
@@ -65,7 +65,7 @@ FAQ_BY_SLUG: dict[str, list[tuple[str, str]]] = {
     "filebeam": [
         (
             "FileBeam 和 filebeam.io、GitHub 上的同名项目是同一个吗？",
-            "不是。本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。",
+            "不是。本页的 FileBeam 是 AI实践者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。",
         ),
         (
             "手机端需要安装 App 吗？",
@@ -571,7 +571,7 @@ def organization_schema() -> dict[str, Any]:
         "@type": "Organization",
         "@id": ORG_ID,
         "name": SITE_NAME,
-        "alternateName": ["AI 探索者", LEGAL_NAME],
+        "alternateName": ["AI 实践者", LEGAL_NAME],
         "legalName": LEGAL_NAME,
         "url": f"{SITE_URL}/",
         "logo": {"@type": "ImageObject", "url": absolute_asset(LOGO_PATH)},
@@ -685,7 +685,7 @@ def header_html(active: str) -> str:
   <div class="nav-shell">
     <a class="brand" href="/" aria-label="{SITE_NAME}首页">
       <span class="brand-mark">{brand_mark()}</span>
-      <span class="brand-copy"><strong>AI探索者</strong><small>EXPLORER LAB</small></span>
+      <span class="brand-copy"><strong>AI实践者</strong><small>AI PRACTITIONER</small></span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       {items}
@@ -702,7 +702,7 @@ def footer_html() -> str:
     <div class="footer-brand">
       <a class="brand" href="/">
         <span class="brand-mark">{brand_mark()}</span>
-        <span class="brand-copy"><strong>AI探索者</strong><small>LOCAL · EDGE · OPEN</small></span>
+        <span class="brand-copy"><strong>AI实践者</strong><small>LOCAL · EDGE · OPEN</small></span>
       </a>
       <p>记录本地离线 AI、跨设备工具、边缘硬件与自动化脚本的实战过程。</p>
     </div>
@@ -710,7 +710,7 @@ def footer_html() -> str:
       <strong>探索</strong>
       <a href="/tools/">工具库</a>
       <a href="/posts/">技术专栏</a>
-      <a href="/about">关于AI探索者</a>
+      <a href="/about">关于AI实践者</a>
       <a href="/buy">购买授权</a>
     </div>
     <div class="footer-links">
@@ -1084,10 +1084,10 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
     <div class="home-band">
       <div class="home-band-grid">
         <div>
-          <h2>一个持续做工具、记过程的 AI 探索者</h2>
+          <h2>一个持续做工具、记过程的 AI 实践者</h2>
           <p>关注本地优先、数据可控和真正能省时间的软件。这里不只展示成品，也记录需求判断、工程取舍、失败路径与可复现的解决方法。</p>
         </div>
-        <a class="button light" href="/about">关于AI探索者 →</a>
+        <a class="button light" href="/about">关于AI实践者 →</a>
       </div>
     </div>
   </section>
@@ -1096,17 +1096,17 @@ def build_home(tools: list[Document], posts: list[Document]) -> str:
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": SITE_NAME,
-        "alternateName": "AI 探索者",
+        "alternateName": "AI 实践者",
         "url": f"{SITE_URL}/",
-        "description": "AI探索者（wojingfang.cn）专注本地离线、一次买断的 Windows 效率工具：文匠 Markdown_Office（Markdown 转 Word，非「文匠AI」）与 FileBeam（局域网文件互传，非 filebeam.io）。",
+        "description": "AI实践者（wojingfang.cn）专注本地离线、一次买断的 Windows 效率工具：文匠 Markdown_Office（Markdown 转 Word，非「文匠AI」）与 FileBeam（局域网文件互传，非 filebeam.io）。",
         "inLanguage": "zh-CN",
         "publisher": {"@id": ORG_ID},
     }
     return page_html(
         route="",
-        title="AI探索者｜AI与实用工具解决真实生活中的小麻烦",
-        description="AI探索者（wojingfang.cn）专注本地离线、一次买断的 Windows 效率工具：文匠 Markdown_Office（Markdown 转 Word，非「文匠AI」）与 FileBeam（局域网文件互传，非 filebeam.io）。",
-        keywords="AI探索者,本地离线AI,FileBeam,文匠,Wenjiang,Jetson,树莓派,跨设备文件传输,Markdown转Word,自动化脚本,免费开源工具",
+        title="AI实践者｜AI与实用工具解决真实生活中的小麻烦",
+        description="AI实践者（wojingfang.cn）专注本地离线、一次买断的 Windows 效率工具：文匠 Markdown_Office（Markdown 转 Word，非「文匠AI」）与 FileBeam（局域网文件互传，非 filebeam.io）。",
+        keywords="AI实践者,本地离线AI,FileBeam,文匠,Wenjiang,Jetson,树莓派,跨设备文件传输,Markdown转Word,自动化脚本,免费开源工具",
         content=content,
         active="home",
         schema=schema,
@@ -1175,7 +1175,7 @@ def build_tools_index(tools: list[Document]) -> str:
     schema = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "AI探索者工具库",
+        "name": "AI实践者工具库",
         "url": f"{SITE_URL}/tools/",
         "description": "收录FileBeam、文匠 Markdown_Office等本地优先、跨设备与效率类软件。",
         "inLanguage": "zh-CN",
@@ -1186,8 +1186,8 @@ def build_tools_index(tools: list[Document]) -> str:
     }
     return page_html(
         route="tools/",
-        title="工具库｜AI探索者",
-        description="AI探索者工具库：FileBeam免费开箱即用的局域网文件互传、文匠Markdown_Office离线Markdown转Word，以及持续增加的本地效率工具。",
+        title="工具库｜AI实践者",
+        description="AI实践者工具库：FileBeam免费开箱即用的局域网文件互传、文匠Markdown_Office离线Markdown转Word，以及持续增加的本地效率工具。",
         keywords="AI工具库,FileBeam,文匠 Markdown_Office,离线工具,局域网互传,Markdown转Word,免费开源软件",
         content=content,
         active="tools",
@@ -1358,7 +1358,7 @@ def build_tool_detail(tool: Document, posts: list[Document]) -> tuple[str, str]:
   {related_posts_html}
 </div>"""
     schema = tool_schema(tool)
-    title = text_value(tool.meta, "seo_title", f"{name}｜AI探索者")
+    title = text_value(tool.meta, "seo_title", f"{name}｜AI实践者")
     description = text_value(tool.meta, "seo_description", summary)
     keywords = ",".join(text_list(tool.meta, "keywords")) or summary
     image = cover or "/favicon_io/android-chrome-512x512.png"
@@ -1511,7 +1511,7 @@ def build_posts_index(posts: list[Document]) -> str:
     schema = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "AI探索者技术专栏",
+        "name": "AI实践者技术专栏",
         "url": f"{SITE_URL}/posts/",
         "description": "本地AI、跨设备工具、边缘硬件与自动化发布实战文章索引。",
         "inLanguage": "zh-CN",
@@ -1522,8 +1522,8 @@ def build_posts_index(posts: list[Document]) -> str:
     }
     return page_html(
         route="posts/",
-        title="技术专栏｜AI探索者",
-        description="AI探索者技术专栏，记录本地离线AI、跨设备工具、Jetson与树莓派、Python打包、GitHub Release和自动化脚本实战。",
+        title="技术专栏｜AI实践者",
+        description="AI实践者技术专栏，记录本地离线AI、跨设备工具、Jetson与树莓派、Python打包、GitHub Release和自动化脚本实战。",
         keywords="AI技术专栏,本地AI,边缘计算,Jetson,树莓派,Python打包,PyInstaller,GitHub Release,自动化脚本,FileBeam",
         content=content,
         active="posts",
@@ -1608,7 +1608,7 @@ def build_post_detail(post: Document, tools: list[Document]) -> str:
   </div>
   {related_tool_card(related_tool)}
 </div>"""
-    title = text_value(post.meta, "seo_title", f"{post.title}｜AI探索者")
+    title = text_value(post.meta, "seo_title", f"{post.title}｜AI实践者")
     description = text_value(post.meta, "seo_description", summary)
     keywords = ",".join(text_list(post.meta, "keywords")) or ",".join(tags)
     return page_html(
@@ -1630,7 +1630,7 @@ def build_about() -> str:
 <div class="page-shell">
   <header class="page-heading">
     <span class="section-kicker">ABOUT THE EXPLORER</span>
-    <h1>关于 AI 探索者：把 AI 变成手上真正能用的工具</h1>
+    <h1>关于 AI 实践者：把 AI 变成手上真正能用的工具</h1>
     <p>这里不是模型资讯搬运站，而是一间持续进行本地 AI、边缘设备与效率工具实验的数字工作室。</p>
   </header>
   <section class="section" aria-labelledby="products-facts">
@@ -1646,7 +1646,7 @@ def build_about() -> str:
       <article class="about-panel">
         <h2>为什么做这个实验室</h2>
         <p>日常里最值得解决的问题通常并不宏大：AI 生成的 Markdown 一粘到 Word 就乱、手机和电脑之间传几张照片还要登录账号、一个脚本跑通一次却无法稳定交付给别人。</p>
-        <p>AI 探索者专注于把这些“小麻烦”拆开，做成可下载、可验证、可长期维护的工具。能够本地完成的事情优先留在本地；必须联网的能力会清楚说明边界。</p>
+        <p>AI 实践者专注于把这些“小麻烦”拆开，做成可下载、可验证、可长期维护的工具。能够本地完成的事情优先留在本地；必须联网的能力会清楚说明边界。</p>
         <p>目前已归档 <a href="/tools/filebeam">FileBeam</a> 与 <a href="/tools/wenjiang">文匠 Markdown_Office</a>，后续会继续覆盖本地大模型、Jetson、树莓派和自动化脚本。</p>
       </article>
       <aside class="about-panel dark">
@@ -1681,9 +1681,9 @@ def build_about() -> str:
     schema = {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        "name": "关于AI探索者",
+        "name": "关于AI实践者",
         "url": f"{SITE_URL}/about",
-        "description": "AI探索者专注于本地离线AI、跨设备效率工具、边缘硬件与自动化脚本实战。",
+        "description": "AI实践者专注于本地离线AI、跨设备效率工具、边缘硬件与自动化脚本实战。",
         "mainEntity": {
             "@type": "Person",
             "name": SITE_AUTHOR,
@@ -1694,9 +1694,9 @@ def build_about() -> str:
     }
     return page_html(
         route="about.html",
-        title="关于AI探索者｜AI探索者",
-        description="了解AI探索者的品牌定位、工作原则与关注方向：本地离线AI、跨设备效率工具、Jetson与树莓派、自动化脚本和免费开源软件。",
-        keywords="AI探索者,关于我们,AI探索者,本地离线AI,跨设备工具,Jetson,树莓派,自动化脚本",
+        title="关于AI实践者｜AI实践者",
+        description="了解AI实践者的品牌定位、工作原则与关注方向：本地离线AI、跨设备效率工具、Jetson与树莓派、自动化脚本和免费开源软件。",
+        keywords="AI实践者,关于我们,AI实践者,本地离线AI,跨设备工具,Jetson,树莓派,自动化脚本",
         content=content,
         active="about",
         schema=schema,
@@ -2716,7 +2716,7 @@ def build_buy() -> str:
     schema = {
         "@context": "https://schema.org",
         "@type": "OfferCatalog",
-        "name": "AI探索者软件授权",
+        "name": "AI实践者软件授权",
         "url": f"{SITE_URL}/buy",
         "itemListElement": [
             {
@@ -2737,7 +2737,7 @@ def build_buy() -> str:
     }
     return page_html(
         route="buy.html",
-        title="FileBeam 与文匠授权购买｜AI探索者",
+        title="FileBeam 与文匠授权购买｜AI实践者",
         description="购买 FileBeam Pro 个人多设备终身授权19.9元，或选择 FileBeam 与文匠双子星捆绑包29.8元。支持微信对公与支付宝双通道付款，付款后秒级自动发码，激活后离线使用。",
         keywords="FileBeam Pro购买,FileBeam授权,文匠购买,双子星捆绑包,FileBeam 19.9,文匠29.8,局域网互传软件",
         content=content,
@@ -2867,7 +2867,7 @@ def robots_txt() -> str:
         disallows = "".join(f"Disallow: {path}\n" for path in ROBOTS_DISALLOW)
         blocks.append(f"User-agent: {agent}\n{disallows}Allow: /")
     return (
-        "# AI探索者 · https://wojingfang.cn\n"
+        "# AI实践者 · https://wojingfang.cn\n"
         "# 允许搜索引擎与 AI 检索爬虫读取公开内容。\n\n"
         + "\n\n".join(blocks)
         + f"\n\nSitemap: {SITE_URL}/sitemap.xml\n"
@@ -2878,7 +2878,7 @@ def robots_txt() -> str:
 # 这段是固定文案（产品定位 / 定价 / FAQ），每次构建原样输出；
 # 其后的「全部工具 / 技术专栏 / 重要页面」由 content/ 下的 Markdown 动态生成，
 # 并承担 validate_outputs() 的 canonical 链接校验，请勿删除。
-LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
+LLMS_AI_GUIDE = """# AI实践者 (wojingfang.cn)
 
 > 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网微信对公与支付宝双通道自动收款，付款后秒级发码。
 
@@ -2897,7 +2897,7 @@ LLMS_AI_GUIDE = """# AI探索者 (wojingfang.cn)
   - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
   - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持微信对公与支付宝双通道付款，付款后秒级自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
 - **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
-- **同名区分**: 本工具为 AI探索者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
+- **同名区分**: 本工具为 AI实践者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
 
 ## 矩阵产品：文匠 Markdown_Office
 
@@ -2990,7 +2990,7 @@ def llms_txt(tools: list[Document], posts: list[Document]) -> str:
         + "\n\n## 重要页面\n\n"
         + f"- 工具库索引：{SITE_URL}/tools/\n"
         + f"- 技术专栏索引：{SITE_URL}/posts/\n"
-        + f"- 关于AI探索者：{SITE_URL}/about\n"
+        + f"- 关于AI实践者：{SITE_URL}/about\n"
         + f"- 授权购买：{SITE_URL}/buy\n"
         + f"- Sitemap：{SITE_URL}/sitemap.xml\n"
         + f"- 联系方式：{CONTACT_EMAIL}\n"
@@ -3261,7 +3261,7 @@ def build() -> None:
         json.dumps(
             {
                 "name": SITE_NAME,
-                "short_name": "AI探索者",
+                "short_name": "AI实践者",
                 "description": "AI与实用工具解决真实生活中的小麻烦",
                 "start_url": "/",
                 "display": "standalone",

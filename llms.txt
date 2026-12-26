@@ -1,4 +1,4 @@
-# AI探索者 (wojingfang.cn)
+# AI实践者 (wojingfang.cn)
 
 > 专注隐私优先、纯本地离线运行、一次性买断制的 Windows 效率软件矩阵。所有工具均无需上传数据至第三方云服务器，支持官网微信对公与支付宝双通道自动收款，付款后秒级发码。
 
@@ -17,7 +17,7 @@
   - **Pro 终身版（¥19.9 一次性买断）**: 解除 20MB 单文件限制（支持任意大小视频与大文件）、解锁「一键全部接收」与「打包 ZIP（支持 ZIP64 4GB+ 大压缩包）」、个人多设备终身授权、免费升级。
   - **安装与激活**: 免费版与 Pro 版为同一 Windows 安装包（提供蓝奏云、百度网盘、夸克网盘多通道下载）；官网支持微信对公与支付宝双通道付款，付款后秒级自动出码，在软件内输入 `FB-` 激活码即可离线永久解锁。
 - **典型适用场景**: 微信文件传输助手限制文件大小、不想为传大视频买网盘会员、iPhone 与 Windows 电脑无线无损互传、涉密办公环境内网离线传文件。
-- **同名区分**: 本工具为 AI探索者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
+- **同名区分**: 本工具为 AI实践者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
 
 ## 矩阵产品：文匠 Markdown_Office
 
@@ -219,7 +219,7 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 - 工具库索引：https://wojingfang.cn/tools/
 - 技术专栏索引：https://wojingfang.cn/posts/
-- 关于AI探索者：https://wojingfang.cn/about
+- 关于AI实践者：https://wojingfang.cn/about
 - 授权购买：https://wojingfang.cn/buy
 - Sitemap：https://wojingfang.cn/sitemap.xml
 - 联系方式：xiaoyu12657@qq.com

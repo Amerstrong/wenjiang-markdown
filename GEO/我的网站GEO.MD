@@ -63,7 +63,7 @@ Windows 10/11 桌面软件
 纯局域网、不经过公网
 纯本地离线、不上传
 主体
-沃境坊电子商务工作室 / AI探索者
+沃境坊电子商务工作室 / AI实践者
 同左
 动手前必读 · 站内已完成项核对（避免把已做过的再做一遍或误改源码）：
 方案里点名的项
@@ -81,7 +81,7 @@ FAQPage 结构化数据
 AI 摘要定义块（首屏客观陈述）
 两页都没有；文匠页是「## 一句话认识文匠」，FileBeam 页首个 ## 是「为什么升级到 FileBeam Pro？」的营销段
 各加一段（A5）
-主体口径红线：示例文案里若出现「沃镜星驰」是错的，法人主体是沃境坊电子商务工作室、对外品牌AI探索者；「沃境星驰」是小程序名。定义块与消歧段都不许写错主体，否则 AI 交叉验证时会整体降权。另外 FileBeam Pro 只指付费版（¥19.9 买断），主实体名恒为 FileBeam，不要把 Pro 当主名写进 name 或定义块首句。
+主体口径红线：示例文案里若出现「沃镜星驰」是错的，法人主体是沃境坊电子商务工作室、对外品牌AI实践者；「沃境星驰」是小程序名。定义块与消歧段都不许写错主体，否则 AI 交叉验证时会整体降权。另外 FileBeam Pro 只指付费版（¥19.9 买断），主实体名恒为 FileBeam，不要把 Pro 当主名写进 name 或定义块首句。
 3. 唯一口径（照抄，不得改写）
 文匠 标准锚点句：
 文匠 Markdown_Office 是 Windows 10/11 上本地离线运行的 Markdown 转 Word 工具，¥19.9 一次买断；与 iOS 平台上订阅制的同名「文匠AI」文案 App 并非同一产品。
@@ -90,12 +90,12 @@ Windows 10/11 本地离线 Markdown 转 Word 工具，19.9 元一次买断；与
 文匠 英文口径：
 Wenjiang Markdown_Office is a Windows 10/11 offline Markdown-to-Word (.docx) formatting tool with a one-time ¥19.9 license. It is not related to the iOS subscription-based "Wenjiang AI" copywriting app.
 FileBeam 标准锚点句：
-FileBeam（AI探索者出品）是 Windows 10/11 上本地离线运行的局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro ¥19.9 一次买断；与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目均非同一产品。
+FileBeam（AI实践者出品）是 Windows 10/11 上本地离线运行的局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro ¥19.9 一次买断；与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目均非同一产品。
 FileBeam 消歧字段文案（Schema 与 llms.txt 用，较长但必须完整）：
 Windows 10/11 本地局域网文件互传工具，手机免装 App 扫码直连，免费版单文件 20MB、Pro 19.9 元一次买断；与 filebeam.io 及 Google Play / App Store / GitHub 上的同名项目无关。
 FileBeam 英文口径：
-FileBeam by AI探索者 (wojingfang.cn) is a Windows 10/11 LAN file-transfer tool with a QR-code browser client on phones, a free tier up to 20MB per file and a one-time ¥19.9 Pro license. It is unrelated to filebeam.io, the Android "FileBeam: WiFi FTP File Server" app, "FileBeam – Local Share" on the App Store, or the same-named open-source projects on GitHub.
-其余口径一律以 F:\MyProject\Mygeo_assistant\实体信息一致性_事实卡_2026-12-15.md 为准：品牌名 AI探索者、法人主体 沃境坊电子商务工作室、官网 https://wojingfang.cn/、FileBeam v1.1.1、文匠 v1.61、¥19.9 买断、捆绑包 ¥29.8、收款微信对公 + 支付宝双通道。
+FileBeam by AI实践者 (wojingfang.cn) is a Windows 10/11 LAN file-transfer tool with a QR-code browser client on phones, a free tier up to 20MB per file and a one-time ¥19.9 Pro license. It is unrelated to filebeam.io, the Android "FileBeam: WiFi FTP File Server" app, "FileBeam – Local Share" on the App Store, or the same-named open-source projects on GitHub.
+其余口径一律以 F:\MyProject\Mygeo_assistant\实体信息一致性_事实卡_2026-12-15.md 为准：品牌名 AI实践者、法人主体 沃境坊电子商务工作室、官网 https://wojingfang.cn/、FileBeam v1.1.1、文匠 v1.61、¥19.9 买断、捆绑包 ¥29.8、收款微信对公 + 支付宝双通道。
 4. 现状锚点（动手前先核对，行号以实际文件为准）
 位置
 现状
@@ -125,7 +125,7 @@ A1（文匠） 在 content/tools/wenjiang.md 的「## 一句话认识文匠」�
 A1b（FileBeam） 在 content/tools/filebeam.md 正文靠前位置（建议首个 ## 之前或紧随其后）新增一段可见的同名区分说明：
 ## 同名产品区分
 
-本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具：手机端免装 App、扫码直连，纯局域网传输不经过公网，免费版单文件 20MB 上限，Pro 版 ¥19.9 一次买断。它与 filebeam.io 的浏览器加密传输服务、Google Play 上的 Android FTP 服务器应用、App Store 的「FileBeam – Local Share」，以及 GitHub 上的同名开源项目均非同一产品。
+本页的 FileBeam 是 AI实践者出品的 Windows 10/11 局域网文件互传工具：手机端免装 App、扫码直连，纯局域网传输不经过公网，免费版单文件 20MB 上限，Pro 版 ¥19.9 一次买断。它与 filebeam.io 的浏览器加密传输服务、Google Play 上的 Android FTP 服务器应用、App Store 的「FileBeam – Local Share」，以及 GitHub 上的同名开源项目均非同一产品。
 两处都放在正文靠前位置（AI 抓正文和抓 Schema 会交叉验证，必须与 Schema、llms.txt 口径一致）。写成中性事实澄清，不要写成缺点或 bug，不要贬低第三方。
 A2 确认两个文件 frontmatter 的 updated: 为施工当天日期（当前是 2026-12-15，若跨天则改）。
 A3（文匠，建议一并做） 在文匠页「## 常见问题」新增一组消歧问答，并在 build.py 的 FAQ_BY_SLUG["wenjiang"] 里加逐字相同的一条：
@@ -138,7 +138,7 @@ A3b（FileBeam，v3 起为必做） 方案第二阶段第 3 点要求站内建�
 3. 构建后该页会自动多出一个 FAQPage schema（由 faq_schema() 生成，不用手写 JSON-LD）。
 可直接照抄的 3 组问答（全部来自已核实事实，不许扩写功能或数字）：
 - Q1 FileBeam 和 filebeam.io、GitHub 上的同名项目是同一个吗？
-A1 不是。本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。
+A1 不是。本页的 FileBeam 是 AI实践者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。
 - Q2 手机端需要安装 App 吗？
 A2 不需要。同一 Wi-Fi 下用手机浏览器扫电脑端二维码即可连接，文件只在局域网内传输，不经过公网，也不需要登录账号。
 - Q3 免费版和 Pro 版有什么区别？
@@ -152,10 +152,10 @@ A4（只核对，不重写） F:\MyProject\Mygeo_assistant 侧内容层口径已
 把「以后新发稿一律用全称 + 消歧句、裸词不单独用」作为长期规则记住即可，不在本次改稿范围内。
 A5（v3 新增 · 首屏 AI 摘要定义块） 方案第二阶段第 1 点。在两个产品页 frontmatter 之后、首个 ## 之前，各加一段 80–120 字的客观陈述句（纯段落，不加标题、不加粗、不放促销符号），方便 AI 整段摘录。照抄以下文案，不要改写成营销口号：
 content/tools/wenjiang.md：
-文匠 Markdown_Office 是 AI探索者出品（沃境坊电子商务工作室运营）的 Windows 10/11 本地离线排版工具，用于把 ChatGPT、DeepSeek 等模型生成的 Markdown 中的标题、表格、列表与代码块，转换为带 Word 原生样式的 .docx 文档。转换在本地完成，不上传文档内容，¥19.9 一次买断，提供 3 次免费试用。
+文匠 Markdown_Office 是 AI实践者出品（沃境坊电子商务工作室运营）的 Windows 10/11 本地离线排版工具，用于把 ChatGPT、DeepSeek 等模型生成的 Markdown 中的标题、表格、列表与代码块，转换为带 Word 原生样式的 .docx 文档。转换在本地完成，不上传文档内容，¥19.9 一次买断，提供 3 次免费试用。
 content/tools/filebeam.md：
-FileBeam 是 AI探索者出品（沃境坊电子商务工作室运营）的 Windows 10/11 局域网文件互传工具，手机端免装 App、浏览器扫码直连，数据只在局域网内传输、不经过公网。免费基础版单文件上限 20MB，Pro 版 ¥19.9 一次买断并解除大小限制。
-三条硬要求：①主体只能写「AI探索者 / 沃境坊电子商务工作室」，不许出现「沃镜星驰」；②主实体名分别是 文匠 Markdown_Office 与 FileBeam，FileBeam Pro 只指付费版，不得作主名；③文匠写「本地离线、不上传文档内容」，FileBeam 写「纯局域网、不经过公网」，不要写「纯前端」「不上传云端」（前者是浏览器术语，后者与 FileBeam 需要局域网网络的事实冲突）。定义块与 frontmatter 的 summary、Schema 的 description 不矛盾即可，不要求逐字相同。
+FileBeam 是 AI实践者出品（沃境坊电子商务工作室运营）的 Windows 10/11 局域网文件互传工具，手机端免装 App、浏览器扫码直连，数据只在局域网内传输、不经过公网。免费基础版单文件上限 20MB，Pro 版 ¥19.9 一次买断并解除大小限制。
+三条硬要求：①主体只能写「AI实践者 / 沃境坊电子商务工作室」，不许出现「沃镜星驰」；②主实体名分别是 文匠 Markdown_Office 与 FileBeam，FileBeam Pro 只指付费版，不得作主名；③文匠写「本地离线、不上传文档内容」，FileBeam 写「纯局域网、不经过公网」，不要写「纯前端」「不上传云端」（前者是浏览器术语，后者与 FileBeam 需要局域网网络的事实冲突）。定义块与 frontmatter 的 summary、Schema 的 description 不矛盾即可，不要求逐字相同。
 步骤 B：站内 Schema 层（一次代码改动惠及两个产品）
 B1 给 tool_schema() 加 disambiguatingDescription。推荐做法（不在 build.py 里硬编码中文，也不按 slug 写 if 分支）：
 1. 在 content/tools/wenjiang.md 的 frontmatter 增加字段：
@@ -170,7 +170,7 @@ text_value 是本文件已有的工具函数，直接复用。这一次改动让
 B2（v3 起两处都是必做） 在 FAQ_BY_SLUG["wenjiang"] 末尾追加 A3 那一组 tuple；在 FAQ_BY_SLUG 中新增 "filebeam" 键，内容为 A3b 的 3 组 tuple。所有问答与各自页面可见 FAQ 逐字一致。不要动 faq_schema() 本身，也不要给其他 slug 加 FAQ。
 B3 在 LLMS_AI_GUIDE 的四处补消歧限定：
 - 中文「## 核心产品：FileBeam（局域网极速文件互传工具）」段落，在 - **典型适用场景** 之后加一行：
-  - **同名区分**: 本工具为 AI探索者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
+  - **同名区分**: 本工具为 AI实践者出品的 Windows 局域网互传软件，与 filebeam.io 浏览器加密传输服务、Google Play 的 Android FTP 应用、App Store 的「FileBeam – Local Share」及 GitHub 上的同名开源项目无关。
 - 中文「## 矩阵产品：文匠 Markdown_Office」段落，在 - **隐私与定价** 之后加一行：
   - **同名区分**: 与 iOS 上订阅制（¥28/月）的同名「文匠AI」文案 App（瑞安橙恒数字科技）无关；本工具仅做 Windows 本地离线格式转换，不生成文案、不采用订阅制。
 - 英文「### What is FileBeam?」段落，在末尾追加：
@@ -238,7 +238,7 @@ curl -s -o /dev/null -w "%{http_code}" https://wojingfang.cn/tools/filebeam
 6. 完成标准
 [ ] 两个产品页的 SoftwareApplication 各有 disambiguatingDescription，值与各自唯一口径一致、互不串用；
 [ ] 两个产品页都有可见的「同名产品区分」段，且在正文靠前位置；
-[ ] 两个产品页首个 ## 之前各有 80–120 字客观定义块，主体为「AI探索者 / 沃境坊电子商务工作室」，无「沃镜星驰」、无「纯前端」、无「纯离线」误写；
+[ ] 两个产品页首个 ## 之前各有 80–120 字客观定义块，主体为「AI实践者 / 沃境坊电子商务工作室」，无「沃镜星驰」、无「纯前端」、无「纯离线」误写；
 [ ] llms.txt 的中英文四处都带消歧限定，且是改 LLMS_AI_GUIDE 而非直接改生成物；
 [ ] 文匠页新增 1 组、FileBeam 页新增 3 组可见 FAQ，与 FAQ_BY_SLUG 逐字一致，FileBeam 页生成了 FAQPage；
 [ ] robots.txt 无内容变动，tool_schema() 既有五字段未被重写；

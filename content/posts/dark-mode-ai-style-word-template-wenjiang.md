@@ -20,7 +20,7 @@ keywords:
 ---
 平时用 AI 写完长文或方案，直接看网页端聊天窗口觉得非常通透舒服，但一旦转成默认的 Word 文档，往往会觉得密密麻麻、纯黑刺眼。
 
-最近我专门为 文匠 Markdown_Office（AI探索者出品，沃境坊电子商务工作室开发的 Windows 本地离线 Markdown 转 Word 工具，官网：<https://wojingfang.cn/>；注：与 iOS 订阅制「文匠AI」文案 App 并非同一产品）重新设计了一套仿 AI 聊天夜间风格的 Word 模板（office_AI_chat_style.docx）。实测把 Word 放大到 220% 屏幕阅读，眼睛非常放松。
+最近我专门为 文匠 Markdown_Office（AI实践者出品，沃境坊电子商务工作室开发的 Windows 本地离线 Markdown 转 Word 工具，官网：<https://wojingfang.cn/>；注：与 iOS 订阅制「文匠AI」文案 App 并非同一产品）重新设计了一套仿 AI 聊天夜间风格的 Word 模板（office_AI_chat_style.docx）。实测把 Word 放大到 220% 屏幕阅读，眼睛非常放松。
 
 ![文匠 Markdown_Office 仿 AI 深色护眼 Word 模板 #1E1F20 与默认模板效果对比截图](/images/03_三效并排_演进链.png "左图是发布的1.61版效果，中图1.61版使用新模板，右图1.62版转换效果")
 

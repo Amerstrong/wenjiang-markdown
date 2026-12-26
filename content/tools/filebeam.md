@@ -20,7 +20,7 @@ repo_url: https://github.com/Amerstrong/FileBeam_Lite
 featured: true
 pain: 手机与电脑传文件要登录账号、装 App 或上传公网云盘；大文件与批量素材更麻烦。
 quick_take: 同一 Wi-Fi 下手机扫码即连，无需装 App；大文件、文件夹打包与共享库安全锁为 Pro 能力。
-seo_title: FileBeam Pro｜局域网文件互传，免费版 20MB，¥19.9 终身｜AI探索者
+seo_title: FileBeam Pro｜局域网文件互传，免费版 20MB，¥19.9 终身｜AI实践者
 seo_description: FileBeam 支持鸿蒙/Android/iOS 手机与 Windows 电脑局域网极速互传，免费开箱即用，输入激活码原地解锁 Pro 专业版（大文件、ZIP 打包、共享库安全锁、断点续传）。
 keywords:
   - FileBeam
@@ -38,11 +38,11 @@ features:
   - Pro 原地解锁专业版
 ---
 
-FileBeam 是 AI探索者出品（沃境坊电子商务工作室运营）的 Windows 10/11 局域网文件互传工具，手机端免装 App、浏览器扫码直连，数据只在局域网内传输、不经过公网。免费基础版单文件上限 20MB，Pro 版 ¥19.9 一次买断并解除大小限制。
+FileBeam 是 AI实践者出品（沃境坊电子商务工作室运营）的 Windows 10/11 局域网文件互传工具，手机端免装 App、浏览器扫码直连，数据只在局域网内传输、不经过公网。免费基础版单文件上限 20MB，Pro 版 ¥19.9 一次买断并解除大小限制。
 
 ## 同名产品区分
 
-本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具：手机端免装 App、扫码直连，纯局域网传输不经过公网，免费版单文件 20MB 上限，Pro 版 ¥19.9 一次买断。它与 filebeam.io 的浏览器加密传输服务、Google Play 上的 Android FTP 服务器应用、App Store 的「FileBeam – Local Share」，以及 GitHub 上的同名开源项目均非同一产品。
+本页的 FileBeam 是 AI实践者出品的 Windows 10/11 局域网文件互传工具：手机端免装 App、扫码直连，纯局域网传输不经过公网，免费版单文件 20MB 上限，Pro 版 ¥19.9 一次买断。它与 filebeam.io 的浏览器加密传输服务、Google Play 上的 Android FTP 服务器应用、App Store 的「FileBeam – Local Share」，以及 GitHub 上的同名开源项目均非同一产品。
 
 ## 为什么升级到 FileBeam Pro？（¥19.9 一次买断，解决 5 大刚需）
 
@@ -106,7 +106,7 @@ FileBeam 是 AI探索者出品（沃境坊电子商务工作室运营）的 Wind
 
 ### FileBeam 和 filebeam.io、GitHub 上的同名项目是同一个吗？
 
-不是。本页的 FileBeam 是 AI探索者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。
+不是。本页的 FileBeam 是 AI实践者出品的 Windows 10/11 局域网文件互传工具，手机端免装 App、扫码直连，免费版单文件 20MB、Pro 版 19.9 元一次买断；与 filebeam.io 的浏览器加密传输服务、Google Play 与 App Store 上的同名应用，以及 GitHub 上的同名开源项目均非同一产品。
 
 ### 手机端需要安装 App 吗？
 

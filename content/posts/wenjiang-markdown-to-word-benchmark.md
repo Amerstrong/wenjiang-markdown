@@ -22,7 +22,7 @@ keywords:
 - pandoc
 - 本地离线转换
 - 文匠
-seo_title: 文匠实测：Markdown 转 Word 的结构保真与原生目录｜AI探索者
+seo_title: 文匠实测：Markdown 转 Word 的结构保真与原生目录｜AI实践者
 seo_description: 实测文匠 v1.61 把 AI 的 Markdown 转成 Word：标题、目录、列表、代码块如何保真，点「更新目录」怎样生成带页码大纲，批量 30 个文件与千行大文档数据，以及为什么必须从 AI 端选 Markdown 模式复制。
 ---
 

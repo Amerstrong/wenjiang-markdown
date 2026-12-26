@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>文匠 v1.62 更新详解：双模板切换与智能分段｜AI探索者</title>
+  <title>文匠 v1.62 更新详解：双模板切换与智能分段｜AI实践者</title>
   <meta name="description" content="文匠 Markdown_Office v1.62 五项新功能逐条说明：仿 AI 深色护眼模板一键切换、Pandoc 背景色与列表缩进后处理、裸文本智能分段三选一、内置 MD 阅读器、在线检查更新与 wenjiang.exe 命名。附源码依据与线上实测结果。">
   <meta name="keywords" content="文匠 v1.62,Markdown 转 Word,仿 AI 深色护眼 Word 模板,非标准文本智能分段,内置 Markdown 阅读器,本地离线 Word 转换">
-  <meta name="author" content="AI探索者">
+  <meta name="author" content="AI实践者">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://wojingfang.cn/posts/wenjiang-v1-62-final-release">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
@@ -15,17 +15,17 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0d6b55">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:site_name" content="AI探索者">
+  <meta property="og:site_name" content="AI实践者">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="文匠 v1.62 更新详解：双模板切换与智能分段｜AI探索者">
+  <meta property="og:title" content="文匠 v1.62 更新详解：双模板切换与智能分段｜AI实践者">
   <meta property="og:description" content="文匠 Markdown_Office v1.62 五项新功能逐条说明：仿 AI 深色护眼模板一键切换、Pandoc 背景色与列表缩进后处理、裸文本智能分段三选一、内置 MD 阅读器、在线检查更新与 wenjiang.exe 命名。附源码依据与线上实测结果。">
   <meta property="og:url" content="https://wojingfang.cn/posts/wenjiang-v1-62-final-release">
   <meta property="og:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="文匠 v1.62 更新详解：双模板切换与智能分段｜AI探索者">
+  <meta name="twitter:title" content="文匠 v1.62 更新详解：双模板切换与智能分段｜AI实践者">
   <meta name="twitter:description" content="文匠 Markdown_Office v1.62 五项新功能逐条说明：仿 AI 深色护眼模板一键切换、Pandoc 背景色与列表缩进后处理、裸文本智能分段三选一、内置 MD 阅读器、在线检查更新与 wenjiang.exe 命名。附源码依据与线上实测结果。">
   <meta name="twitter:image" content="https://wojingfang.cn/favicon_io/android-chrome-512x512.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wojingfang.cn/#organization","name":"AI探索者","alternateName":["AI 探索者","沃境坊电子商务工作室"],"legalName":"沃境坊电子商务工作室","url":"https://wojingfang.cn/","logo":{"@type":"ImageObject","url":"https://wojingfang.cn/favicon_io/android-chrome-512x512.png"},"email":"xiaoyu12657@qq.com","description":"专注隐私优先、纯本地离线运行的 Windows 效率软件矩阵，代表产品为 FileBeam（局域网文件互传）与文匠 Markdown_Office（离线 Markdown 转 Word）。","brand":[{"@type":"Brand","name":"FileBeam"},{"@type":"Brand","name":"文匠 Markdown_Office"}],"identifier":{"@type":"PropertyValue","propertyID":"ICP备案号","value":"鲁ICP备2025138763号"},"sameAs":["https://github.com/Amerstrong/FileBeam_Lite","https://github.com/Amerstrong/wenjiang-markdown"]},{"@type":"Person","@id":"https://wojingfang.cn/about#person","name":"AI探索者","jobTitle":"独立开发者","url":"https://wojingfang.cn/about","email":"xiaoyu12657@qq.com","knowsAbout":["本地离线AI","跨设备效率工具","Markdown转Word","局域网文件传输","Jetson","树莓派","自动化脚本"],"worksFor":{"@id":"https://wojingfang.cn/#organization"}},{"@type":"TechArticle","headline":"文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器","description":"文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。","datePublished":"2026-12-20","dateModified":"2026-12-20","articleSection":"版本更新","keywords":["文匠 Markdown_Office","Markdown 转 Word","深色护眼模板","非标准文本分段","AI 排版转 Word","本地离线工具"],"url":"https://wojingfang.cn/posts/wenjiang-v1-62-final-release","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/wenjiang-v1-62-final-release"},"inLanguage":"zh-CN","author":{"@id":"https://wojingfang.cn/about#person"},"publisher":{"@id":"https://wojingfang.cn/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://wojingfang.cn/"},{"@type":"ListItem","position":2,"name":"技术专栏","item":"https://wojingfang.cn/posts/"},{"@type":"ListItem","position":3,"name":"文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器","item":"https://wojingfang.cn/posts/wenjiang-v1-62-final-release"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://wojingfang.cn/#organization","name":"AI实践者","alternateName":["AI 实践者","沃境坊电子商务工作室"],"legalName":"沃境坊电子商务工作室","url":"https://wojingfang.cn/","logo":{"@type":"ImageObject","url":"https://wojingfang.cn/favicon_io/android-chrome-512x512.png"},"email":"xiaoyu12657@qq.com","description":"专注隐私优先、纯本地离线运行的 Windows 效率软件矩阵，代表产品为 FileBeam（局域网文件互传）与文匠 Markdown_Office（离线 Markdown 转 Word）。","brand":[{"@type":"Brand","name":"FileBeam"},{"@type":"Brand","name":"文匠 Markdown_Office"}],"identifier":{"@type":"PropertyValue","propertyID":"ICP备案号","value":"鲁ICP备2025138763号"},"sameAs":["https://github.com/Amerstrong/FileBeam_Lite","https://github.com/Amerstrong/wenjiang-markdown"]},{"@type":"Person","@id":"https://wojingfang.cn/about#person","name":"AI实践者","jobTitle":"独立开发者","url":"https://wojingfang.cn/about","email":"xiaoyu12657@qq.com","knowsAbout":["本地离线AI","跨设备效率工具","Markdown转Word","局域网文件传输","Jetson","树莓派","自动化脚本"],"worksFor":{"@id":"https://wojingfang.cn/#organization"}},{"@type":"TechArticle","headline":"文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器","description":"文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。","datePublished":"2026-12-20","dateModified":"2026-12-20","articleSection":"版本更新","keywords":["文匠 Markdown_Office","Markdown 转 Word","深色护眼模板","非标准文本分段","AI 排版转 Word","本地离线工具"],"url":"https://wojingfang.cn/posts/wenjiang-v1-62-final-release","mainEntityOfPage":{"@type":"WebPage","@id":"https://wojingfang.cn/posts/wenjiang-v1-62-final-release"},"inLanguage":"zh-CN","author":{"@id":"https://wojingfang.cn/about#person"},"publisher":{"@id":"https://wojingfang.cn/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://wojingfang.cn/"},{"@type":"ListItem","position":2,"name":"技术专栏","item":"https://wojingfang.cn/posts/"},{"@type":"ListItem","position":3,"name":"文匠 Markdown_Office v1.62 更新详解：双模板切换、智能分段与内置 MD 阅读器","item":"https://wojingfang.cn/posts/wenjiang-v1-62-final-release"}]}]}</script>
   <script src="/assets/qr.js" defer></script>
   <style>
 *,
@@ -3984,13 +3984,13 @@ pre {
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="site-header">
   <div class="nav-shell">
-    <a class="brand" href="/" aria-label="AI探索者首页">
+    <a class="brand" href="/" aria-label="AI实践者首页">
       <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true">
   <path d="M7 9.5 16 4l9 5.5v10L16 25l-9-5.5z" fill="none" stroke="white" stroke-width="1.8"/>
   <circle cx="16" cy="14.5" r="3.2" fill="#ff8a62"/>
   <path d="M10.5 19.2 16 22l5.5-2.8M16 17.7V22" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
 </svg></span>
-      <span class="brand-copy"><strong>AI探索者</strong><small>EXPLORER LAB</small></span>
+      <span class="brand-copy"><strong>AI实践者</strong><small>AI PRACTITIONER</small></span>
     </a>
     <nav class="site-nav" aria-label="主导航">
       <a href="/">首页</a>
@@ -4015,7 +4015,7 @@ pre {
     <div class="article-meta">
       <time datetime="2026-12-20">2026-12-20</time>
       <span>约 12 分钟阅读</span>
-      <span>AI探索者</span>
+      <span>AI实践者</span>
     </div>
   </header>
   <div class="article-layout">
@@ -4023,7 +4023,7 @@ pre {
       <div class="answer-box"><strong>核心结论：</strong>文匠 Markdown_Office v1.62 的功能清单与实现说明：默认白底之外新增仿 AI 深色护眼模板并支持一键切换；Pandoc 后处理补齐页面背景色、列表缩进与分割线；从 AI 对话框复制的裸文本可智能分段并三选一处理；内置轻量 Markdown 阅读器与检查更新入口；主程序更名为 wenjiang.exe。每项功能均标注源码位置与实测状态，其中版本接口已上线生效，客户端检查更新可正常提示最新版本并提供双通道下载。</div>
       <h2 id="一句话结论">一句话结论</h2>
 <p>v1.62 是一次「体验补齐」更新，而不是重写转换引擎：它把此前需要手动改模板、手动补背景色、手动分段的三件麻烦事收进程序，同时补了一个 Markdown 阅读器和一个更新入口。转换内核仍是本地 pandoc，文档内容依旧全程不上传。</p>
-<blockquote><p>版本口径：文匠 Markdown_Office 由沃境坊电子商务工作室开发、AI探索者出品，官网 <code>wojingfang.cn</code>，Windows 本地离线 Markdown 转 Word 工具；与 iOS 订阅制「文匠AI」文案 App 并非同一产品。版本接口已上线，返回 1.62 与蓝奏云 / GitHub Releases 双通道下载链接，客户端在 1.62 下提示「已是最新版本」；本文写的是功能实现与线上实测状态，不承诺未经实测的能力。</p></blockquote>
+<blockquote><p>版本口径：文匠 Markdown_Office 由沃境坊电子商务工作室开发、AI实践者出品，官网 <code>wojingfang.cn</code>，Windows 本地离线 Markdown 转 Word 工具；与 iOS 订阅制「文匠AI」文案 App 并非同一产品。版本接口已上线，返回 1.62 与蓝奏云 / GitHub Releases 双通道下载链接，客户端在 1.62 下提示「已是最新版本」；本文写的是功能实现与线上实测状态，不承诺未经实测的能力。</p></blockquote>
 <h2 id="一、双模板一键切换新增「仿-AI-深色护眼」风格">一、双模板一键切换，新增「仿 AI 深色护眼」风格</h2>
 <p>v1.61 时代想用深色模板，得自己把模板文件放到指定目录、改 <code>config.txt</code> 或覆盖 <code>office_basic.docx</code>。v1.62 在界面上加了一个「🎨 输出模板」下拉框（<code>gui.py</code> 第 114–122 行），两个预设直接选：</p>
 <ul><li><strong>标准办公（白底）</strong> → <code>office_basic.docx</code></li><li><strong>仿 AI 深色护眼</strong> → <code>office_AI_chat_style.docx</code></li></ul>
@@ -4092,7 +4092,7 @@ pre {
   <circle cx="16" cy="14.5" r="3.2" fill="#ff8a62"/>
   <path d="M10.5 19.2 16 22l5.5-2.8M16 17.7V22" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
 </svg></span>
-        <span class="brand-copy"><strong>AI探索者</strong><small>LOCAL · EDGE · OPEN</small></span>
+        <span class="brand-copy"><strong>AI实践者</strong><small>LOCAL · EDGE · OPEN</small></span>
       </a>
       <p>记录本地离线 AI、跨设备工具、边缘硬件与自动化脚本的实战过程。</p>
     </div>
@@ -4100,7 +4100,7 @@ pre {
       <strong>探索</strong>
       <a href="/tools/">工具库</a>
       <a href="/posts/">技术专栏</a>
-      <a href="/about">关于AI探索者</a>
+      <a href="/about">关于AI实践者</a>
       <a href="/buy">购买授权</a>
     </div>
     <div class="footer-links">
@@ -4112,7 +4112,7 @@ pre {
       <a href="mailto:xiaoyu12657@qq.com">xiaoyu12657@qq.com</a>
     </div>
   </div>
-  <div class="footer-copy">© 2026 AI探索者 · 本站使用无 CDN 的静态 HTML 构建 · woJingFang.cn</div>
+  <div class="footer-copy">© 2026 AI实践者 · 本站使用无 CDN 的静态 HTML 构建 · woJingFang.cn</div>
   <div class="footer-copy">
     <span>版权主体：沃境坊电子商务工作室</span>
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="nofollow noopener">鲁ICP备2025138763号</a>

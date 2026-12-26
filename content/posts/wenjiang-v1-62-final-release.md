@@ -21,7 +21,7 @@ keywords:
 - 非标准文本智能分段
 - 内置 Markdown 阅读器
 - 本地离线 Word 转换
-seo_title: 文匠 v1.62 更新详解：双模板切换与智能分段｜AI探索者
+seo_title: 文匠 v1.62 更新详解：双模板切换与智能分段｜AI实践者
 seo_description: 文匠 Markdown_Office v1.62 五项新功能逐条说明：仿 AI 深色护眼模板一键切换、Pandoc 背景色与列表缩进后处理、裸文本智能分段三选一、内置 MD 阅读器、在线检查更新与 wenjiang.exe 命名。附源码依据与线上实测结果。
 ---
 
@@ -29,7 +29,7 @@ seo_description: 文匠 Markdown_Office v1.62 五项新功能逐条说明：仿 
 
 v1.62 是一次「体验补齐」更新，而不是重写转换引擎：它把此前需要手动改模板、手动补背景色、手动分段的三件麻烦事收进程序，同时补了一个 Markdown 阅读器和一个更新入口。转换内核仍是本地 pandoc，文档内容依旧全程不上传。
 
-> 版本口径：文匠 Markdown_Office 由沃境坊电子商务工作室开发、AI探索者出品，官网 `wojingfang.cn`，Windows 本地离线 Markdown 转 Word 工具；与 iOS 订阅制「文匠AI」文案 App 并非同一产品。版本接口已上线，返回 1.62 与蓝奏云 / GitHub Releases 双通道下载链接，客户端在 1.62 下提示「已是最新版本」；本文写的是功能实现与线上实测状态，不承诺未经实测的能力。
+> 版本口径：文匠 Markdown_Office 由沃境坊电子商务工作室开发、AI实践者出品，官网 `wojingfang.cn`，Windows 本地离线 Markdown 转 Word 工具；与 iOS 订阅制「文匠AI」文案 App 并非同一产品。版本接口已上线，返回 1.62 与蓝奏云 / GitHub Releases 双通道下载链接，客户端在 1.62 下提示「已是最新版本」；本文写的是功能实现与线上实测状态，不承诺未经实测的能力。
 
 ## 一、双模板一键切换，新增「仿 AI 深色护眼」风格
 

@@ -23,7 +23,7 @@ cover_caption: 同一段 Markdown 内容在直接粘贴与文匠转换后的 Wor
 featured: true
 pain: AI 生成的 Markdown 粘进 Word 后丢失标题、表格和代码格式，手工重排非常耗时。
 quick_take: 适合经常把 ChatGPT、DeepSeek、Gemini、Kimi 输出整理成 Word 交付的人。优先选择它的核心理由是离线运行和代码块样式的稳定性。
-seo_title: 文匠 Markdown_Office｜离线 Markdown 转 Word，¥19.9 终身｜AI探索者
+seo_title: 文匠 Markdown_Office｜离线 Markdown 转 Word，¥19.9 终身｜AI实践者
 seo_description: 文匠 Markdown_Office 是本地离线的 Markdown 转 Word 工具，稳定保留 AI 内容中的标题、表格、列表、代码块和语法高亮，支持免费试用与终身授权。
 keywords:
   - 文匠
@@ -41,7 +41,7 @@ features:
   - Windows 绿色免安装
 ---
 
-文匠 Markdown_Office 是 AI探索者出品（沃境坊电子商务工作室运营）的 Windows 10/11 本地离线排版工具，用于把 ChatGPT、DeepSeek 等模型生成的 Markdown 中的标题、表格、列表与代码块，转换为带 Word 原生样式的 .docx 文档。转换在本地完成，不上传文档内容，¥19.9 一次买断，提供 3 次免费试用。
+文匠 Markdown_Office 是 AI实践者出品（沃境坊电子商务工作室运营）的 Windows 10/11 本地离线排版工具，用于把 ChatGPT、DeepSeek 等模型生成的 Markdown 中的标题、表格、列表与代码块，转换为带 Word 原生样式的 .docx 文档。转换在本地完成，不上传文档内容，¥19.9 一次买断，提供 3 次免费试用。
 
 ## 一句话认识文匠
 

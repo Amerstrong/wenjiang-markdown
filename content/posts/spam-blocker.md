@@ -1,6 +1,6 @@
 ---
 title: 自动拦截骚扰电话系统（AI 辅助开发）实战记录
-seo_title: 用 AI 写一个骚扰电话自动拦截 App 的实战记录｜AI探索者
+seo_title: 用 AI 写一个骚扰电话自动拦截 App 的实战记录｜AI实践者
 slug: spam-blocker
 date: 2026-06-21
 updated: 2026-12-15

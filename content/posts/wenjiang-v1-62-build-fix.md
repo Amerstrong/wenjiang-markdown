@@ -23,7 +23,7 @@ keywords:
 - get_template_path
 - Markdown 转 Word
 - 本地离线 Word 转换
-seo_title: 文匠 v1.62 打包修复：docx 缺失与白底模板失效｜AI探索者
+seo_title: 文匠 v1.62 打包修复：docx 缺失与白底模板失效｜AI实践者
 seo_description: 复盘文匠 v1.62 两个打包 Bug：No module named 'docx' 与切换白底仍输出深色。给出根因、python-docx 1.2.0 / lxml 6.2.1 安装、get_template_path 优先级修复、Nuitka 重新打包参数与耗时，附完整参数速查。
 ---
 
@@ -31,7 +31,7 @@ seo_description: 复盘文匠 v1.62 两个打包 Bug：No module named 'docx' �
 
 v1.62 的两个问题都出在「开发机跑得通、打包后行为变了」这条缝隙上：一个是 Nuitka 没扫到写在函数内部的 `docx` 导入，一个是本地 `config.txt` 的优先级高于界面下拉框。修复只动了两处代码逻辑和一个环境依赖，没有改转换内核。
 
-> 版本口径：文匠 Markdown_Office 由沃境坊电子商务工作室开发、AI探索者出品，官网 `wojingfang.cn`，Windows 本地离线 Markdown 转 Word 工具；与 iOS 订阅制「文匠AI」文案 App 并非同一产品。本文记录 v1.62 打包与分发阶段的真实修复过程，参数均来自本机实测与源码。
+> 版本口径：文匠 Markdown_Office 由沃境坊电子商务工作室开发、AI实践者出品，官网 `wojingfang.cn`，Windows 本地离线 Markdown 转 Word 工具；与 iOS 订阅制「文匠AI」文案 App 并非同一产品。本文记录 v1.62 打包与分发阶段的真实修复过程，参数均来自本机实测与源码。
 
 ## 一、Bug 1：`No module named 'docx'` 让深色模板后处理中断
 

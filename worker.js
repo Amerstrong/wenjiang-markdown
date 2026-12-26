@@ -1343,7 +1343,7 @@ function buildPaidEmailTemplate({ outTradeNo, productName, amount, licenseKey, r
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
   const remarkText = remark ? String(remark).trim() : '';
-  const subject = `【AI探索者】支付成功 - 您的激活码（订单 ${outTradeNo}）`;
+  const subject = `【AI实践者】支付成功 - 您的激活码（订单 ${outTradeNo}）`;
   const text = [
     '感谢购买！您的订单已支付成功。',
     `订单号：${outTradeNo}`,

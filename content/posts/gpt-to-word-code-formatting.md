@@ -1,6 +1,6 @@
 ---
 title: GPT 生成内容转 Word 为什么代码会乱？根因分析与完整修复方案
-seo_title: GPT 内容转 Word 代码为什么乱？根因与修复方案｜AI探索者
+seo_title: GPT 内容转 Word 代码为什么乱？根因与修复方案｜AI实践者
 slug: gpt-to-word-code-formatting
 date: 2026-05-29
 updated: 2026-12-15
