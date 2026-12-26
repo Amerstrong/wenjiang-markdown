@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 豆包工作没有 Markdown 转 Word 技能？送你一份现成的本地技能包（零 Java、深浅双模板）
+
+- 发布日期：2026-12-26
+- 栏目：使用指南
+- 标签：豆包工作, Markdown 转 Word, 文匠 Markdown_Office, 深色护眼 Word, 本地技能包
+- 摘要：豆包工作商店目前没有现成的 Markdown 转 Word 技能。这里提供一份同源打包好的本地技能 zip 包（wenjiang-md2word-doubao.zip），零 Java 环境依赖、支持浅色办公与深色 AI 对话双模板，导入即可用；不想折腾 Python 环境也可直接使用 Windows 桌面版。
+- 直达链接：https://wojingfang.cn/posts/doubao-work-markdown-to-word-skill
+
 ### 苹果手机怎么无损传照片给华为/安卓？FileBeam 巧妙中转实测指南
 
 - 发布日期：2026-12-26
