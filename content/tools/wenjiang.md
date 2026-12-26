@@ -117,6 +117,7 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 
 - [蓝奏云 (v1.62)](https://wwamg.lanzn.com/iOY9B4kep5rg)，密码 `2bw3`
 - [查看全部 GitHub Release](https://github.com/Amerstrong/wenjiang-markdown/releases)
+- **WorkBuddy 免费技能**：WorkBuddy 用户可一键安装同名免费技能「文匠 Markdown 转 Word（1秒深色免Java）」。
 
 使用步骤：
 

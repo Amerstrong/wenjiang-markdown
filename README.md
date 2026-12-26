@@ -5,6 +5,7 @@
 - **官方网站与下载**：https://wojingfang.cn/tools/wenjiang
 - **支持系统**：Windows 10 / Windows 11
 - **核心特性**：完全离线解析、表格与列表结构保留、代码块与语法高亮稳定（26+ 语言）、支持自定义 Word 样式模板
+- **WorkBuddy 免费技能**：WorkBuddy 用户可一键安装同名免费技能「文匠 Markdown 转 Word（1秒深色免Java）」。
 
 ## 文匠 Wenjiang
 
