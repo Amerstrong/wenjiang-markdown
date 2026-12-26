@@ -1,8 +1,8 @@
 ---
 title: "苹果手机怎么无损传照片给华为/安卓？FileBeam 巧妙中转实测指南"
 slug: iphone-to-huawei-android-transfer-filebeam
-date: 2026-12-25
-updated: 2026-12-25
+date: 2026-12-26
+updated: 2026-12-26
 category: "使用技巧"
 tags:
 - "FileBeam"
@@ -58,7 +58,7 @@ keywords:
 4. **传完关闭共享（可选）**
    传输完成后，在电脑端 FileBeam 界面**关闭共享下载开关**，局域网内其他设备将无法继续查看或下载文件。
 
-/assets/uploads/2026/12/c4ad5b6d619a4d34882afe8a.jpg
+![苹果手机filebeam界面](/assets/uploads/2026/12/c4ad5b6d619a4d34882afe8a.jpg)
 
 ## 四、实测数据与方案对比
 
@@ -72,8 +72,8 @@ keywords:
 | **图片画质与元数据** | — | 默认压缩（需手动点原图） | 无损 | **100% 原图无损** |
 | **是否消耗外网/云端流量** | 否 | 是（经过公网服务器） | 是（受限速限制） | **否（纯本地局域网跑满带宽）** |
 | **隐私控制粒度** | — | 留存聊天记录与云端缓存 | 留存云端服务器 | **本地落盘 + 共享开关随时关停** |
-/assets/uploads/2026/12/7434c50fed2042239668f4c0.jpg
-/assets/uploads/2026/12/f4d1d8f10c6747efa2e36df6.jpg
+![苹果手机发来的文件记录](/assets/uploads/2026/12/7434c50fed2042239668f4c0.jpg)
+![华为安卓手机看到的图片文件](/assets/uploads/2026/12/f4d1d8f10c6747efa2e36df6.jpg)
 
 
 ## 五、取舍与失败边界

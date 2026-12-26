@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 苹果手机怎么无损传照片给华为/安卓？FileBeam 巧妙中转实测指南
+
+- 发布日期：2026-12-26
+- 栏目：使用技巧
+- 标签：FileBeam, 跨设备传输, iPhone传华为, 局域网传输, 效率工具
+- 摘要：苹果手机无法通过蓝牙直接传照片给华为或安卓手机？实测利用 FileBeam 局域网中转方案，无需在手机端安装任何 App，iPhone 扫码上传后，华为/安卓浏览器扫码即可原图无损下载，电脑端零二次操作，且支持一键关闭共享开关保护隐私。
+- 直达链接：https://wojingfang.cn/posts/iphone-to-huawei-android-transfer-filebeam
+
 ### 个人开发者独立小网站接入 AI 智能体：预估2027 年方案与降本指南
 
 - 发布日期：2026-12-25
@@ -94,14 +102,6 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 - 标签：个人开发者, 独立网站
 - 摘要：针对个人独立站和轻量工具，拆解 2026 年主流大模型 API 价格、Cloudflare 边缘部署成本与 8 条降本工程清单。教你用 0 元验证需求，每月 ¥50–200 支撑稳定生产。
 - 直达链接：https://wojingfang.cn/posts/indie-dev-ai-agent-cost-guide-2026
-
-### 苹果手机怎么无损传照片给华为/安卓？FileBeam 巧妙中转实测指南
-
-- 发布日期：2026-12-25
-- 栏目：使用技巧
-- 标签：FileBeam, 跨设备传输, iPhone传华为, 局域网传输, 效率工具
-- 摘要：苹果手机无法通过蓝牙直接传照片给华为或安卓手机？实测利用 FileBeam 局域网中转方案，无需在手机端安装任何 App，iPhone 扫码上传后，华为/安卓浏览器扫码即可原图无损下载，电脑端零二次操作，且支持一键关闭共享开关保护隐私。
-- 直达链接：https://wojingfang.cn/posts/iphone-to-huawei-android-transfer-filebeam
 
 ### 实测报告 | 文匠 Markdown 转 Word： 1 秒冷启动，5 次零崩溃
 
