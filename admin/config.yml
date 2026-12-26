@@ -55,6 +55,7 @@ collections:
           - { label: "边缘硬件", value: "边缘硬件" }
           - { label: "工程自动化", value: "工程自动化" }
           - { label: "技术随笔", value: "技术随笔" }
+          - { label: "使用技巧", value: "使用技巧" }
       - label: "标签"
         name: "tags"
         widget: "list"
