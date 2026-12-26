@@ -1730,11 +1730,17 @@ input {
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--paper-soft);
+  color: var(--ink);
+}
+
+.principle span {
+  color: var(--muted, #555a60);
 }
 
 .principle strong {
   display: block;
   margin-bottom: 4px;
+  color: var(--ink);
 }
 
 .site-footer {
