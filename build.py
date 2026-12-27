@@ -1467,6 +1467,7 @@ def build_filebeam_page(tool: Document, posts: list[Document]) -> tuple[str, str
   </header>
   <section class="section filebeam-checkout">
     {checkout_html()}
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted,#64748b);text-align:center;">若网络加载较慢，请耐心等待或联系客服人工发码。</p>
   </section>
   <section class="section">
     <div class="tool-content">{body_html}</div>
@@ -2694,6 +2695,7 @@ def build_buy() -> str:
       <p>微信对公与支付宝双通道，付款后秒级自动发放激活码，无需等待人工审核。</p>
     </div>
     {checkout_html()}
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted,#64748b);text-align:center;">若网络加载较慢，请耐心等待或联系客服人工发码。</p>
   </section>
   <section class="section" aria-labelledby="activate-title">
     <div class="answer-box">
