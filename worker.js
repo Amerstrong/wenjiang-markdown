@@ -1320,10 +1320,15 @@ async function getAllOrders(env) {
     if (cursor) listOpts.cursor = cursor;
     const list = await env.ACTIVATION_KV.list(listOpts);
 
-    for (const key of list.keys) {
-      const raw = await env.ACTIVATION_KV.get(key.name);
-      if (raw) {
-        try { orders.push(JSON.parse(raw)); } catch (e) {}
+    // 并行分批读取，避免大量 KV 键串行 await 导致超时
+    const batchSize = 20;
+    for (let i = 0; i < list.keys.length; i += batchSize) {
+      const slice = list.keys.slice(i, i + batchSize);
+      const raws = await Promise.all(slice.map((k) => env.ACTIVATION_KV.get(k.name)));
+      for (const raw of raws) {
+        if (raw) {
+          try { orders.push(JSON.parse(raw)); } catch (e) {}
+        }
       }
     }
 

@@ -345,28 +345,44 @@ function doLogin() {
   adminKey = pw;
 
   const btn = document.querySelector('.login-box .btn');
+  const errEl = document.getElementById('login-error');
   btn.disabled = true;
   btn.textContent = '验证中…';
+  errEl.classList.remove('show');
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
 
   // 用一次真实请求验证密码
   fetch(`${API}/admin/orders`, {
-    headers: { 'X-Auth-Key': adminKey }
-  }).then(r => {
-    if (r.status === 403) {
+    headers: { 'X-Auth-Key': adminKey },
+    signal: controller.signal
+  }).then(async r => {
+    clearTimeout(timer);
+    if (r.status === 403 || r.status === 401) {
       throw new Error('密码错误');
     }
-    return r.json();
+    const text = await r.text();
+    let json;
+    try { json = JSON.parse(text); } catch { throw new Error('服务返回异常（HTTP ' + r.status + '）'); }
+    if (!r.ok) {
+      throw new Error(json.msg || json.message || ('请求失败（HTTP ' + r.status + '）'));
+    }
+    return json;
   }).then(data => {
     // 登录成功
+    btn.disabled = false;
+    btn.textContent = '进入后台';
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('panel').classList.add('visible');
     renderOrders(data);
     updateStats(data);
   }).catch(err => {
-    const errEl = document.getElementById('login-error');
-    errEl.textContent = err.message || '连接失败，请检查网络';
+    clearTimeout(timer);
+    errEl.textContent = err.name === 'AbortError'
+      ? '请求超时（12s），后端响应过慢或网络受阻，请重试'
+      : (err.message || '连接失败，请检查网络');
     errEl.classList.add('show');
-    setTimeout(() => errEl.classList.remove('show'), 3000);
     btn.disabled = false;
     btn.textContent = '进入后台';
   });
