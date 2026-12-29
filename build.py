@@ -1160,7 +1160,7 @@ def build_tools_index(tools: list[Document]) -> str:
           <tr><td>终身价格</td><td>Pro ¥19.9 一次买断</td><td>¥19.9 一次买断</td></tr>
           <tr><td>联网要求</td><td>局域网内直连；首次激活后纯离线可用</td><td>激活本地校验；转换全程不联网</td></tr>
           <tr><td>数据流向</td><td>只在本地 Wi-Fi 内网，不经第三方服务器</td><td>只在你的电脑上，文档不上传</td></tr>
-          <tr><td>当前版本</td><td>v1.1.1</td><td>v1.61</td></tr>
+          <tr><td>当前版本</td><td>v1.1.1</td><td>v1.62</td></tr>
           <tr><td>可核验的硬指标</td><td>512KB 分片、session_id 会话恢复、ZIP64 支持 4GB+ 打包</td><td>内置 pandoc 引擎中位 122.9 ms；30 个文件批量平均 121.6 ms</td></tr>
         </tbody>
       </table>
@@ -1638,7 +1638,7 @@ def build_about() -> str:
     <h2 id="products-facts">两款在售产品（一次买断，全部本地运行）</h2>
     <ul>
       <li><strong>FileBeam</strong>：Windows 与 iOS / Android / 鸿蒙手机之间的局域网文件互传工具。手机端免装 App，扫码或输入 6 位 PIN 码即连；文件只在本地 Wi-Fi 内网传输，不经第三方云服务器。免费版单文件 20MB 以内不限时长，Pro 终身版 19.9 元一次买断。当前版本 v1.1.1。<a href="/tools/filebeam">产品详情 →</a></li>
-      <li><strong>文匠 Markdown_Office</strong>：Windows 10/11 本地离线的 Markdown 转 Word（.docx）工具，保留标题层级、Word 原生目录、列表、表格与代码块样式；转换全程本地完成，文档不上传云端。免费试用 3 次，终身授权 19.9 元。当前版本 v1.61。<a href="/tools/wenjiang">产品详情 →</a></li>
+      <li><strong>文匠 Markdown_Office</strong>：Windows 10/11 本地离线的 Markdown 转 Word（.docx）工具，保留标题层级、Word 原生目录、列表、表格与代码块样式；转换全程本地完成，文档不上传云端。免费试用 3 次，终身授权 19.9 元。当前版本 v1.62。<a href="/tools/wenjiang">产品详情 →</a></li>
       <li><strong>运营主体</strong>：沃境坊电子商务工作室 ｜ 备案号：鲁ICP备2025138763号 ｜ 官网：wojingfang.cn ｜ 售后邮箱：xiaoyu12657@qq.com</li>
     </ul>
   </section>

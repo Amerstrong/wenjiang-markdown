@@ -14,7 +14,7 @@ price: "19.9"
 price_label: 免费试用 3 次 / ¥19.9 永久授权
 is_free: false
 license_label: 文档与模板 MIT；应用提供免费试用与授权版
-download_url: https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip
+download_url: https://wwamg.lanzn.com/iOY9B4kep5rg
 download_label: 从 GitHub 官方下载
 repo_url: https://github.com/Amerstrong/wenjiang-markdown
 cover: /comparison.png
@@ -106,11 +106,11 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 
 ## 下载与安装
 
-当前官网保留的稳定版本为 **v1.61**，适用于 Windows 10 / 11 64 位系统。
+当前官网保留的稳定版本为 **v1.62**，适用于 Windows 10 / 11 64 位系统。
 
 <div class="inline-cta">
-  <div><strong>GitHub 官方下载</strong><span>直接下载完整压缩包，解压后运行 `文匠.exe`。</span></div>
-  <a class="button accent" href="https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip" target="_blank" rel="noopener noreferrer">下载 v1.61 →</a>
+  <div><strong>v1.62 完整包下载</strong><span>蓝奏云免登录直下（提取码 <code>2bw3</code>），解压后运行 <code>wenjiang.exe</code>。</span></div>
+  <a class="button accent" href="https://wwamg.lanzn.com/iOY9B4kep5rg" target="_blank" rel="noopener noreferrer">下载 v1.62 →</a>
 </div>
 
 备用下载节点：
