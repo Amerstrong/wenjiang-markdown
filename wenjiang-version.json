@@ -1,6 +1,7 @@
 {
-  "version": "1.62",
-  "download_url": "https://github.com/mywebMO/md2word-pro/releases/download/v1.62/WenjiangPro_v1.62.zip",
-  "mirror_url": "https://wwamg.lanzn.com/iOY9B4kep5rg",
-  "changelog": "1. 新增双模板切换（标准办公白底 / 仿 AI 深色护眼）\n2. 新增非标准文本智能分段与弹窗选择\n3. 新增轻量级 Markdown 阅读器\n4. 新增在线检查更新（支持国内极速备用与 GitHub 分流）"
+  "version": "1.63",
+  "download_url": "https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.63/WenjiangPro_v1.63_patch.zip",
+  "mirror_url": "https://wwamg.lanzn.com/iVqmc4l5id1i",
+  "sha256": "b6eb90eee9d1489032eeedfd18a9285febfba9ad77a89858a97fbf450771aa46",
+  "changelog": "1. 新增本地 HTTP API（127.0.0.1:18620，支持 WorkBuddy 等命令行调用，仅限已激活专业版）\n2. 界面新增「允许本地 API」开关，兼容 JSON / 表单传参及 md_content 直传\n3. 升级方式（v1.62 用户）：退出旧版文匠 → 下载覆盖 wenjiang.exe → 重新打开即可\n（蓝奏云提取码：dbvh）"
 }
