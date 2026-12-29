@@ -95,6 +95,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 - 摘要：12月29日，文匠 Markdown_Office迭代到1.63版，新增零依赖本地 HTTP API 服务, 支持workbuddy的API调用。现公布1.62升级到1.63的方法。
 - 直达链接：https://wojingfang.cn/posts/v1-62-v1-63
 
+### 文匠 v1.63 新增本地 API：WorkBuddy 直连实测 0.42 秒
+
+- 发布日期：2026-12-29
+- 栏目：版本更新
+- 标签：文匠 Markdown_Office, v1.63, 本地 API, WorkBuddy, Markdown 转 Word
+- 摘要：文匠 v1.63 新增只监听 127.0.0.1:18620 的本地 API，支持 WorkBuddy 等本地工具直接调用；同一份 860 B 样本三种方式实测通过，稳定态 0.41~0.43 秒，深色产物均为 12,937 B，数据不出本机。
+- 直达链接：https://wojingfang.cn/posts/wenjiang-v163-local-api
+
 ### 豆包工作没有 Markdown 转 Word 技能？送你一份现成的本地技能包（零 Java、深浅双模板）
 
 - 发布日期：2026-12-26
