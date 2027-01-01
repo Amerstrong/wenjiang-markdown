@@ -100,10 +100,10 @@ Markdown ────> Pandoc + 优化模板 ────> Word (完美格式、
 
 ## 📥 下载
 
-当前版本：**v1.6.1**
+当前版本：**v1.64**
 
-- [⬇️ GitHub Release 官方下载](https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip) — `wenjiang_markdown_v1.61_win10+.zip`
-- [☁️ 百度网盘备用下载](https://pan.baidu.com/s/1Z3_p_ovXKT8gTfJTN2XMkA?pwd=3bwp) — 提取码：`3bwp`
+- [⬇️ GitHub Release 官方下载](https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip) — `MarkdownOffice_v1.64.zip`
+- [☁️ 蓝奏云备用下载](https://wwamg.lanzn.com/iboYA4lfrgti) — 提取码：`7q3a`
 - [📦 查看所有版本发布记录](https://github.com/Amerstrong/wenjiang-markdown/releases)
 
 系统要求：Windows 10 / 11（64位）
@@ -114,7 +114,7 @@ Markdown ────> Pandoc + 优化模板 ────> Word (完美格式、
 
 ### GUI 客户端使用（4步，推荐）
 
-1. 点击 [⬇️ 下载最新版](https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.6.1/wenjiang_markdown_v1.61_win10+.zip) 并解压。
+1. 点击 [⬇️ 下载最新版](https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip) 并解压。
 2. 双击运行 `文匠.exe`（绿色软件，无需安装）。
 3. 将 GPT 内容或 Markdown 文件粘贴 / 拖入输入框。
 4. 点击 **「转换内容」** 按钮，即可在指定目录下生成排版完美的 `.docx` 文档。

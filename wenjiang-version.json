@@ -1,7 +1,6 @@
 {
-  "version": "1.63",
-  "download_url": "https://github.com/Amerstrong/wenjiang-markdown/releases/download/v1.63/WenjiangPro_v1.63_patch.zip",
-  "mirror_url": "https://wwamg.lanzn.com/iVqmc4l5id1i",
-  "sha256": "b6eb90eee9d1489032eeedfd18a9285febfba9ad77a89858a97fbf450771aa46",
-  "changelog": "1. 新增本地 HTTP API（127.0.0.1:18620，支持 WorkBuddy 等命令行调用，仅限已激活专业版）\n2. 界面新增「允许本地 API」开关，兼容 JSON / 表单传参及 md_content 直传\n3. 升级方式（v1.62 用户）：退出旧版文匠 → 下载覆盖 wenjiang.exe → 重新打开即可\n（蓝奏云提取码：dbvh）"
+  "version": "1.64",
+  "download_url": "https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip",
+  "mirror_url": "https://wwamg.lanzn.com/iboYA4lfrgti",
+  "changelog": "1. 粘贴直转保留代码围栏，全入口打通 163 种编程语言语法高亮（内置 Pandoc pygments）\n2. 转换历史新增「一键清空」按钮（带确认弹窗，不删已生成文件）\n3. 包含 v1.63 本地 HTTP API（127.0.0.1:18620，仅限已激活专业版）与界面优化\n（蓝奏云提取码：7q3a）"
 }

@@ -99,11 +99,11 @@ def hello():
 
 ## 📥 Download
 
-Current Version: **v1.61**
+Current Version: **v1.64**
 
 - [Download Immediately (GitHub Releases)](https://github.com/xiaoyu12657/wenjiang-markdown/releases)
-- [Backup Download (Baidu Netdisk)](Link)
-- [Windows Full Installation Package](Link) - `文匠_v1.61_完整版.zip` (67MB)
+- [Lanzou Cloud Backup Download](https://wwamg.lanzn.com/iboYA4lfrgti) — Password: `7q3a`
+- [GitHub Release Official Download](https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip) - `MarkdownOffice_v1.64.zip`
 
 System Requirements: Windows 10 / 11
 
@@ -113,8 +113,8 @@ System Requirements: Windows 10 / 11
 
 ### 1. GUI Client Usage (4 Steps)
 
-1. Download `文匠_v1.61.exe` or the full zip archive from the [Download](#📥-download) section.
-2. Double-click `文匠_v1.61.exe` to run (green software, no installation required).
+1. Download `MarkdownOffice_v1.64.zip` from the [Download](#📥-download) section and extract it.
+2. Double-click `wenjiang.exe` to run (green software, no installation required).
 3. Select the `.md` file you want to convert.
 4. Click the "Convert" button to generate a perfectly styled `.docx` document in the same directory.
 
