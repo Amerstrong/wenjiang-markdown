@@ -87,6 +87,14 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 
 ## 技术专栏
 
+### 文匠Markdown_Office v1.64 新增代码高亮：18 种字符样式直出 Word
+
+- 发布日期：2027-01-01
+- 栏目：版本更新
+- 标签：文匠 Markdown_Office, v1.64, 代码高亮, Word 字符样式, Markdown 转 Word
+- 摘要：文匠Markdown_Office v1.64 把代码块语法高亮写入真实 Word 字符样式，同一份样本实测命中 18 种 token 样式，Python/JSON/Bash 均可解压核对、可编辑，深色护眼与本地 API 保持不变。
+- 直达链接：https://wojingfang.cn/posts/wenjiang-v164-code-highlight
+
 ### 文匠 Markdown_Office v1.62 → v1.63 升级说明
 
 - 发布日期：2026-12-29
