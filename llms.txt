@@ -83,7 +83,7 @@ It is not related to the iOS subscription-based "Wenjiang AI" copywriting app; t
 ## 全部工具
 
 - **FileBeam** — https://wojingfang.cn/tools/filebeam（下载：https://wwamg.lanzn.com/iJQBU4iq1x8b）
-- **文匠 Markdown_Office** — https://wojingfang.cn/tools/wenjiang（下载：https://wwamg.lanzn.com/iOY9B4kep5rg）
+- **文匠 Markdown_Office** — https://wojingfang.cn/tools/wenjiang（下载：https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip）
 
 ## 技术专栏
 

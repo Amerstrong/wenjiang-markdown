@@ -8,14 +8,14 @@ tagline: GPT / DeepSeek 内容转 Word 专业排版工具
 summary: 文匠是一款本地离线运行的 Markdown 转 Word 工具，重点解决 AI 输出内容粘贴到 Word 后标题、表格、代码块和列表格式混乱的问题。
 category: 文档效率
 status: 已发布
-version: "1.61"
+version: "1.64"
 platform: Windows 10 / 11（64 位）
 price: "19.9"
 price_label: 免费试用 3 次 / ¥19.9 永久授权
 is_free: false
 license_label: 文档与模板 MIT；应用提供免费试用与授权版
-download_url: https://wwamg.lanzn.com/iOY9B4kep5rg
-download_label: 从 GitHub 官方下载
+download_url: https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip
+download_label: 下载 v1.64 完整包
 repo_url: https://github.com/Amerstrong/wenjiang-markdown
 cover: /comparison.png
 cover_alt: 文匠 Markdown_Office 转换前后的 Word 标题、代码块与表格效果对比
@@ -106,16 +106,17 @@ Markdown 标题会映射为 Word 标题样式，表格会转换成真实表格�
 
 ## 下载与安装
 
-当前官网保留的稳定版本为 **v1.62**，适用于 Windows 10 / 11 64 位系统。
+当前官网保留的稳定版本为 **v1.64**，适用于 Windows 10 / 11 64 位系统。
 
 <div class="inline-cta">
-  <div><strong>v1.62 完整包下载</strong><span>蓝奏云免登录直下（提取码 <code>2bw3</code>），解压后运行 <code>wenjiang.exe</code>。</span></div>
-  <a class="button accent" href="https://wwamg.lanzn.com/iOY9B4kep5rg" target="_blank" rel="noopener noreferrer">下载 v1.62 →</a>
+  <div><strong>v1.64 完整包下载</strong><span>蓝奏云免登录直下（提取码 <code>7q3a</code>），解压后运行 <code>wenjiang.exe</code>。</span></div>
+  <a class="button accent" href="https://wwamg.lanzn.com/iboYA4lfrgti" target="_blank" rel="noopener noreferrer">下载 v1.64 →</a>
 </div>
 
 备用下载节点：
 
-- [蓝奏云 (v1.62)](https://wwamg.lanzn.com/iOY9B4kep5rg)，密码 `2bw3`
+- [GitHub 官方下载 (v1.64)](https://github.com/Amerstrong/wenjiang-markdown/releases/download/V1.64/MarkdownOffice_v1.64.zip)
+- [蓝奏云 (v1.64)](https://wwamg.lanzn.com/iboYA4lfrgti)，密码 `7q3a`
 - [查看全部 GitHub Release](https://github.com/Amerstrong/wenjiang-markdown/releases)
 - **WorkBuddy 免费技能**：WorkBuddy 用户可一键安装同名免费技能「文匠 Markdown 转 Word（1秒深色免Java）」。
 
